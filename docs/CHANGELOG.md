@@ -5,6 +5,18 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.2.1 — Organisation du projet et simplification du code
+
+- Sources classées par responsabilité : simulation, rendu, interface et plateforme.
+- Fenêtre principale séparée entre démarrage, rendu et interactions.
+- Tests classés par thème ; captures et rapports générés isolés dans artifacts.
+- Documentation regroupée dans docs avec un guide, un index et le plan du code.
+- Icône et manifeste réunis dans assets.
+- Options et découverte des sources centralisées dans build/Common.rsp.
+- Suppression de quatre tableaux temporaires par bâtiment lors de la sélection.
+- 98 contrôles réussis : les 92 existants et six cas de sélection supplémentaires.
+- Règles du jeu, modèles, paramètres et sauvegardes inchangés. Référence verrouillée préservée.
+
 ## 0.2.0 — Gestion, territoire et commerce fluvial
 
 État actuel archivable, regroupant les étapes suivantes dans leur ordre de réalisation :
@@ -49,3 +61,4 @@ Après chaque mise à jour autorisée : ajouter une entrée précise, conserver 
 versions précédentes et créer un tag correspondant au code réellement livré.
 Utiliser par exemple `0.2.1` pour une correction et `0.3.0` pour un nouvel
 ensemble de fonctionnalités. Ces exemples ne sont pas une feuille de route.
+

@@ -7,6 +7,7 @@ version-originale-empreintes.json
 
 # Archives de livraison générées séparément
 dist/
+artifacts/
 *.zip
 
 # État local des outils

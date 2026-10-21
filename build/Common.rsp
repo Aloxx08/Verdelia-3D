@@ -1,0 +1,9 @@
+/nologo
+/optimize+
+/platform:x64
+/reference:System.dll
+/reference:System.Core.dll
+/reference:System.Drawing.dll
+/reference:System.Windows.Forms.dll
+/reference:System.Xml.dll
+/recurse:src\*.cs

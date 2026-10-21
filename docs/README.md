@@ -1,0 +1,24 @@
+# Documentation de Verdélia 3D
+
+- [Guide complet : installation, commandes et systèmes du jeu](GUIDE.md).
+- [Architecture et maintenance du code](ARCHITECTURE.md).
+- [Historique des versions](CHANGELOG.md).
+- [Notes de la version 0.2.0](releases/0.2.0.md).
+- [Notes de la version 0.2.1](releases/0.2.1.md).
+- [Journal des évolutions approuvées](../EVOLUTIONS_APPROUVEES.md).
+- [Référence historique verrouillée](../REFERENCE_VERROUILLEE_2026-10-21.txt).
+
+Les images de référence sont regroupées dans [apercus](apercus/).
+Les nouvelles images générées par les tests sont dans `artifacts/test-results`.
+
+La référence verrouillée et les anciennes notes de publication décrivent les
+chemins de leur date de création. Elles restent intactes ; l'organisation
+actuelle est décrite dans l'architecture ci-dessus. Les anciennes archives
+de livraison sont conservées dans `dist` et ne sont pas réécrites.
+
+## Aperçus
+
+- [Territoire agrandi](apercus/apercu-3d-carte-etendue.png).
+- [Habitants détaillés](apercus/apercu-3d-habitants-detail.png).
+- [Port et convois](apercus/apercu-3d-port-epoque-4.png).
+- [Fiche d'un bâtiment](apercus/apercu-3d-fiche-atelier.png).
