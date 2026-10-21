@@ -1,0 +1,51 @@
+# Historique de Verdélia 3D
+
+La numérotation est mise en place le 21 octobre 2026. Les étapes antérieures
+sont reconstituées à partir des demandes et de la référence figée du projet.
+Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
+source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
+
+## 0.2.0 — Gestion, territoire et commerce fluvial
+
+État actuel archivable, regroupant les étapes suivantes dans leur ordre de réalisation :
+
+1. **Économie et progression** : stocks de bois, pierre, nourriture et outils ;
+   bûcherons, carrières, fermes et ateliers ; besoins des habitants ; conditions
+   de passage d'époque ; améliorations et modernisations manuelles des bâtiments.
+2. **Modèles 3D** : formes lissées, bâtiments plus détaillés selon les époques,
+   habitants articulés et vêtus, végétation et animaux retravaillés, matériaux
+   procéduraux. Le rendu reste stylisé.
+3. **Informations des bâtiments** : fiches avec rôle, production, consommation,
+   emplois, énergie, coûts, conditions et effets des améliorations.
+4. **Territoire** : carte de 64 × 64 parcelles, collines, hauteurs rocheuses,
+   rivière et lac, fondations, déplacements suivant le terrain, mini-carte
+   cliquable et vue générale.
+5. **Commerce fluvial** : ports, pêche, convois périodiques, offres d'achat et de
+   vente limitées, lots de 1/5/10, bateaux et bâtiments évoluant avec les époques.
+   Les escales, prix et cargaisons restantes sont sauvegardés.
+6. **Protection du projet** : référence documentaire figée et consignes de
+   lecture et d'autorisation préalable avant toute modification du jeu.
+
+Validation antérieure à la mise en version : 92 contrôles automatisés réussis,
+incluant les 288 variantes de bâtiments. Aucun nouveau test du jeu n'est
+exécuté pour cette préparation documentaire et Git.
+
+## 0.1.1 — Icônes des bâtiments (étape historique)
+
+- Remplacement des cubes génériques du panneau de construction par des
+  pictogrammes propres aux catégories de bâtiments.
+- Ancien état non archivé : aucune distribution téléchargeable correspondante.
+
+## 0.1.0 — Premier prototype 3D (étape historique)
+
+- Application desktop Windows avec rendu OpenGL et caméra 3D.
+- Construction, simulation de ville, recherches et progression historique.
+- Sauvegarde locale indépendante de la version 2,5D.
+- Ancien état non archivé : aucune distribution téléchargeable correspondante.
+
+## Versions suivantes
+
+Après chaque mise à jour autorisée : ajouter une entrée précise, conserver les
+versions précédentes et créer un tag correspondant au code réellement livré.
+Utiliser par exemple `0.2.1` pour une correction et `0.3.0` pour un nouvel
+ensemble de fonctionnalités. Ces exemples ne sont pas une feuille de route.

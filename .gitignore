@@ -1,0 +1,28 @@
+# Sorties de compilation et diagnostics locaux
+*.exe
+*.log
+performances-*.txt
+verification-version-originale.json
+version-originale-empreintes.json
+
+# Archives de livraison générées séparément
+dist/
+*.zip
+
+# État local des outils
+.vs/
+.idea/
+bin/
+obj/
+*.user
+*.suo
+
+# Sauvegardes et secrets : jamais dans le dépôt
+*.bak
+*.tmp
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+civilisation*.xml
