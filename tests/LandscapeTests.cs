@@ -23,10 +23,11 @@ public static partial class PrototypeTests {
  }
  static void LandscapePreviews(){
   using(PrototypeWindow game=new PrototypeWindow(Demo(4,12),true)){game.CreateControl();game.InitializeRenderer();game.Camera.X=32;game.Camera.Y=32;game.Camera.Distance=104;game.Camera.Pitch=.88f;game.Camera.Yaw=1.25f;FullPreview(game,"apercu-3d-carte-etendue.png");game.Camera.X=46;game.Camera.Y=34;game.Camera.Distance=40;game.Camera.Pitch=.58f;game.Camera.Yaw=1.8f;FullPreview(game,"apercu-3d-reliefs-lac.png");
-   HudPane map=null;foreach(Control c in game.Controls)if(c is HudPane&&c.Width==174)map=(HudPane)c;CheckHud(map,"Mini-carte cliquable");map.Pointer=new Point(140,145);int count=game.World.Data.Buildings.Count;map.Buttons[0].Action();Check(game.Camera.X>24&&game.Camera.Y>24&&game.World.Data.Buildings.Count==count,"Mini-carte deplace la camera sans construire");
+   HudPane map=null;foreach(Control c in game.Controls)if(c is HudPane&&c.Name=="MiniMap")map=(HudPane)c;CheckHud(map,"Mini-carte cliquable");map.Pointer=new Point(140,145);int count=game.World.Data.Buildings.Count;map.Buttons[0].Action();Check(game.Camera.X>24&&game.Camera.Y>24&&game.World.Data.Buildings.Count==count,"Mini-carte deplace la camera sans construire");
    game.World.Data.Money=10000;game.World.Data.Resources=new double[]{1000,1000,1000,1000};Building elevated=null;for(int x=45;x<58&&elevated==null;x++)for(int y=8;y<20;y++)if(Landscape.Height(x+.5f,y+.5f)>5&&game.World.CanBuild(0,x,y)==null){game.World.Build(0,x,y);elevated=game.World.At(x,y);break;}
    Check(elevated!=null,"Habitat constructible sur les plateaux en altitude");game.Camera.X=elevated.X+.5f;game.Camera.Y=elevated.Y+.5f;game.Camera.Distance=10;game.Camera.Pitch=.65f;game.Camera.Yaw=1.3f;FullPreview(game,"apercu-3d-construction-relief.png");PointF roof=game.Camera.Project(new V3(elevated.X+.5f,elevated.Y+.5f,Landscape.BuildingBase(elevated.X,elevated.Y)+.7f),game.Scene.Width,game.Scene.Height);Check(game.PickAt((int)roof.X,(int)roof.Y)==elevated,"Selection d'un batiment en altitude respecte son socle");
   }
  }
 }
+
 

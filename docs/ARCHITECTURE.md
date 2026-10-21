@@ -17,7 +17,12 @@ Le jeu conserve son application Windows Forms, son rendu OpenGL et son modèle
   végétales. Les matériaux et leur microrelief sont définis dans `Renderer.cs`.
 - `src/Interface` : `GameWindow.cs` crée la fenêtre et gère le temps,
   les sauvegardes et diagnostics ; `SceneInteraction.cs` gère souris et
-  sélection ; `Hud.cs` et `RiverHud.cs` dessinent les panneaux.
+  sélection ; `Hud.cs` porte les fiches et composants interactifs.
+  `StrategyHud.cs` organise la barre de ressources et le bandeau inférieur,
+  `HudTheme.cs` dessine l'habillage, `MiniMapHud.cs` la mini-carte,
+  `RiverCommandsHud.cs` les commandes du fleuve et `RiverHud.cs` le bandeau
+  des convois. `BuildingPortraits.cs` produit les portraits depuis les modèles
+  du jeu et conserve un cache borné à 64 bitmaps, libéré à la fermeture.
 - `src/Platform` : `Program.cs` démarre l'application, `FramePump.cs` cadence
   le rendu et `ProjectPaths.cs` centralise l'accès aux ressources et diagnostics.
 
@@ -60,7 +65,10 @@ sont pas réécrits. Pour retrouver un ancien fichier, consulter ce plan actuel.
 ## Vérification
 
 Exécuter `Verifier-3D.cmd` : contrôles d'économie, sauvegardes, terrain,
-interface, modèles et rendu matériel. Les 101 contrôles incluent les 92 contrôles
+interface, modèles et rendu matériel. Les 129 contrôles incluent les 92 contrôles
 initiaux, six cas géométriques de sélection et trois contrôles supplémentaires
-de variantes humaines et de géométrie végétale. Les tests utilisent des parties
+de variantes humaines et de géométrie végétale, ainsi que 28 contrôles du
+bandeau et des interactions en trois résolutions. Les tests repèrent les panneaux
+par leur nom et vérifient les limites et les intersections dans les deux axes.
+Les tests utilisent des parties
 de démonstration et ne lancent pas la partie personnelle du joueur.

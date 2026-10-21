@@ -33,9 +33,10 @@ namespace Verdelia3D {
     return null;
    return best;
   }
-  void SceneDown(object sender,MouseEventArgs e){Scene.Focus();lastMouse=e.Location;if(e.Button==MouseButtons.Right||e.Button==MouseButtons.Middle){dragging=e.Button;Scene.Capture=true;return;}if(e.Button!=MouseButtons.Left)return;HoverAt(e.X,e.Y);if(Selected>=0){string error=World.Build(Selected,HoverX,HoverY);Status=error??Rules.Name(World.Data.Age,Selected)+" construit.";if(error==null)Save();}else{if(PickConvoy(e.X,e.Y))return;Inspected=PickAt(e.X,e.Y);if(Inspected!=null)ShowBuildingDetails(Inspected.Kind,Inspected);else CloseBuildingDetails();}overlayKey=null;InvalidateHud();}
+  void SceneDown(object sender,MouseEventArgs e){Scene.Focus();lastMouse=e.Location;if(e.Button==MouseButtons.Right||e.Button==MouseButtons.Middle){dragging=e.Button;Scene.Capture=true;return;}if(e.Button!=MouseButtons.Left)return;HoverAt(e.X,e.Y);if(Selected>=0){string error=World.Build(Selected,HoverX,HoverY);Status=error??Rules.Name(World.Data.Age,Selected)+" construit.";if(error==null)Save();}else{if(PickConvoy(e.X,e.Y))return;Inspected=PickAt(e.X,e.Y);CloseBuildingDetails();}overlayKey=null;InvalidateHud();}
   void SceneMove(object sender,MouseEventArgs e){if(dragging==MouseButtons.Right)Camera.Pan(e.X-lastMouse.X,e.Y-lastMouse.Y);else if(dragging==MouseButtons.Middle){Camera.Yaw-=(e.X-lastMouse.X)*.009f;Camera.Pitch=Math.Max(.35f,Math.Min(1.32f,Camera.Pitch+(e.Y-lastMouse.Y)*.006f));}else{HoverAt(e.X,e.Y);if(Selected>=0)InvalidateHud();}lastMouse=e.Location;}
  }
 }
+
 
 

@@ -5,6 +5,19 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.3.0 — Interface de stratégie
+
+- Barre de ressources compacte et illustrée, indicateurs et besoins visibles en haut.
+- Suppression de la colonne latérale au profit d'un bandeau de commandes inférieur.
+- Mini-carte en bas à droite avec l'emprise de la caméra.
+- Grille de construction illustrée par les modèles de Verdélia, avec portraits en cache.
+- Gestion du bâtiment sélectionné dans le bandeau ; fiche complète accessible via Détails ou i.
+- Recherche, récoltes, amélioration et commerce adaptés à la nouvelle disposition.
+- Habillage original en pierre, bois et bronze, inspiré des repères des jeux de stratégie historiques.
+- 129 contrôles réussis, dont des clics simulés et les quatre onglets vérifiés
+  en 1120 × 740, 1500 × 940 et 1920 × 1080.
+- Mécaniques, coûts, modèles 3D et sauvegardes inchangés.
+
 ## 0.2.2 — Modèles et matériaux plus détaillés
 
 - Tuiles et ardoises en relief, chaume en faisceaux et couvertures coniques par rangées.
@@ -78,5 +91,6 @@ Après chaque mise à jour autorisée : ajouter une entrée précise, conserver 
 versions précédentes et créer un tag correspondant au code réellement livré.
 Utiliser par exemple `0.2.1` pour une correction et `0.3.0` pour un nouvel
 ensemble de fonctionnalités. Ces exemples ne sont pas une feuille de route.
+
 
 

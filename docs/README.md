@@ -6,6 +6,7 @@
 - [Notes de la version 0.2.0](releases/0.2.0.md).
 - [Notes de la version 0.2.1](releases/0.2.1.md).
 - [Notes de la version 0.2.2 : modèles et matériaux](releases/0.2.2.md).
+- [Notes de la version 0.3.0 : interface de stratégie](releases/0.3.0.md).
 - [Journal des évolutions approuvées](../EVOLUTIONS_APPROUVEES.md).
 - [Référence historique verrouillée](../REFERENCE_VERROUILLEE_2026-10-21.txt).
 
@@ -18,6 +19,11 @@ actuelle est décrite dans l'architecture ci-dessus. Les anciennes archives
 de livraison sont conservées dans `dist` et ne sont pas réécrites.
 
 ## Aperçus
+
+- **Version 0.3.0** : [interface](apercus/0.3.0/interface.png),
+  [bâtiment sélectionné](apercus/0.3.0/selection.png),
+  [recherche en petite fenêtre](apercus/0.3.0/recherche.png),
+  [commerce](apercus/0.3.0/commerce.png).
 
 - **Version 0.2.2** : [maison](apercus/0.2.2/maison.png),
   [village](apercus/0.2.2/village.png), [habitants](apercus/0.2.2/habitants.png),

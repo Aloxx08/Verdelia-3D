@@ -2,6 +2,10 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+L'interface de stratégie regroupe les ressources en haut, les commandes et
+la gestion des bâtiments dans un bandeau inférieur et la mini-carte en bas
+à droite. Les portraits sont issus des modèles de Verdélia.
+
 ## Jouer
 
 Double-cliquer sur **Jouer-3D.cmd** : il compile puis ouvre le jeu.
@@ -42,4 +46,4 @@ racine pour leur lecture obligatoire ; la référence n'a pas été modifiée.
 Pour préparer une archive après compilation : `powershell -NoProfile -File build\Package.ps1`.
 Chaque archive est conservée dans `dist` avec son empreinte SHA-256.
 
-![Architecture détaillée — version 0.2.2](docs/apercus/0.2.2/maison.png)
+![Interface de stratégie — version 0.3.0](docs/apercus/0.3.0/interface.png)

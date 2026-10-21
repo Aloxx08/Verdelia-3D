@@ -21,6 +21,33 @@ compte, service réseau ou installation de moteur externe n'est nécessaire.
 Les modèles sont procéduraux et originaux ; aucun fichier d'Anno n'est utilisé.
 Les erreurs de compilation sont dans `artifacts/logs/compilation-3d.log`.
 
+## Interface de stratégie (0.3.0)
+
+La barre supérieure rassemble les stocks, le trésor, la population, l'époque
+et les indicateurs de gestion. Les variations sont affichées sous les stocks ;
+les besoins non couverts sont mis en évidence.
+
+Le bandeau inférieur contient les onglets **Bâtiments**, **Évolution**,
+**Produire** et **Fleuve**, ainsi que Mobiliser, Sauvegarder et Ombres.
+Les portraits proviennent des modèles du jeu et sont conservés en cache.
+
+- Choisir un portrait de construction active le placement sans dépenser.
+- Cliquer sur un bâtiment de la carte affiche sa gestion dans le bandeau.
+- **Détails** ou **i** ouvre la fiche complète, défilante à la molette.
+- Ouvrir les détails d'un projet interrompt le placement ; **Choisir un
+  emplacement** permet de le reprendre. **Annuler** ou Échap l'abandonne.
+- La mini-carte est en bas à droite ; elle montre l'emprise de la vue et permet
+  de déplacer la caméra. Le suivi d'un convoi est dans Fleuve > Commerce.
+- Acheter ou vendre utilise le lot sélectionné (1, 5 ou 10), seulement à quai.
+  Changer de lot ne réalise aucune transaction.
+
+Disposition vérifiée en 1120 × 740, 1500 × 940 et 1920 × 1080.
+Les règles, les prix, les commandes clavier et les sauvegardes sont conservés.
+
+L'organisation prend pour repère la [présentation officielle de l'interface
+et des ressources d'Age of Empires II DE](https://www.ageofempires.com/learn-to-play/control-resources-aoe2/),
+avec un habillage et des portraits propres à Verdélia.
+
 ## Deux versions indépendantes
 
 Tout le nouveau code, les exécutables, les captures et les rapports sont dans
@@ -58,11 +85,11 @@ icônes, manifeste et exécutables initiaux. Les journaux que l'autre jeu peut
 | Recentrer | Début |
 | Voir toute la carte | M |
 | Aller dans une autre zone | Cliquer sur la mini-carte en bas à gauche |
-| Construire | Choisir une famille à droite, puis cliquer une parcelle libre |
+| Construire | Choisir une famille dans le bandeau inférieur, puis cliquer une parcelle libre |
 | Annuler le placement ou l'inspection | Échap |
 | Inspecter un bâtiment | Clic gauche sur son volume |
-| Mobiliser | Bouton à droite ou Espace |
-| Sauvegarder | Bouton à droite ou Ctrl+S |
+| Mobiliser | Bouton Mobiliser dans le bandeau inférieur ou Espace |
+| Sauvegarder | Bouton Sauvegarder dans le bandeau inférieur ou Ctrl+S |
 | Activer/désactiver les ombres | Bouton « Ombres » |
 
 Le placement utilise un rayon de la caméra vers le terrain. Son aperçu est
@@ -189,7 +216,7 @@ statique et la mémoire du processus pendant une partie.
 `artifacts/tests/PrototypeTests.exe` sans ouvrir de partie utilisateur. Les sauvegardes de
 test sont temporaires et créées dans ce dossier.
 
-**101 contrôles ont réussi** : séparation des sauvegardes, géométrie et ombres
+**129 contrôles ont réussi** : séparation des sauvegardes, géométrie et ombres
 GPU, caméra sans reconstruction, projection au sol, construction, recherche,
 progression, aperçu de placement, sélection sur une toiture, petite fenêtre,
 rendu des huit époques, effet réel du bouton d'ombres, stabilité du cache sur
@@ -324,6 +351,7 @@ Les scènes de vie lues par `AmbientLife` ne donnent pas lieu au même bandeau
 de notification que dans l'interface 2,5D. Il n'y a pas encore de bouton de
 réinitialisation de partie dans ce prototype. Les tests hors écran et les
 contrôles automatisés ne remplacent pas une session prolongée de jeu manuel.
+
 
 
 

@@ -21,11 +21,12 @@ public static partial class PrototypeTests {
   world.Data.Resources[0]=0;BuildingEffects stopped=world.Describe(new Building(2,7,7){Era=4});Check(stopped.Output[3]==0&&stopped.Potential>0,"Fiche atelier distingue fabrication arretee et potentiel");
  }
  static void BuildingCardPreviews(){
-  using(PrototypeWindow game=new PrototypeWindow(Demo(4,12),true)){game.CreateControl();game.InitializeRenderer();game.ClientSize=new Size(1120,740);game.Tab=2;game.ShowBuildingDetails(2,null);FullPreview(game,"apercu-3d-fiche-atelier.png");HudPane card=null,side=null;foreach(Control c in game.Controls){if(c is HudPane&&c.Width==386)card=(HudPane)c;if(c is HudPane&&c.Width==326)side=(HudPane)c;}CheckHud(card,"Fiche detaillee en petite fenetre");CheckHud(side,"Boutons information du catalogue");
+  using(PrototypeWindow game=new PrototypeWindow(Demo(4,12),true)){game.CreateControl();game.InitializeRenderer();game.ClientSize=new Size(1120,740);game.Tab=2;game.ShowBuildingDetails(2,null);FullPreview(game,"apercu-3d-fiche-atelier.png");HudPane card=null,side=null;foreach(Control c in game.Controls){if(c is HudPane&&c.Name=="BuildingDetails")card=(HudPane)c;if(c is HudPane&&c.Name=="Commands")side=(HudPane)c;}CheckHud(card,"Fiche detaillee en petite fenetre");CheckHud(side,"Boutons information du catalogue");
    typeof(HudPane).GetMethod("OnMouseWheel",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(card,new object[]{new MouseEventArgs(MouseButtons.None,0,100,100,-1440)});FullPreview(game,"apercu-3d-fiche-atelier-suite.png");CheckHud(card,"Fiche detaillee apres defilement");
    game.ShowBuildingDetails(0,game.World.Data.Buildings[0]);FullPreview(game,"apercu-3d-fiche-logement.png");CheckHud(card,"Fiche du logement existant");
    game.ShowBuildingDetails(7,null);FullPreview(game,"apercu-3d-fiche-bucheron.png");
   }
  }
 }
+
 
