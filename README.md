@@ -42,4 +42,4 @@ racine pour leur lecture obligatoire ; la référence n'a pas été modifiée.
 Pour préparer une archive après compilation : `powershell -NoProfile -File build\Package.ps1`.
 Chaque archive est conservée dans `dist` avec son empreinte SHA-256.
 
-![Port et commerce fluvial](docs/apercus/apercu-3d-port-epoque-4.png)
+![Architecture détaillée — version 0.2.2](docs/apercus/0.2.2/maison.png)

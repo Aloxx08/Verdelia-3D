@@ -5,6 +5,7 @@
 - [Historique des versions](CHANGELOG.md).
 - [Notes de la version 0.2.0](releases/0.2.0.md).
 - [Notes de la version 0.2.1](releases/0.2.1.md).
+- [Notes de la version 0.2.2 : modèles et matériaux](releases/0.2.2.md).
 - [Journal des évolutions approuvées](../EVOLUTIONS_APPROUVEES.md).
 - [Référence historique verrouillée](../REFERENCE_VERROUILLEE_2026-10-21.txt).
 
@@ -17,6 +18,10 @@ actuelle est décrite dans l'architecture ci-dessus. Les anciennes archives
 de livraison sont conservées dans `dist` et ne sont pas réécrites.
 
 ## Aperçus
+
+- **Version 0.2.2** : [maison](apercus/0.2.2/maison.png),
+  [village](apercus/0.2.2/village.png), [habitants](apercus/0.2.2/habitants.png),
+  [port](apercus/0.2.2/port.png).
 
 - [Territoire agrandi](apercus/apercu-3d-carte-etendue.png).
 - [Habitants détaillés](apercus/apercu-3d-habitants-detail.png).

@@ -5,6 +5,23 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.2.2 — Modèles et matériaux plus détaillés
+
+- Tuiles et ardoises en relief, chaume en faisceaux et couvertures coniques par rangées.
+- Fenêtres sur quatre façades, encadrements épais, appuis, volets en planches,
+  portes à l'échelle des habitants, marches, chevrons et gouttières selon l'époque.
+- Moulin avec corps effilé et détails de couverture.
+- Habitants : silhouette et tête profilées, épaules moins sphériques, visage,
+  doigts et détails vestimentaires réservés aux vues proches.
+- Arbres : fourches ramifiées, couronnes irrégulières séparées et conifères en rameaux.
+- Palette plus sobre, microrelief de pierre, enduit, bois et brique ; vitres
+  historiques plus sombres et réaction douce de la végétation à contre-jour.
+- Modèles répartis dans des fichiers dédiés à l'architecture, aux habitants,
+  à la végétation et aux surfaces.
+- Compilation réussie, 101 contrôles validés, dont 288 variantes de bâtiments.
+- Les règles, sauvegardes, commandes et interfaces ne changent pas. Le rendu
+  reste procédural et stylisé, sans textures photographiques ni assets externes.
+
 ## 0.2.1 — Organisation du projet et simplification du code
 
 - Sources classées par responsabilité : simulation, rendu, interface et plateforme.
@@ -61,4 +78,5 @@ Après chaque mise à jour autorisée : ajouter une entrée précise, conserver 
 versions précédentes et créer un tag correspondant au code réellement livré.
 Utiliser par exemple `0.2.1` pour une correction et `0.3.0` pour un nouvel
 ensemble de fonctionnalités. Ces exemples ne sont pas une feuille de route.
+
 

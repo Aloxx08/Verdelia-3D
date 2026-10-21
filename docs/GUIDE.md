@@ -189,7 +189,7 @@ statique et la mémoire du processus pendant une partie.
 `artifacts/tests/PrototypeTests.exe` sans ouvrir de partie utilisateur. Les sauvegardes de
 test sont temporaires et créées dans ce dossier.
 
-**98 contrôles ont réussi** : séparation des sauvegardes, géométrie et ombres
+**101 contrôles ont réussi** : séparation des sauvegardes, géométrie et ombres
 GPU, caméra sans reconstruction, projection au sol, construction, recherche,
 progression, aperçu de placement, sélection sur une toiture, petite fenêtre,
 rendu des huit époques, effet réel du bouton d'ombres, stabilité du cache sur
@@ -324,5 +324,6 @@ Les scènes de vie lues par `AmbientLife` ne donnent pas lieu au même bandeau
 de notification que dans l'interface 2,5D. Il n'y a pas encore de bouton de
 réinitialisation de partie dans ce prototype. Les tests hors écran et les
 contrôles automatisés ne remplacent pas une session prolongée de jeu manuel.
+
 
 

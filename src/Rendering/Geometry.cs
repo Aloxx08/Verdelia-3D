@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 
@@ -30,7 +30,7 @@ namespace Verdelia3D {
   public PointF Project(V3 point,int width,int height){float[] m=Matrix(width/(float)height);float x=m[0]*point.X+m[4]*point.Y+m[8]*point.Z+m[12],y=m[1]*point.X+m[5]*point.Y+m[9]*point.Z+m[13],w=m[3]*point.X+m[7]*point.Y+m[11]*point.Z+m[15];return new PointF((x/w+1)*width/2,(1-y/w)*height/2);}
   public void Pan(float dx,float dy){float k=Distance*.0014f;X+=(-dx*(float)Math.Sin(Yaw)+dy*(float)Math.Cos(Yaw))*k;Y+=(dx*(float)Math.Cos(Yaw)+dy*(float)Math.Sin(Yaw))*k;X=Math.Max(-3,Math.Min(Verdelia.Rules.MapSize+2,X));Y=Math.Max(-3,Math.Min(Verdelia.Rules.MapSize+2,Y));}
  }
- public sealed class Mesh {
+ public sealed partial class Mesh {
   readonly List<float> vertices=new List<float>(12000);public float Ox,Oy,Oz;float angle,cosine=1,sine;public float Angle{get{return angle;}set{if(angle==value)return;angle=value;cosine=(float)Math.Cos(value);sine=(float)Math.Sin(value);}}
   public bool FollowTerrain;public int Material;public int Count {get{return vertices.Count/11;}}public float[] Data(){return vertices.ToArray();}public void Clear(){vertices.Clear();Material=0;FollowTerrain=false;}
   public int CopyData(ref float[] destination){if(destination==null||destination.Length<vertices.Count)destination=new float[Math.Max(vertices.Count,vertices.Count*3/2)];vertices.CopyTo(destination);return vertices.Count;}
@@ -45,8 +45,8 @@ namespace Verdelia3D {
    V3 axis=(b-a).Unit,u=V3.Cross(axis,Math.Abs(axis.Z)>.9f?new V3(1,0,0):new V3(0,0,1)).Unit,v=V3.Cross(axis,u);float slope=(bottom-top)/Math.Max(.001f,(b-a).Length);
    for(int i=0;i<sides;i++){double aa=i*Math.PI*2/sides,bb=(i+1)*Math.PI*2/sides;V3 p=u*(float)Math.Cos(aa)+v*(float)Math.Sin(aa),q=u*(float)Math.Cos(bb)+v*(float)Math.Sin(bb),np=(p+axis*slope).Unit,nq=(q+axis*slope).Unit;SmoothTri(a+p*bottom,np,a+q*bottom,nq,b+q*top,nq,color);SmoothTri(a+p*bottom,np,b+q*top,nq,b+p*top,np,color);SmoothTri(b,axis,b+p*top,axis,b+q*top,axis,color);}
   }
-  public void Body(float[] heights,float[] widths,float[] depths,Color color){
-   const int sides=10;for(int r=0;r<heights.Length-1;r++)for(int i=0;i<sides;i++){double a=i*Math.PI*2/sides,b=(i+1)*Math.PI*2/sides;float ca=(float)Math.Cos(a),sa=(float)Math.Sin(a),cb=(float)Math.Cos(b),sb=(float)Math.Sin(b);V3 p=new V3(widths[r]*ca,depths[r]*sa,heights[r]),q=new V3(widths[r]*cb,depths[r]*sb,heights[r]),pp=new V3(widths[r+1]*ca,depths[r+1]*sa,heights[r+1]),qq=new V3(widths[r+1]*cb,depths[r+1]*sb,heights[r+1]);float dz=heights[r+1]-heights[r];V3 na=new V3(ca/Math.Max(.001f,widths[r]),sa/Math.Max(.001f,depths[r]),((widths[r]-widths[r+1])*ca*ca/widths[r]+(depths[r]-depths[r+1])*sa*sa/depths[r])/dz).Unit,nb=new V3(cb/widths[r],sb/depths[r],((widths[r]-widths[r+1])*cb*cb/widths[r]+(depths[r]-depths[r+1])*sb*sb/depths[r])/dz).Unit;SmoothTri(p,na,q,nb,qq,nb,color);SmoothTri(p,na,qq,nb,pp,na,color);}
+  public void Body(float[] heights,float[] widths,float[] depths,Color color,int sides=10){
+   for(int r=0;r<heights.Length-1;r++)for(int i=0;i<sides;i++){double a=i*Math.PI*2/sides,b=(i+1)*Math.PI*2/sides;float ca=(float)Math.Cos(a),sa=(float)Math.Sin(a),cb=(float)Math.Cos(b),sb=(float)Math.Sin(b);V3 p=new V3(widths[r]*ca,depths[r]*sa,heights[r]),q=new V3(widths[r]*cb,depths[r]*sb,heights[r]),pp=new V3(widths[r+1]*ca,depths[r+1]*sa,heights[r+1]),qq=new V3(widths[r+1]*cb,depths[r+1]*sb,heights[r+1]);float dz=heights[r+1]-heights[r];V3 na=new V3(ca/Math.Max(.001f,widths[r]),sa/Math.Max(.001f,depths[r]),((widths[r]-widths[r+1])*ca*ca/widths[r]+(depths[r]-depths[r+1])*sa*sa/depths[r])/dz).Unit,nb=new V3(cb/widths[r],sb/depths[r],((widths[r]-widths[r+1])*cb*cb/widths[r]+(depths[r]-depths[r+1])*sb*sb/depths[r])/dz).Unit;SmoothTri(p,na,q,nb,qq,nb,color);SmoothTri(p,na,qq,nb,pp,na,color);}
   }
   public void Tri(V3 a,V3 b,V3 c,Color color){a=Transform(a);b=Transform(b);c=Transform(c);V3 n=V3.Cross(b-a,c-a).Unit;Vertex(a,n,color);Vertex(b,n,color);Vertex(c,n,color);}
   public void Quad(V3 a,V3 b,V3 c,V3 d,Color color){Tri(a,b,c,color);Tri(a,c,d,color);}
@@ -54,13 +54,13 @@ namespace Verdelia3D {
   public void Roof(float x,float y,float z,float w,float d,float rise,Color color){
    int previous=Material;Material=color.R>150&&color.G>130&&color.B<color.G*.77?12:5;
    float edge=.055f,mid=y+d/2;V3 a=new V3(x-edge,y-edge,z),b=new V3(x+w+edge,y-edge,z),c=new V3(x+w+edge,y+d+edge,z),e=new V3(x-edge,y+d+edge,z),p=new V3(x-edge,mid,z+rise),q=new V3(x+w+edge,mid,z+rise);
-   Quad(a,b,q,p,color);Quad(p,q,c,e,color);Material=previous;Tri(a,p,e,Color.FromArgb(173,158,130));Tri(b,c,q,Color.FromArgb(173,158,130));
+   Quad(a,b,q,p,color);Quad(p,q,c,e,color);RoofCourses(a,b,p,q,color,Material==12);RoofCourses(e,c,p,q,color,Material==12);Material=previous;Tri(a,p,e,Color.FromArgb(173,158,130));Tri(b,c,q,Color.FromArgb(173,158,130));
    Box(x-edge,y+d+edge-.018f,z-.025f,w+edge*2,.018f,.03f,Color.FromArgb(92,66,48));Box(x-edge,y-edge,z-.025f,w+edge*2,.018f,.03f,Color.FromArgb(92,66,48));
    Taper(p+new V3(0,0,.007f),q+new V3(0,0,.007f),.018f,.018f,color,8);
    if(rise>.2f){for(int side=0;side<2;side++){float yy=side==0?y-edge:y+d+edge;Beam(new V3(x-edge,yy,z-.018f),p,.012f,Color.FromArgb(99,77,52));Beam(new V3(x+w+edge,yy,z-.018f),q,.012f,Color.FromArgb(99,77,52));}}
    Material=previous;
   }
-  public void HipRoof(float x,float y,float z,float w,float d,float rise,Color color){int previous=Material;Material=5;V3 a=new V3(x,y,z),b=new V3(x+w,y,z),c=new V3(x+w,y+d,z),e=new V3(x,y+d,z),p=new V3(x+w*.25f,y+d*.5f,z+rise),q=new V3(x+w*.75f,y+d*.5f,z+rise);Quad(a,b,q,p,color);Quad(p,q,c,e,color);Tri(a,p,e,color);Tri(b,c,q,color);Taper(p,q,.015f,.015f,color,8);Material=previous;}
+  public void HipRoof(float x,float y,float z,float w,float d,float rise,Color color){int previous=Material;Material=5;V3 a=new V3(x,y,z),b=new V3(x+w,y,z),c=new V3(x+w,y+d,z),e=new V3(x,y+d,z),p=new V3(x+w*.25f,y+d*.5f,z+rise),q=new V3(x+w*.75f,y+d*.5f,z+rise);Quad(a,b,q,p,color);Quad(p,q,c,e,color);Tri(a,p,e,color);Tri(b,c,q,color);RoofCourses(a,b,p,q,color,false);RoofCourses(e,c,p,q,color,false);Taper(p,q,.015f,.015f,color,8);Material=previous;}
   public void Cylinder(float x,float y,float z,float radius,float h,Color color,int sides){for(int i=0;i<sides;i++){double a=i*Math.PI*2/sides,b=(i+1)*Math.PI*2/sides;V3 p=new V3(x+(float)Math.Cos(a)*radius,y+(float)Math.Sin(a)*radius,z),q=new V3(x+(float)Math.Cos(b)*radius,y+(float)Math.Sin(b)*radius,z),pp=p+new V3(0,0,h),qq=q+new V3(0,0,h);Quad(p,q,qq,pp,color);Tri(new V3(x,y,z+h),pp,qq,color);}}
   public void Cone(float x,float y,float z,float radius,float h,Color color,int sides){for(int i=0;i<sides;i++){double a=i*Math.PI*2/sides,b=(i+1)*Math.PI*2/sides;Tri(new V3(x+(float)Math.Cos(a)*radius,y+(float)Math.Sin(a)*radius,z),new V3(x+(float)Math.Cos(b)*radius,y+(float)Math.Sin(b)*radius,z),new V3(x,y,z+h),color);}}
   public void Sphere(float x,float y,float z,float rx,float ry,float rz,Color color){RoundSurface(x,y,z,rx,ry,rz,color,10,16);}
@@ -72,3 +72,4 @@ namespace Verdelia3D {
   public void Beam(V3 a,V3 b,float radius,Color color){V3 dir=(b-a).Unit,u=V3.Cross(dir,Math.Abs(dir.Z)>.9f?new V3(1,0,0):new V3(0,0,1)).Unit*radius,v=V3.Cross(dir,u).Unit*radius;for(int i=0;i<6;i++){double aa=i*Math.PI/3,bb=(i+1)*Math.PI/3;V3 p=u*(float)Math.Cos(aa)+v*(float)Math.Sin(aa),q=u*(float)Math.Cos(bb)+v*(float)Math.Sin(bb);Quad(a+p,a+q,b+q,b+p,color);}}
  }
 }
+

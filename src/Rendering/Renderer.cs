@@ -53,12 +53,13 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(
 void main(){vec3 light=normalize(vec3(-26.0,-32.0,43.0));vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;
 vec3 color=pow(vColor.rgb,vec3(2.2));
 vec2 uv=abs(n.z)>.65?vWorld.xy:(abs(n.x)>abs(n.y)?vWorld.yz:vWorld.xz);float material=floor(vMaterial+.5);float detail=1.0-smoothstep(.012,.08,length(fwidth(uv)));
-float coarse=noise(uv*7.0),fine=noise(uv*95.0);float texture=.97+.06*coarse;
+float coarse=noise(uv*7.0),fine=noise(uv*95.0);float texture=.97+.06*coarse;float relief=0.0;
 if(material==1.0){float patches=noise(vWorld.xy*.55)*.6+noise(vWorld.xy*3.0)*.4;texture=.78+.39*patches+detail*(fine-.5)*.13;float rock=smoothstep(.12,.4,1.0-n.z)*.8+smoothstep(5.5,10.0,vWorld.z)*.45;rock=clamp(rock,0.0,1.0);color=mix(color,vec3(.25,.245,.22),rock);color=mix(color*vec3(.86,.95,.79),color*vec3(1.10,1.04,.91),patches);}
-if(material==2.0){texture=.82+.26*coarse+detail*(fine-.5)*.19;}
-if(material==3.0){float grain=noise(vec2(uv.x*110.0+sin(uv.y*12.0)*2.0,uv.y*5.0));texture=.75+.35*grain;texture=mix(.95,texture,detail);}
-if(material==4.0){texture=.9+.13*coarse+detail*(fine-.5)*.10;texture*=.87+.13*smoothstep(.08,.48,vWorld.z);}
-if(material==5.0||material==11.0){float rows=material==5.0?24.0:19.0;vec2 tiled=uv*vec2(material==5.0?28.0:11.0,rows);float row=floor(tiled.y);tiled.x+=mod(row,2.0)*.5;vec2 f=fract(tiled);float seam=(1.0-smoothstep(.025,.09,min(f.x,f.y)))*detail;texture=.83+.26*hash(floor(tiled));color=mix(color,color*vec3(.47,.47,.43),seam*.65);}
+if(material==2.0){texture=.87+.19*coarse+detail*(fine-.5)*.14;relief=(coarse*.0015+fine*.0006)*detail;}
+if(material==3.0){float grain=noise(vec2(uv.x*110.0+sin(uv.y*12.0)*2.0,uv.y*5.0));texture=mix(.95,.8+.28*grain,detail);relief=grain*.00065*detail;}
+if(material==4.0){texture=.92+.1*coarse+detail*(fine-.5)*.07;texture*=.9+.1*smoothstep(.08,.48,vWorld.z);relief=fine*.00045*detail;}
+if(material==5.0){texture=.94+.1*coarse+detail*(fine-.5)*.1;relief=fine*.0005*detail;}
+if(material==11.0){vec2 tiled=uv*vec2(11.0,19.0);tiled.x+=mod(floor(tiled.y),2.0)*.5;vec2 f=fract(tiled);float edge=min(min(f.x,1.0-f.x),min(f.y,1.0-f.y));float mortar=1.0-smoothstep(.025,.09,edge);texture=.9+.15*hash(floor(tiled));color=mix(color,vec3(.19,.17,.135),mortar*.55*detail);relief=(1.0-mortar)*.0015*detail;}
 if(material==6.0){texture=.72+.42*noise(uv*23.0)+detail*(fine-.5)*.2;}
 if(material==7.0){texture=.94+detail*(fine-.5)*.13;}
 if(material==8.0){texture=.98;}
@@ -66,11 +67,12 @@ if(material==9.0){texture=.83+.3*noise(uv*3.0);}
 if(material==10.0){texture=.8+.27*coarse+detail*(fine-.5)*.2;}
 if(material==12.0){texture=.82+.22*noise(vec2(uv.x*130.0,uv.y*11.0));texture=mix(.93,texture,detail);}
 color*=texture;
+if(relief>0.0){vec3 dx=dFdx(vWorld),dy=dFdy(vWorld);vec3 tx=cross(dy,n),ty=cross(n,dx);float determinant=dot(dx,tx);vec3 gradient=dFdx(relief)*tx+dFdy(relief)*ty;n=normalize(abs(determinant)*n-sign(determinant)*gradient);}
 if(uWater>.5){n=normalize(vec3(.06*sin(vWorld.x*4.0+uTime*1.1),.05*cos(vWorld.y*4.5-uTime*.8),1.0));float ripple=sin(vWorld.x*7.0+vWorld.y*3.0+uTime)*sin(vWorld.y*5.0-uTime*.8);color*=.95+.1*ripple;}
 float diffuse=max(dot(n,light),0.0);float visibility=1.0;vec3 coord=vShadow.xyz/vShadow.w*.5+.5;
 if(uUseShadow>.5&&coord.x>0.0&&coord.x<1.0&&coord.y>0.0&&coord.y<1.0){float bias=max(.00035,.0011*(1.0-diffuse));float shade=0.0;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float z=texture2D(uShadow,coord.xy+vec2(float(x),float(y))/2048.0).r;shade+=coord.z-bias>z?1.0:0.0;}visibility=1.0-shade/9.0*.70;}
 vec3 ambient=vec3(.34,.40,.47)*(.72+.28*max(n.z,0.0));vec3 radiance=color*(ambient+vec3(1.02,.95,.82)*diffuse*visibility*.95);
-vec3 view=normalize(uEye-vWorld);float spec=pow(max(dot(n,normalize(light+view)),0.0),uWater>.5?70.0:material==9.0?90.0:28.0);radiance+=vec3(1.0,.96,.86)*spec*visibility*(uWater>.5?.33:material==9.0?.32:material==8.0?.035:.012);
+vec3 view=normalize(uEye-vWorld);if(material==6.0)radiance+=color*.12*pow(max(dot(view,-light),0.0),3.0)*visibility;float spec=pow(max(dot(n,normalize(light+view)),0.0),uWater>.5?70.0:material==9.0?90.0:28.0);radiance+=vec3(1.0,.96,.86)*spec*visibility*(uWater>.5?.33:material==9.0?.32:material==8.0?.035:.012);
 float fog=smoothstep(60.0,210.0,distance(uEye,vWorld));vec3 result=pow(max(radiance,vec3(0.0)),vec3(1.0/2.2));result=mix(result,vec3(.63,.73,.77),fog*.8);gl_FragColor=vec4(result,vColor.a*uOpacity);}";
  }
  public sealed class SceneControl:Control {

@@ -12,6 +12,9 @@ Le jeu conserve son application Windows Forms, son rendu OpenGL et son modèle
   `Models.cs` et `RiverModels.cs`, OpenGL dans `Renderer.cs`. La construction
   et l'actualisation des maillages de la fenêtre sont dans `SceneRendering.cs`.
   `RayBounds.cs` calcule les intersections de sélection sans tableaux temporaires.
+  `ArchitectureModels.cs`, `ResidentModels.cs` et `FoliageModels.cs` portent les
+  détails de chaque famille ; `SurfaceGeometry.cs` les couvertures et couronnes
+  végétales. Les matériaux et leur microrelief sont définis dans `Renderer.cs`.
 - `src/Interface` : `GameWindow.cs` crée la fenêtre et gère le temps,
   les sauvegardes et diagnostics ; `SceneInteraction.cs` gère souris et
   sélection ; `Hud.cs` et `RiverHud.cs` dessinent les panneaux.
@@ -57,6 +60,7 @@ sont pas réécrits. Pour retrouver un ancien fichier, consulter ce plan actuel.
 ## Vérification
 
 Exécuter `Verifier-3D.cmd` : contrôles d'économie, sauvegardes, terrain,
-interface, modèles et rendu matériel. Les 98 contrôles incluent les 92 contrôles
-existants et six cas géométriques de sélection. Les tests utilisent des parties
+interface, modèles et rendu matériel. Les 101 contrôles incluent les 92 contrôles
+initiaux, six cas géométriques de sélection et trois contrôles supplémentaires
+de variantes humaines et de géométrie végétale. Les tests utilisent des parties
 de démonstration et ne lancent pas la partie personnelle du joueur.
