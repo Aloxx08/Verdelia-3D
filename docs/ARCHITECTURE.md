@@ -58,9 +58,13 @@ du joueur gardent leur emplacement utilisateur et leur format XML.
 ## Documentation protégée
 
 `AGENTS.md`, `REFERENCE_VERROUILLEE_2026-10-21.txt` et
-`EVOLUTIONS_APPROUVEES.md` restent à la racine. Les deux premiers conservent
-leurs octets et leur attribut de lecture seule. Leurs chemins historiques ne
-sont pas réécrits. Pour retrouver un ancien fichier, consulter ce plan actuel.
+`EVOLUTIONS_APPROUVEES.md` restent à la racine. La référence d'origine conserve
+ses octets et sa lecture seule. AGENTS.md a été complété avec l'autorisation
+explicite du propriétaire pour la consolidation documentaire du 21 octobre 2026,
+puis remis en lecture seule. Le bilan dans `docs/references` rassemble les travaux,
+les demandes et les limites des accords ; il est également en lecture seule.
+Les empreintes voisines permettent de vérifier cet état historique. Les anciens
+chemins de la référence ne sont pas réécrits. Consulter ce plan pour les retrouver.
 
 ## Vérification
 

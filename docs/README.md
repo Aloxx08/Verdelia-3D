@@ -1,5 +1,20 @@
 # Documentation de Verdélia 3D
 
+## À relire avant chaque intervention
+
+Les [consignes obligatoires](../AGENTS.md) imposent la lecture intégrale de la
+[référence d'origine](../REFERENCE_VERROUILLEE_2026-10-21.txt), du
+[journal des accords](../EVOLUTIONS_APPROUVEES.md), du
+[bilan consolidé des travaux et autorisations](references/BILAN_APPROUVE_2026-10-21.md)
+et de cet index. Les [empreintes de contrôle](references/EMPREINTES_2026-10-21.sha256)
+identifient le bilan et les fichiers du jeu à la version 0.3.0.
+
+Aucun détail approuvé ni document de référence ne doit être réécrit sans accord
+explicite portant sur le changement concerné. L'autorisation de consolidation
+du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futures.
+
+## Documents du projet
+
 - [Guide complet : installation, commandes et systèmes du jeu](GUIDE.md).
 - [Architecture et maintenance du code](ARCHITECTURE.md).
 - [Historique des versions](CHANGELOG.md).
