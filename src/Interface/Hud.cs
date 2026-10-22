@@ -104,7 +104,7 @@ namespace Verdelia3D {
    Button(g,buildingCard,"Fermer les détails",new RectangleF(18,buildingCard.Height-38,buildingCard.Width-36,27),delegate{CloseBuildingDetails();Scene.Focus();},false);
   }
   // Vector pictograms: one recognizable silhouette per construction category.
-  void DrawBuildingIcon(Graphics g,int kind,RectangleF rect,bool unlocked,bool affordable){
+  static void DrawBuildingIcon(Graphics g,int kind,RectangleF rect,bool unlocked,bool affordable){
    GraphicsState state=g.Save();
    try{
     g.TranslateTransform(rect.X,rect.Y);g.ScaleTransform(rect.Width/32,rect.Height/32);
@@ -112,6 +112,8 @@ namespace Verdelia3D {
     using(Pen p=new Pen(accent,1.7f))using(Brush b=new SolidBrush(accent))using(Brush leaf=new SolidBrush(unlocked?Green:accent)){
      p.StartCap=p.EndCap=LineCap.Round;p.LineJoin=LineJoin.Round;
      switch(kind){
+      case 12:
+       g.DrawPolygon(p,new PointF[]{new PointF(3,13),new PointF(16,4),new PointF(29,13)});g.DrawLine(p,3,28,29,28);for(int i=0;i<3;i++)g.DrawRectangle(p,6+i*8,14,4,12);g.DrawLine(p,16,4,16,0);g.DrawLine(p,16,0,24,2);break;
       case 10:
        g.DrawEllipse(p,13,2,6,6);g.DrawLine(p,16,8,16,28);g.DrawLine(p,9,12,23,12);g.DrawArc(p,4,9,24,20,0,180);g.DrawLines(p,new PointF[]{new PointF(3,19),new PointF(4,25),new PointF(9,22)});g.DrawLines(p,new PointF[]{new PointF(23,22),new PointF(28,25),new PointF(29,19)});break;
       case 11:

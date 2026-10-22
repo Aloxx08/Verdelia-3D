@@ -11,7 +11,7 @@ public static partial class PrototypeTests {
  static HudButton Command(HudPane pane,string prefix){foreach(HudButton button in pane.Buttons)if(button.Label!=null&&button.Label.StartsWith(prefix,StringComparison.Ordinal))return button;throw new Exception("Commande introuvable : "+prefix);}
  static void ClickCommand(HudPane pane,HudButton button){typeof(HudPane).GetMethod("OnMouseDown",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(pane,new object[]{new MouseEventArgs(MouseButtons.Left,1,(int)(button.Rect.X+button.Rect.Width*.5f),(int)(button.Rect.Y+button.Rect.Height*.5f),0)});}
 
- static void StrategyHudChecks() {
+ static void StrategyHudChecks() { InterfaceArtChecks();
   using(PrototypeWindow game=new PrototypeWindow(Demo(4,12),true)) {
    game.CreateControl();game.InitializeRenderer();HudPane commands=Pane(game,"Commands"),header=Pane(game,"Resources"),map=Pane(game,"MiniMap");
    double money=game.World.Data.Money;int buildings=game.World.Data.Buildings.Count;

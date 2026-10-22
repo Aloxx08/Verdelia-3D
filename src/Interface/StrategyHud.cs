@@ -5,7 +5,7 @@ using Verdelia;
 
 namespace Verdelia3D {
  public partial class PrototypeWindow {
-  RectangleF CommandArea {get{return new RectangleF(329,51,Math.Max(1,sidebar.Width-346),sidebar.Height-66);}}
+  RectangleF CommandArea {get{return new RectangleF(16,51,Math.Max(1,sidebar.Width-346),sidebar.Height-66);}}
 
   void LayoutHud() {
    if(header==null)return;
@@ -56,8 +56,13 @@ namespace Verdelia3D {
    Button(g,sidebar,"Mobiliser +"+N(World.ClickValue),new RectangleF(actions,10,144,28),delegate{World.Gather();InvalidateHud();},true);
    Button(g,sidebar,"Sauvegarder",new RectangleF(actions+152,10,96,28),delegate{Save();InvalidateHud();},false);
    Button(g,sidebar,Shadows?"Ombres : oui":"Ombres : non",new RectangleF(actions+256,10,78,28),delegate{Shadows=!Shadows;InvalidateHud();},false);
-   Stroke(g,Line,16,44,sidebar.Width-16,44);Stroke(g,Line,314,52,314,sidebar.Height-16);
-   DrawContext(g);
+   Stroke(g,Line,16,44,sidebar.Width-16,44);Stroke(g,Line,sidebar.Width-314,52,sidebar.Width-314,sidebar.Height-16);
+   // Translate the context panel and its hit areas together.
+   float contextOffset=sidebar.Width-330;int firstContextButton=sidebar.Buttons.Count;
+   GraphicsState contextState=g.Save();g.TranslateTransform(contextOffset,0);
+   Point oldPointer=sidebar.Pointer;sidebar.Pointer=new Point(oldPointer.X-(int)contextOffset,oldPointer.Y);
+   DrawContext(g);sidebar.Pointer=oldPointer;g.Restore(contextState);
+   for(int i=firstContextButton;i<sidebar.Buttons.Count;i++){RectangleF hit=sidebar.Buttons[i].Rect;hit.Offset(contextOffset,0);sidebar.Buttons[i].Rect=hit;}
    if(Inspected!=null&&Selected<0)DrawSelectionCommands(g);
    else if(Tab==0)DrawConstructionGrid(g,new int[]{0,1,2,3,4,5,6});
    else if(Tab==2)DrawProductionCommands(g);
@@ -93,27 +98,26 @@ namespace Verdelia3D {
   }
 
   void DrawConstructionGrid(Graphics g,int[] kinds) {
-   RectangleF area=CommandArea;int columns=4,rows=(kinds.Length+columns-1)/columns;
-   float width=(area.Width-18)/columns,height=(area.Height-(rows-1)*7)/rows;
+   RectangleF area=CommandArea;float cell=Math.Min(112,(area.Width-6*(kinds.Length-1))/kinds.Length);
+   float size=Math.Min(88,cell),top=area.Y+4;
    for(int i=0;i<kinds.Length;i++) {
-    int kind=kinds[i];RectangleF tile=new RectangleF(area.X+i%columns*(width+6),area.Y+i/columns*(height+7),width,height);
+    int kind=kinds[i];float x=area.X+i*(cell+6);
+    RectangleF icon=new RectangleF(x,top,size,size);
     bool unlocked=World.Data.Age>=Rules.Types[kind].Unlock;
     bool affordable=unlocked&&World.Data.Money>=World.Price(kind);int[] cost=World.BuildCost(kind);
-    for(int resource=0;resource<4;resource++)affordable&=World.Data.Resources[resource]>=cost[resource];
-    using(Brush inset=new LinearGradientBrush(tile,Selected==kind?Color.FromArgb(96,80,44):Color.FromArgb(51,50,41),Color.FromArgb(25,28,25),90))g.FillRectangle(inset,tile);
-    using(Pen border=new Pen(Selected==kind?Gold:Line))g.DrawRectangle(border,tile.X+.5f,tile.Y+.5f,tile.Width-1,tile.Height-1);
-    float size=Math.Min(61,height-10);
-    DrawPortrait(g,kind,World.Data.Age,1,new RectangleF(tile.X+5,tile.Y+5,size,size));
-    if(!unlocked)Fill(g,Color.FromArgb(130,17,18,15),new RectangleF(tile.X+5,tile.Y+5,size,size));
-    RectangleF hit=new RectangleF(tile.X,tile.Y,tile.Width-25,tile.Height);
-    sidebar.Buttons.Add(new HudButton(hit,unlocked?(Action)delegate{SelectConstruction(kind);}:null,BuildingHint(kind)+"\nCoût : "+N(World.Price(kind))+" pièces · "+World.CostText(cost)+(unlocked?"":"\nDébloqué : "+Rules.Ages[Rules.Types[kind].Unlock].Name)){Label=Rules.Name(World.Data.Age,kind)});
-    float textX=tile.X+size+11,textWidth=tile.Right-textX-5;
-    Wrap(g,Rules.Name(World.Data.Age,kind),new RectangleF(textX,tile.Y+7,textWidth,31),11,unlocked?Ink:Muted);
-    FitText(g,N(World.Price(kind))+" p.",new RectangleF(textX,tile.Y+height-27,Math.Max(1,textWidth-22),17),11,affordable?Gold:Muted,true);
-    Button(g,sidebar,"i",new RectangleF(tile.Right-23,tile.Bottom-25,20,22),delegate{ShowBuildingDetails(kind,null);},false);
+    for(int r=0;r<4;r++)affordable&=World.Data.Resources[r]>=cost[r];
+    bool hover=icon.Contains(sidebar.Pointer);
+    DrawPortrait(g,kind,World.Data.Age,1,icon);
+    if(!unlocked)Fill(g,Color.FromArgb(165,10,14,17),icon);
+    using(Pen frame=new Pen(Selected==kind?Gold:hover?Ink:Line,Selected==kind||hover?2:1))g.DrawRectangle(frame,icon.X,icon.Y,icon.Width,icon.Height);
+    if(!unlocked){using(Pen pen=new Pen(Ink,2)){g.DrawArc(pen,x+size/2-6,top+size/2-9,12,14,180,180);g.DrawRectangle(pen,x+size/2-8,top+size/2-2,16,13);}}
+    string hint=BuildingHint(kind)+"\nCoût : "+N(World.Price(kind))+" pièces · "+World.CostText(cost)+(unlocked?(affordable?"":"\nRessources insuffisantes"):("\nDébloqué : "+Rules.Ages[Rules.Types[kind].Unlock].Name));
+    sidebar.Buttons.Add(new HudButton(icon,unlocked?(Action)delegate{SelectConstruction(kind);}:null,hint){Label=Rules.Name(World.Data.Age,kind)});
+    Wrap(g,Rules.Name(World.Data.Age,kind),new RectangleF(x,top+size+5,cell,32),11,unlocked?Ink:Muted);
+    FitText(g,(affordable?"":"! ")+N(World.Price(kind))+" p.",new RectangleF(x,area.Bottom-23,cell-24,20),11,affordable?Gold:Color.FromArgb(224,151,121),true);
+    Button(g,sidebar,"i",new RectangleF(x+cell-21,area.Bottom-24,21,23),delegate{ShowBuildingDetails(kind,null);},false);
    }
   }
-
   void DrawSelectionCommands(Graphics g) {
    RectangleF area=CommandArea;Building building=Inspected;
    if(building.Kind==Rules.MainBuilding){DrawMainBuildingCommands(g);return;}

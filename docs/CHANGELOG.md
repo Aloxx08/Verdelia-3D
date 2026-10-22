@@ -5,6 +5,14 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.5.0 — Interface et icônes
+
+- Commandes à gauche et contexte avant la mini-carte ; catalogue en boutons carrés.
+- Treize portraits distincts, plus nets, fonds colorés et symboles de métier.
+- Habillage pierre, bois et bronze ; sélection, verrouillage et ressources mieux signalés.
+- Compilation et 180 contrôles réussis ; règles et sauvegardes conservées.
+- [Notes et téléchargement](releases/0.5.0.md).
+
 ## 0.4.0 — Fondation obligatoire et bâtiment principal
 
 - Placement gratuit et immédiat du bâtiment principal avant le début de la simulation.

@@ -15,6 +15,8 @@ du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futu
 
 ## Documents du projet
 
+- [Notes de la version 0.5.0 : interface et icônes](releases/0.5.0.md).
+
 - [Notes de la version 0.4.0 : fondation et bâtiment principal](releases/0.4.0.md).
 
 - [Guide complet : installation, commandes et systèmes du jeu](GUIDE.md).
@@ -36,6 +38,8 @@ actuelle est décrite dans l'architecture ci-dessus. Les anciennes archives
 de livraison sont conservées dans `dist` et ne sont pas réécrites.
 
 ## Aperçus
+
+- **Version 0.5.0** : [interface](apercus/0.5.0/interface.png), [sélection](apercus/0.5.0/selection.png), [recherche](apercus/0.5.0/recherche.png), [treize icônes](apercus/0.5.0/icones.png).
 
 - **Version 0.3.0** : [interface](apercus/0.3.0/interface.png),
   [bâtiment sélectionné](apercus/0.3.0/selection.png),

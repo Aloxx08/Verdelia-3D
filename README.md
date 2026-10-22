@@ -2,6 +2,8 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+**[Version 0.5.0 — Interface et icônes](docs/releases/0.5.0.md)** : commandes illustrées à gauche, treize portraits distincts et habillage pierre, bois et bronze.
+
 **[Version 0.4.0 — Fondation obligatoire](docs/releases/0.4.0.md)** : une
 nouvelle partie attend le placement gratuit du bâtiment principal, qui évolue
 automatiquement aux huit âges. Les anciennes parties restent inchangées.
@@ -50,4 +52,4 @@ racine pour leur lecture obligatoire ; la référence n'a pas été modifiée.
 Pour préparer une archive après compilation : `powershell -NoProfile -File build\Package.ps1`.
 Chaque archive est conservée dans `dist` avec son empreinte SHA-256.
 
-![Interface de stratégie — version 0.3.0](docs/apercus/0.3.0/interface.png)
+![Interface de stratégie — version 0.5.0](docs/apercus/0.5.0/interface.png)
