@@ -9,7 +9,7 @@ namespace Verdelia3D {
  public partial class PrototypeWindow:Form {
   public World World;public readonly Camera Camera=new Camera();public SceneControl Scene=new SceneControl();public AmbientLife Life;
   readonly bool preview;readonly Stopwatch clock=Stopwatch.StartNew();double previous,debt,saveSeconds,nextDiagnostic=5;FramePump pump;readonly Timer uiTimer=new Timer();
-  readonly Mesh terrain=new Mesh(),objects=new Mesh(),water=new Mesh(),actors=new Mesh(),overlay=new Mesh();int sceneSignature=int.MinValue;string overlayKey;double lastActorTime=-1;int lastActorCount=-1;bool actorsDetailed;int lastConvoyId=-1;
+  readonly Mesh actors=new Mesh(),overlay=new Mesh();int sceneSignature=int.MinValue;string overlayKey;double lastActorTime=-1;int lastActorCount=-1;bool actorsDetailed;int lastConvoyId=-1;
   public int Selected=-1,Tab,HoverX=-1,HoverY=-1;public Building Inspected;public string Status="Une tribu, une vallée. Une nouvelle dimension.",SaveStatus="Sauvegarde 3D indépendante";public bool Shadows=true;Point lastMouse;MouseButtons dragging=MouseButtons.None;
   public int StaticRebuilds {get;private set;}
   public PrototypeWindow(World world,bool isPreview){World=world;preview=isPreview;if(World.AwaitingFoundation){Selected=Rules.MainBuilding;Status=World.FoundationRequired;}Life=new AmbientLife(world);Text="Verdélia 3D — Prototype indépendant";ClientSize=new Size(1500,940);MinimumSize=new Size(1120,740);StartPosition=FormStartPosition.CenterScreen;BackColor=Color.FromArgb(17,25,29);AutoScaleMode=AutoScaleMode.None;KeyPreview=true;

@@ -15,6 +15,8 @@ du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futu
 
 ## Documents du projet
 
+- [Notes de la version 0.5.1 : construction plus fluide](releases/0.5.1.md).
+
 - [Notes de la version 0.5.0 : interface et icônes](releases/0.5.0.md).
 
 - [Notes de la version 0.4.0 : fondation et bâtiment principal](releases/0.4.0.md).

@@ -2,6 +2,8 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+**[Version 0.5.1 — Construction plus fluide](docs/releases/0.5.1.md)** : recalcul limité aux zones touchées lors de la pose d'un bâtiment. 190 contrôles réussis.
+
 **[Version 0.5.0 — Interface et icônes](docs/releases/0.5.0.md)** : commandes illustrées à gauche, treize portraits distincts et habillage pierre, bois et bronze.
 
 **[Version 0.4.0 — Fondation obligatoire](docs/releases/0.4.0.md)** : une
