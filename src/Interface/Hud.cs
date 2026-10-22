@@ -45,9 +45,10 @@ namespace Verdelia3D {
    "Extrait la pierre utilisée pour construire, améliorer et fabriquer des outils. Rendement augmenté de 75 % sur un gisement de rochers.",
    "Produit la nourriture consommée par les habitants. Chacun consomme 1,5 nourriture par minute. Rendement augmenté de 50 % près des rives sur les terrains fertiles.",
    "Accueille les convois marchands sur la rivière navigable. Pendant une escale, échange des pièces contre des ressources ou vends les surplus de la ville. Les cargaisons et demandes sont limitées.",
-   "Les pêcheurs approvisionnent la ville en nourriture. Construis sur une berge de la rivière ou du lac. Les niveaux et la modernisation augmentent la production."
+   "Les pêcheurs approvisionnent la ville en nourriture. Construis sur une berge de la rivière ou du lac. Les niveaux et la modernisation augmentent la production.",
+   "Fonde la communauté. Son apparence évolue automatiquement avec les huit âges, sans coût ni effet économique supplémentaire."
   };
-  public void ShowBuildingDetails(int kind,Building building){if(kind<0||kind>=Rules.Types.Length)return;if(building==null){Selected=-1;Inspected=null;overlayKey=null;}detailKind=kind;detailBuilding=building;detailsOpen=true;detailScroll=0;buildingCard.Visible=true;buildingCard.BringToFront();InvalidateHud();}
+  public void ShowBuildingDetails(int kind,Building building){if(World.AwaitingFoundation)return;if(kind<0||kind>=Rules.Types.Length)return;if(building==null){Selected=-1;Inspected=null;overlayKey=null;}detailKind=kind;detailBuilding=building;detailsOpen=true;detailScroll=0;buildingCard.Visible=true;buildingCard.BringToFront();InvalidateHud();}
   void CloseBuildingDetails(){detailsOpen=false;detailKind=-1;detailBuilding=null;detailScroll=0;if(buildingCard!=null)buildingCard.Visible=false;}
   string BuildingHint(int kind){BuildingType t=Rules.Types[kind];return Rules.Name(World.Data.Age,kind)+" — "+t.Name+"\n"+BuildingRoles[kind]+"\nEmplois : "+t.Jobs+" · Énergie requise : "+t.Demand+"\nBouton i : chiffres, coûts et améliorations.";}
   void CardText(Graphics g,string text,ref float y,float size,Color color,bool bold){float width=buildingCard.Width-48;float height=(float)Math.Ceiling(g.MeasureString(text,F(size,bold),(int)width).Height)+3;using(Brush brush=new SolidBrush(color))g.DrawString(text,F(size,bold),brush,new RectangleF(20,y,width,height));y+=height;}
@@ -64,7 +65,7 @@ namespace Verdelia3D {
   }
   void DrawBuildingCard(Graphics g){
    if(!detailsOpen||detailKind<0)return;
-   DrawPanel(g,buildingCard.ClientRectangle);
+   DrawPanel(g,buildingCard.ClientRectangle);if(detailKind==Rules.MainBuilding){DrawMainBuildingCard(g);return;}
    bool placed=detailBuilding!=null;BuildingType type=Rules.Types[detailKind];bool site=Selected==detailKind&&HoverX>=0&&HoverX<Rules.MapSize&&HoverY>=0&&HoverY<Rules.MapSize&&!World.Water(HoverX,HoverY);
    Building b=detailBuilding??new Building(detailKind,site?HoverX:-1,site?HoverY:-1){Era=World.Data.Age};int era=b.Era<0?World.Data.Age:b.Era;BuildingEffects f=World.Describe(b);
    DrawBuildingIcon(g,detailKind,new RectangleF(17,17,30,30),true,true);DrawText(g,Rules.Name(era,detailKind),56,15,17,Ink,true);DrawText(g,type.Name+" · Niveau "+b.Level+" · "+(placed?"En service":"Avant construction"),56,43,11,Gold,false);

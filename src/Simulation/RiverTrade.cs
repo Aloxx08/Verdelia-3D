@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 
 namespace Verdelia {
@@ -50,7 +50,7 @@ namespace Verdelia {
    int[] prices={5,7,4,18};for(int i=0;i<4;i++){double variation=.85+Landscape.Seed(c.Id*17+i,c.Era+31)*.35;c.BuyPrice[i]=Math.Max(2,(int)Math.Ceiling(prices[i]*(1+c.Era*.18)*variation));c.SellPrice[i]=Math.Max(1,(int)Math.Floor(c.BuyPrice[i]*.6));c.Stock[i]=15+c.Era*8+c.PortLevel*5+(int)(Landscape.Seed(c.Id,i+13)*20);c.Demand[i]=20+c.Era*10+c.PortLevel*5+(int)(Landscape.Seed(c.Id+51,i+79)*25);}
    Data.Convoy=c;
   }
-  public string CanTrade(int resource,int quantity,bool buy){
+  public string CanTrade(int resource,int quantity,bool buy){if(AwaitingFoundation)return FoundationRequired;
    if(resource<0||resource>=4||quantity<1||quantity>1000)return "Quantité ou ressource invalide.";
    if(!ConvoyDocked)return "Les échanges sont possibles uniquement pendant l'escale au port.";
    ConvoyState c=Data.Convoy;if(buy){if(c.Stock[resource]<quantity)return "Le convoi n'a plus assez de cette ressource.";if(Data.Money<(double)c.BuyPrice[resource]*quantity)return "Il manque des pièces pour cet achat.";}

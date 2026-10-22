@@ -2,6 +2,10 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+**[Version 0.4.0 — Fondation obligatoire](docs/releases/0.4.0.md)** : une
+nouvelle partie attend le placement gratuit du bâtiment principal, qui évolue
+automatiquement aux huit âges. Les anciennes parties restent inchangées.
+
 L'interface de stratégie regroupe les ressources en haut, les commandes et
 la gestion des bâtiments dans un bandeau inférieur et la mini-carte en bas
 à droite. Les portraits sont issus des modèles de Verdélia.

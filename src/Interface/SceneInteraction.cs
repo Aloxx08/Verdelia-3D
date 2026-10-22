@@ -14,7 +14,7 @@ namespace Verdelia3D {
    float nearest = float.MaxValue;
    foreach (Building building in World.Data.Buildings) {
     int era = building.Era < 0 ? World.Data.Age : building.Era;
-    float height = building.Kind >= 7 ? .9f : building.Kind == 3 ? 1.8f
+    float height = building.Kind == Rules.MainBuilding ? 1.65f : building.Kind >= 7 ? .9f : building.Kind == 3 ? 1.8f
      : building.Kind == 4 ? 2.5f : building.Kind == 6 && era >= 6 ? 3.1f
      : building.Kind == 5 && era == 4 ? 2.15f : era < 2 ? 1.15f : 1.95f;
     float ground = Landscape.BuildingBase(building.X, building.Y);
@@ -33,8 +33,8 @@ namespace Verdelia3D {
     return null;
    return best;
   }
-  void SceneDown(object sender,MouseEventArgs e){Scene.Focus();lastMouse=e.Location;if(e.Button==MouseButtons.Right||e.Button==MouseButtons.Middle){dragging=e.Button;Scene.Capture=true;return;}if(e.Button!=MouseButtons.Left)return;HoverAt(e.X,e.Y);if(Selected>=0){string error=World.Build(Selected,HoverX,HoverY);Status=error??Rules.Name(World.Data.Age,Selected)+" construit.";if(error==null)Save();}else{if(PickConvoy(e.X,e.Y))return;Inspected=PickAt(e.X,e.Y);CloseBuildingDetails();}overlayKey=null;InvalidateHud();}
-  void SceneMove(object sender,MouseEventArgs e){if(dragging==MouseButtons.Right)Camera.Pan(e.X-lastMouse.X,e.Y-lastMouse.Y);else if(dragging==MouseButtons.Middle){Camera.Yaw-=(e.X-lastMouse.X)*.009f;Camera.Pitch=Math.Max(.35f,Math.Min(1.32f,Camera.Pitch+(e.Y-lastMouse.Y)*.006f));}else{HoverAt(e.X,e.Y);if(Selected>=0)InvalidateHud();}lastMouse=e.Location;}
+  void SceneDown(object sender,MouseEventArgs e){Scene.Focus();lastMouse=e.Location;if(e.Button==MouseButtons.Right||e.Button==MouseButtons.Middle){dragging=e.Button;Scene.Capture=true;return;}if(e.Button!=MouseButtons.Left)return;HoverAt(e.X,e.Y);if(World.AwaitingFoundation)Selected=Rules.MainBuilding;if(Selected>=0){string error=World.Build(Selected,HoverX,HoverY);Status=error??Rules.Name(World.Data.Age,Selected)+" construit.";if(error==null){if(Selected==Rules.MainBuilding){Inspected=World.At(HoverX,HoverY);Selected=-1;Status="Communauté fondée. La partie commence.";}Save();}}else{if(PickConvoy(e.X,e.Y))return;Inspected=PickAt(e.X,e.Y);CloseBuildingDetails();}overlayKey=null;InvalidateHud();}
+  void SceneMove(object sender,MouseEventArgs e){if(dragging==MouseButtons.Right)Camera.Pan(e.X-lastMouse.X,e.Y-lastMouse.Y);else if(dragging==MouseButtons.Middle){Camera.Yaw-=(e.X-lastMouse.X)*.009f;Camera.Pitch=Math.Max(.35f,Math.Min(1.32f,Camera.Pitch+(e.Y-lastMouse.Y)*.006f));}else{HoverAt(e.X,e.Y);if(World.AwaitingFoundation)Selected=Rules.MainBuilding;if(Selected>=0)InvalidateHud();}lastMouse=e.Location;}
  }
 }
 

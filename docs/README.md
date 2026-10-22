@@ -15,6 +15,8 @@ du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futu
 
 ## Documents du projet
 
+- [Notes de la version 0.4.0 : fondation et bâtiment principal](releases/0.4.0.md).
+
 - [Guide complet : installation, commandes et systèmes du jeu](GUIDE.md).
 - [Architecture et maintenance du code](ARCHITECTURE.md).
 - [Historique des versions](CHANGELOG.md).

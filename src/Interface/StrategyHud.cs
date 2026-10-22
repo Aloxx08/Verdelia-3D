@@ -44,12 +44,12 @@ namespace Verdelia3D {
   }
 
   void SelectConstruction(int kind) {
-   Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
+   if(World.AwaitingFoundation)kind=Rules.MainBuilding;Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
    overlayKey=null;CloseBuildingDetails();InvalidateHud();Scene.Focus();
   }
 
   void DrawSidebar(Graphics g) {
-   DrawPanel(g,sidebar.ClientRectangle);
+   DrawPanel(g,sidebar.ClientRectangle);if(World.AwaitingFoundation){DrawFoundationCommands(g);return;}
    string[] tabs={"Bâtiments","Évolution","Produire","Fleuve"};
    for(int i=0;i<4;i++){int tab=i;Button(g,sidebar,tabs[i],new RectangleF(16+i*94,10,88,28),delegate{Tab=tab;Selected=-1;Inspected=null;CloseBuildingDetails();overlayKey=null;InvalidateHud();Scene.Focus();},Tab==i);}
    float actions=sidebar.Width-350;
@@ -72,7 +72,7 @@ namespace Verdelia3D {
    DrawPortrait(g,kind,era,building==null?1:building.Level,new RectangleF(16,53,78,78));
    string name=building!=null||Selected>=0?Rules.Name(era,kind):"Votre communauté";
    Title(g,name,new RectangleF(106,53,192,39),15,Ink);
-   FitText(g,building!=null?"NIVEAU "+building.Level+" / 3":Selected>=0?"PROJET DE CONSTRUCTION":"CONSEIL DU VILLAGE",new RectangleF(106,96,194,16),9.5f,Gold,true);
+   FitText(g,building!=null&&kind==Rules.MainBuilding?"CŒUR DE LA COMMUNAUTÉ":building!=null?"NIVEAU "+building.Level+" / 3":Selected>=0?"PROJET DE CONSTRUCTION":"CONSEIL DU VILLAGE",new RectangleF(106,96,194,16),9.5f,Gold,true);
    FitText(g,building!=null?Rules.Ages[era].Name:Selected>=0?N(World.Price(kind))+" p. · "+World.CostText(World.BuildCost(kind)):World.Data.Buildings.Count+" bâtiments · "+N(Math.Floor(World.Data.Population))+" habitants",new RectangleF(106,115,192,17),10.5f,Muted,false);
    if(building!=null||Selected>=0) {
     Wrap(g,BuildingRoles[kind],new RectangleF(16,140,282,Selected>=0?28:37),11,Ink);
@@ -116,6 +116,7 @@ namespace Verdelia3D {
 
   void DrawSelectionCommands(Graphics g) {
    RectangleF area=CommandArea;Building building=Inspected;
+   if(building.Kind==Rules.MainBuilding){DrawMainBuildingCommands(g);return;}
    bool maximum=building.Level==3&&World.BuildingEra(building)==World.Data.Age;
    string error=World.CanUpgrade(building);BuildingEffects effects=World.Describe(building);
    Title(g,"Gestion du bâtiment",new RectangleF(area.X,area.Y,area.Width,24),17,Gold);
@@ -160,7 +161,7 @@ namespace Verdelia3D {
   void DrawFooter(Graphics g) {
    Fill(g,Back,footer.ClientRectangle);
    FitText(g,SaveStatus,new RectangleF(12,5,270,16),10,Muted,false);
-   string hint=Status+(Selected>=0?"  ·  Échap : annuler":"  ·  Clic droit : déplacer  ·  Molette : zoom  ·  M : carte");
+   string hint=Status+(World.AwaitingFoundation?"  ·  Simulation en attente":Selected>=0?"  ·  Échap : annuler":"  ·  Clic droit : déplacer  ·  Molette : zoom  ·  M : carte");
    FitText(g,hint,new RectangleF(300,5,footer.Width-312,16),10,Muted,false);
   }
  }

@@ -5,6 +5,15 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.4.0 — Fondation obligatoire et bâtiment principal
+
+- Placement gratuit et immédiat du bâtiment principal avant le début de la simulation.
+- Bâtiment unique, huit apparences originales et évolution automatique à chaque âge.
+- Sauvegarde de la fondation, avant et après le placement ; anciennes parties préservées.
+- Habitat, foyer, ressources initiales et économie existante conservés.
+- Compilation réussie et 174 contrôles validés ; aperçus vérifiés.
+- [Notes et téléchargement](releases/0.4.0.md).
+
 ## 0.3.0 — Interface de stratégie
 
 - Barre de ressources compacte et illustrée, indicateurs et besoins visibles en haut.
