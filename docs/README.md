@@ -15,6 +15,8 @@ du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futu
 
 ## Documents du projet
 
+- [Notes de la version 0.6.1 : tous les prérequis visibles](releases/0.6.1.md).
+
 - [Notes de la version 0.6.0 : chantiers et villageois](releases/0.6.0.md).
 
 - [Notes de la version 0.5.1 : construction plus fluide](releases/0.5.1.md).
@@ -42,6 +44,8 @@ actuelle est décrite dans l'architecture ci-dessus. Les anciennes archives
 de livraison sont conservées dans `dist` et ne sont pas réécrites.
 
 ## Aperçus
+
+- **Version 0.6.1** : [prérequis d'évolution](apercus/0.6.1/evolution.png).
 
 - **Version 0.6.0** : [chantier principal](apercus/0.6.0/chantier-principal.png), [chantier d'habitat](apercus/0.6.0/chantier-habitat.png).
 

@@ -5,6 +5,12 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.6.1 — Tous les prérequis visibles
+
+- Quantités actuelles / requises et indicateurs atteint / manquant dans Évolution.
+- Conditions de jeu inchangées ; compilation et 220 contrôles réussis.
+- [Notes et téléchargement](releases/0.6.1.md).
+
 ## 0.6.0 — Chantiers et villageois constructeurs
 
 - Construction en 20 secondes, 30 pour le bâtiment principal.

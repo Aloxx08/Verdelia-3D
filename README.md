@@ -2,6 +2,8 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+**[Version 0.6.1 — Tous les prérequis visibles](docs/releases/0.6.1.md)** : quantités actuelles et conditions manquantes dans l'onglet Évolution. 220 contrôles réussis.
+
 **[Version 0.6.0 — Chantiers et villageois](docs/releases/0.6.0.md)** : construction progressive en 20 secondes, 30 pour le bâtiment principal, avec ouvriers visibles et avancement sauvegardé. 220 contrôles réussis.
 
 **[Version 0.5.1 — Construction plus fluide](docs/releases/0.5.1.md)** : recalcul limité aux zones touchées lors de la pose d'un bâtiment. 190 contrôles réussis.

@@ -71,6 +71,7 @@ namespace Verdelia3D {
   }
 
   void DrawContext(Graphics g) {
+   if(Tab==1&&Inspected==null&&Selected<0){DrawEvolutionRequirements(g);return;}
    Building building=Inspected;
    int kind=Selected>=0?Selected:building!=null?building.Kind:0;
    int era=building!=null&&building.Era>=0?building.Era:World.Data.Age;
@@ -159,8 +160,28 @@ namespace Verdelia3D {
    }
    Stroke(g,Line,area.X,area.Y+87,area.Right,area.Y+87);
    FitText(g,World.Data.Age==7?"Dernière époque":Rules.Ages[World.Data.Age+1].Name,new RectangleF(area.X,area.Y+96,area.Width-170,23),15,Gold,true);
-   FitText(g,age.Population+" habitants · "+N(age.Money)+" pièces · "+(10+World.Data.Age*5)+" outils",new RectangleF(area.X,area.Y+124,area.Width-170,20),10.5f,Muted,false);
+   if(World.Data.Age<Rules.Ages.Length-1){
+    Requirement(g,"Population",World.Data.Population,age.Population,new RectangleF(area.X,area.Y+120,area.Width-170,16));
+    Requirement(g,"Pièces",World.Data.Money,age.Money,new RectangleF(area.X,area.Y+136,area.Width-170,16));
+    Requirement(g,"Outils",World.Data.Resources[3],10+World.Data.Age*5,new RectangleF(area.X,area.Y+152,area.Width-170,16));
+   }
    Button(g,sidebar,"Changer d'époque",new RectangleF(area.Right-160,area.Y+101,160,38),World.CanAdvance()==null?(Action)delegate{Status=World.Advance()??"Nouvelle époque : modernise tes bâtiments à ton rythme.";Save();InvalidateHud();}:null,true);
+  }
+
+  void Requirement(Graphics g,string label,double current,double required,RectangleF rect) {
+   bool met=current>=required;
+   FitText(g,(met?"✓ ":"✗ ")+label+" : "+N(Math.Floor(current))+" / "+N(required),rect,11,met?Green:Gold,false);
+  }
+
+  void DrawEvolutionRequirements(Graphics g) {
+   FitText(g,"PRÉREQUIS · ✓ atteint / ✗ manquant",new RectangleF(16,53,282,18),11,Ink,true);
+   if(World.Data.Age==Rules.Ages.Length-1){Wrap(g,"Dernière époque atteinte. Aucun autre passage d'âge requis.",new RectangleF(16,80,282,60),12,Green);return;}
+   Economy e=World.Calculate();int age=World.Data.Age;
+   string[] labels={"Habitats niveau 2 ou 3","Habitats niveau 3","Bûcherons terminés","Carrières terminées","Fermes ou pêcheries terminées","Ateliers terminés","Nourriture assurée (%)","Bien-être (%)"};
+   double[] current={World.UpgradedHomes,World.AdvancedHomes,World.CompletedCount(7),World.CompletedCount(8),World.CompletedCount(9)+World.CompletedCount(11),World.CompletedCount(2),e.FoodSupply*100,e.Happiness};
+   double[] required={2+age/2,age/2,1,1,1,1,99,60};
+   for(int i=0;i<labels.Length;i++)Requirement(g,labels[i],current[i],required[i],new RectangleF(16,74+i*16,282,16));
+   FitText(g,"Pièces et outils consommés au passage.",new RectangleF(16,204,282,15),10,Muted,false);
   }
 
   void DrawFooter(Graphics g) {
