@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 
 namespace Verdelia {
  public enum AmbientKind { Villager, Deer, Goat, Dog, Rabbit, Duck }
  public class AmbientActor {
-  public int Id; public AmbientKind Kind; public float X,Y,DirectionX=1,DirectionY; public double Pause,Phase;
+  public bool Working,ConstructionWalking;public int Id; public AmbientKind Kind; public float X,Y,DirectionX=1,DirectionY; public double Pause,Phase;
   internal float Speed;internal List<Point> Route=new List<Point>();internal int RouteIndex;
  }
  public class VillageMoment {

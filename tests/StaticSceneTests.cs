@@ -24,7 +24,7 @@ public static partial class PrototypeTests {
    Check(world.Build(0,7,7)==null,"Cache : placement en bordure de region");game.RenderScene();
    Check(game.TerrainBuilds==1&&ReferenceEquals(land,game.Scene.Renderer.Land.Data)&&ReferenceEquals(water,game.Scene.Renderer.Water.Data)&&game.LastRegionsUpdated<=4,"Cache : terrain/eau conserves et au plus quatre regions reconstruites");
    Check(game.Scene.Renderer.ShadowPasses>shadows,"Cache : ombres actualisees apres construction");CheckStaticGeometry(game,"construction et chemins entre regions");
-   Building building=world.At(7,7);building.Level=3;building.Era=4;game.RenderScene();Check(game.LastRegionsUpdated==1,"Cache : amelioration limitee a une region");CheckStaticGeometry(game,"amelioration");
+   Building building=world.At(7,7);FinishSites(world);building.Level=3;building.Era=4;game.RenderScene();Check(game.LastRegionsUpdated==1,"Cache : amelioration limitee a une region");CheckStaticGeometry(game,"amelioration");
    world.Data.Age=6;game.RenderScene();CheckStaticGeometry(game,"changement d'age");
    world.Data.Buildings.Remove(building);game.RenderScene();CheckStaticGeometry(game,"retrait et restauration du decor");
    world.Data.Buildings.Clear();game.RenderScene();CheckStaticGeometry(game,"carte sans batiments");

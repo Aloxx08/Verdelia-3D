@@ -5,6 +5,13 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.6.0 — Chantiers et villageois constructeurs
+
+- Construction en 20 secondes, 30 pour le bâtiment principal.
+- Villageois animés, échafaudages, progression et activation à la livraison.
+- Avancement sauvegardé ; 220 contrôles réussis.
+- [Notes et téléchargement](releases/0.6.0.md).
+
 ## 0.5.1 — Réduction du freeze à la construction
 
 - Terrain et eau conservés ; décor et bâtiments actualisés par régions.

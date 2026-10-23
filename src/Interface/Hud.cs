@@ -65,7 +65,7 @@ namespace Verdelia3D {
   }
   void DrawBuildingCard(Graphics g){
    if(!detailsOpen||detailKind<0)return;
-   DrawPanel(g,buildingCard.ClientRectangle);if(detailKind==Rules.MainBuilding){DrawMainBuildingCard(g);return;}
+   DrawPanel(g,buildingCard.ClientRectangle);if(detailBuilding!=null&&detailBuilding.UnderConstruction){DrawConstructionCard(g,detailBuilding);return;}if(detailKind==Rules.MainBuilding){DrawMainBuildingCard(g);return;}
    bool placed=detailBuilding!=null;BuildingType type=Rules.Types[detailKind];bool site=Selected==detailKind&&HoverX>=0&&HoverX<Rules.MapSize&&HoverY>=0&&HoverY<Rules.MapSize&&!World.Water(HoverX,HoverY);
    Building b=detailBuilding??new Building(detailKind,site?HoverX:-1,site?HoverY:-1){Era=World.Data.Age};int era=b.Era<0?World.Data.Age:b.Era;BuildingEffects f=World.Describe(b);
    DrawBuildingIcon(g,detailKind,new RectangleF(17,17,30,30),true,true);DrawText(g,Rules.Name(era,detailKind),56,15,17,Ink,true);DrawText(g,type.Name+" · Niveau "+b.Level+" · "+(placed?"En service":"Avant construction"),56,43,11,Gold,false);

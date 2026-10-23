@@ -8,9 +8,10 @@ namespace Verdelia3D {
    Button(g,sidebar,"Sauvegarder",new RectangleF(sidebar.Width-130,12,112,28),delegate{Save();InvalidateHud();},false);
    DrawPortrait(g,Rules.MainBuilding,0,1,new RectangleF(18,58,112,112));
    float x=150,width=sidebar.Width-170;
+   if(World.FoundationSite!=null){DrawConstructionProgress(g,World.FoundationSite,new RectangleF(x,55,width,140));return;}
    Title(g,"Place le bâtiment principal",new RectangleF(x,55,width,27),19,Ink);
-   Wrap(g,"Choisis une parcelle libre sur un terrain peu pentu, puis clique pour construire. La partie commencera immédiatement.",new RectangleF(x,91,width,43),13,Ink);
-   FitText(g,"Gratuit · Construction immédiate · Ressources initiales conservées",new RectangleF(x,140,width,20),12,Gold,true);
+   Wrap(g,"Choisis une parcelle libre sur un terrain peu pentu, puis clique pour construire. La partie commencera à la fin du chantier.",new RectangleF(x,91,width,43),13,Ink);
+   FitText(g,"Gratuit · Chantier de 30 secondes · Ressources initiales conservées",new RectangleF(x,140,width,20),12,Gold,true);
    string error=HoverX>=0?World.CanBuild(Rules.MainBuilding,HoverX,HoverY):null;
    FitText(g,error??(HoverX>=0?"Emplacement valide — clique pour fonder la communauté":"Déplace la souris sur la carte pour choisir l'emplacement"),new RectangleF(x,172,width,20),12,error==null?Green:Gold,false);
    FitText(g,"Simulation en attente · Le bâtiment suivra automatiquement les huit âges",new RectangleF(18,199,sidebar.Width-36,16),10.5f,Muted,false);

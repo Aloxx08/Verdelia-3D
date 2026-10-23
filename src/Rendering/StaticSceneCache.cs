@@ -36,7 +36,7 @@ namespace Verdelia3D {
     Building b=buildings[x,y];
     int mask=paths[x,y]?1:0;
     if(paths[x,y]){if(x>0&&paths[x-1,y])mask|=2;if(x+1<Rules.MapSize&&paths[x+1,y])mask|=4;if(y>0&&paths[x,y-1])mask|=8;if(y+1<Rules.MapSize&&paths[x,y+1])mask|=16;}
-    string state=mask+"/"+(b==null?"":b.Kind+"/"+b.Level+"/"+(b.Era<0?world.Data.Age:b.Era));
+    string state=mask+"/"+(b==null?"":b.Kind+"/"+b.Level+"/"+b.ConstructionStage+"/"+(b.Era<0?world.Data.Age:b.Era));
     if(states[x,y]!=state){dirty[x/Size,y/Size]=true;states[x,y]=state;}
    }
    RegionsUpdated=0;

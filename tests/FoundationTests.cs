@@ -24,15 +24,15 @@ public static partial class PrototypeTests {
   try {
    SaveStore.Save(w,path);string message;w=SaveStore.Load(path,out message);
    Check(w.AwaitingFoundation&&StateXml(w)==initial,"Fondation : sauvegarde et reprise avant placement");
-   Check(w.Build(Rules.MainBuilding,10,10)==null&&!w.AwaitingFoundation&&w.Data.Money==160&&w.Data.Resources[0]==40&&w.Data.Resources[1]==30&&w.Data.Resources[2]==40&&w.Data.Resources[3]==10&&w.At(11,11).Kind==0&&w.At(12,11).Kind==5,"Fondation : placement gratuit conserve habitat, foyer et ressources initiales");
+   Check(w.Build(Rules.MainBuilding,10,10)==null&&w.AwaitingFoundation&&w.Data.Money==160&&w.Data.Resources[0]==40&&w.Data.Resources[1]==30&&w.Data.Resources[2]==40&&w.Data.Resources[3]==10&&w.At(11,11).Kind==0&&w.At(12,11).Kind==5,"Fondation : placement gratuit conserve habitat, foyer et ressources initiales");
    string founded=StateXml(w);Check(w.Build(Rules.MainBuilding,9,10)!=null&&StateXml(w)==founded,"Fondation : second bâtiment principal refusé");
-   Economy after=w.Calculate();Check(before.Net==after.Net&&before.Science==after.Science&&before.Growth==after.Growth&&before.Happiness==after.Happiness&&before.Power==after.Power&&before.Capacity==after.Capacity&&before.Jobs==after.Jobs,"Fondation : aucun entretien ni bonus économique ajouté");
+   Advance(w,30);Economy after=w.Calculate();Check(before.Net==after.Net&&before.Science==after.Science&&before.Growth==after.Growth&&before.Happiness==after.Happiness&&before.Power==after.Power&&before.Capacity==after.Capacity&&before.Jobs==after.Jobs,"Fondation : aucun entretien ni bonus économique ajouté");
    SaveStore.Save(w,path);w=SaveStore.Load(path,out message);w.Tick(1);
    Check(!w.AwaitingFoundation&&w.Count(Rules.MainBuilding)==1&&w.Data.Seconds==1&&w.Data.Knowledge>0,"Fondation : reprise après placement et simulation active");
    string legacyXml=StateXml(LegacyWorld()).Replace("<FoundingState>0</FoundingState>","");
    using(StringReader input=new StringReader(legacyXml)){World legacy=new World((SaveData)new XmlSerializer(typeof(SaveData)).Deserialize(input));legacy.Tick(1);Check(!legacy.AwaitingFoundation&&legacy.Count(Rules.MainBuilding)==0&&legacy.Data.Seconds==1,"Fondation : ancien XML sans marqueur continue sans ajout de bâtiment");}
   } finally {foreach(string suffix in new string[]{"",".bak",".tmp"})if(File.Exists(path+suffix))File.Delete(path+suffix);}
-  World ages=new World();ages.Build(Rules.MainBuilding,10,10);Building main=ages.At(10,10),home=ages.At(11,11);
+  World ages=new World();ages.Build(Rules.MainBuilding,10,10);Advance(ages,30);Building main=ages.At(10,10),home=ages.At(11,11);
   for(int x=1;x<=14;x++){ages.Data.Buildings.Add(new Building(0,x,2){Era=0,Level=3});ages.Data.Buildings.Add(new Building(3,x,3){Era=0});ages.Data.Buildings.Add(new Building(5,x,4){Era=0});}
   foreach(int kind in new int[]{2,7,8,9})ages.Data.Buildings.Add(new Building(kind,kind,5){Era=0});
   for(int age=0;age<7;age++) {
@@ -60,15 +60,15 @@ public static partial class PrototypeTests {
    FullPreview(game,"fondation-placement.png");
    PointF point=game.Camera.Project(new V3(10.5f,10.5f,Landscape.Surface(10.5f,10.5f)),game.Scene.Width,game.Scene.Height);
    typeof(PrototypeWindow).GetMethod("SceneDown",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(game,new object[]{game.Scene,new MouseEventArgs(MouseButtons.Left,1,(int)point.X,(int)point.Y,0)});
-   Check(!game.World.AwaitingFoundation&&game.Selected==-1&&game.Inspected!=null&&game.Inspected.Kind==Rules.MainBuilding,"Fondation : clic sur la carte construit et quitte le mode placement");
-   PaintPane(Pane(game,"Commands"));CheckHud(Pane(game,"Commands"),"Principal sélectionné");
+   Check(game.World.AwaitingFoundation&&game.World.FoundationSite!=null&&game.Selected==-1&&game.Inspected!=null&&game.Inspected.Kind==Rules.MainBuilding,"Fondation : clic sur la carte lance le chantier et quitte le mode placement");
+   Advance(game.World,30);PaintPane(Pane(game,"Commands"));CheckHud(Pane(game,"Commands"),"Principal sélectionné");
    game.ShowBuildingDetails(Rules.MainBuilding,game.Inspected);PaintPane(Pane(game,"BuildingDetails"));CheckHud(Pane(game,"BuildingDetails"),"Fiche du principal");
    FullPreview(game,"fondation-construite.png");
   }
   using(Bitmap sheet=new Bitmap(1200,600))using(Graphics g=Graphics.FromImage(sheet))using(Font font=new Font("Segoe UI",13)) {
    g.Clear(Color.FromArgb(29,28,24));long previous=0;
    for(int age=0;age<8;age++)using(PrototypeWindow game=new PrototypeWindow(new World(),true)) {
-    game.World.Build(Rules.MainBuilding,10,10);game.World.Data.Age=age;game.World.At(10,10).Era=age;game.Selected=-1;
+    game.World.Build(Rules.MainBuilding,10,10);Advance(game.World,30);game.World.Data.Age=age;game.World.At(10,10).Era=age;game.Selected=-1;
     game.CreateControl();game.InitializeRenderer();game.Camera.X=10.5f;game.Camera.Y=10.5f;game.Camera.Distance=5.5f;game.Camera.Pitch=.72f;game.Camera.Yaw=3.93f;
     game.RenderScene();using(Bitmap shot=game.Scene.Renderer.Capture(game.Scene.Width,game.Scene.Height)) {
      long hash=ImageHash(shot);Check(hash!=previous,"Principal : rendu distinct à l'âge "+age);previous=hash;

@@ -27,8 +27,8 @@ namespace Verdelia {
   }
  }
  public partial class World {
-  public Building TradingPort {get{Building best=null;foreach(Building b in Data.Buildings)if(b.Kind==10&&RiverRules.RiverBank(b.X,b.Y)&&(best==null||b.Level>best.Level))best=b;return best;}}
-  public bool ConvoyDocked {get{ConvoyState c=Data.Convoy;return c!=null&&c.PortX>=0&&Data.Seconds>=c.Arrives&&Data.Seconds<c.Departs&&Data.Buildings.Exists(delegate(Building b){return b.Kind==10&&b.X==c.PortX&&b.Y==c.PortY;});}}
+  public Building TradingPort {get{Building best=null;foreach(Building b in Data.Buildings)if(b.Kind==10&&!b.UnderConstruction&&RiverRules.RiverBank(b.X,b.Y)&&(best==null||b.Level>best.Level))best=b;return best;}}
+  public bool ConvoyDocked {get{ConvoyState c=Data.Convoy;return c!=null&&c.PortX>=0&&Data.Seconds>=c.Arrives&&Data.Seconds<c.Departs&&Data.Buildings.Exists(delegate(Building b){return b.Kind==10&&!b.UnderConstruction&&b.X==c.PortX&&b.Y==c.PortY;});}}
   public string ConvoyPhase {get{ConvoyState c=Data.Convoy;return c==null?"Fleuve calme":ConvoyDocked?"Marchands à quai":c.PortX<0?"Convoi de passage":Data.Seconds<c.Arrives?"Convoi en approche":"Convoi en partance";}}
   public double ConvoyTimeLeft {get{ConvoyState c=Data.Convoy;return Math.Max(0,c==null?Data.NextConvoyAt-Data.Seconds:ConvoyDocked?c.Departs-Data.Seconds:Data.Seconds<c.Arrives&&c.PortX>=0?c.Arrives-Data.Seconds:c.Ends-Data.Seconds);}}
   public float ConvoyY {get{float x,y;ConvoyPosition(Data.Seconds,out x,out y);return y;}}

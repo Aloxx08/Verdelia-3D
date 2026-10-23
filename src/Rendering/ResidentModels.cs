@@ -21,7 +21,7 @@ namespace Verdelia3D {
   }
 
   public static void Resident(Mesh m,AmbientActor actor,int age,bool detailed=false) {
-   bool moving=actor.Pause<=0&&actor.RouteIndex<actor.Route.Count;
+   bool moving=actor.ConstructionWalking||(actor.Pause<=0&&actor.RouteIndex<actor.Route.Count);
    float gait=moving?(float)Math.Sin(actor.Phase):0;
    float bob=moving?(float)Math.Abs(Math.Sin(actor.Phase))*.004f:0;
    m.Ox=actor.X;m.Oy=actor.Y;m.Oz=Landscape.Height(actor.X,actor.Y)+bob;
@@ -54,6 +54,7 @@ namespace Verdelia3D {
     V3 shoulder=new V3(side*.063f,0,.409f);
     V3 elbow=new V3(side*.083f,.009f-swing*.035f,.337f);
     V3 wrist=new V3(side*.073f,.026f-swing*.06f,.276f);
+    if(actor.Working){float stroke=(float)(.5+.5*Math.Sin(actor.Phase));elbow=new V3(side*.08f,.08f,.38f+stroke*.06f);wrist=new V3(side*.06f,.16f,.31f+stroke*.23f);if(i==1){m.Material=3;m.Beam(wrist,wrist+new V3(0,.07f,.06f),.009f,Timber);m.Material=2;m.Box(wrist.X-.035f,wrist.Y+.055f,wrist.Z+.045f,.07f,.035f,.035f,Stone);}}
     m.Material=7;
     PersonRound(m,detailed,shoulder.X,shoulder.Y,shoulder.Z,.022f,.027f,.028f,cloth);
     m.Taper(shoulder,elbow,.024f,.017f,cloth,sides);
