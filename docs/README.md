@@ -15,6 +15,8 @@ du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futu
 
 ## Documents du projet
 
+- [Notes de la version 0.7.0 : logistique, proximité et chemins](releases/0.7.0.md).
+
 - [Notes de la version 0.6.1 : tous les prérequis visibles](releases/0.6.1.md).
 
 - [Notes de la version 0.6.0 : chantiers et villageois](releases/0.6.0.md).

@@ -53,9 +53,9 @@ namespace Verdelia {
   public string CanTrade(int resource,int quantity,bool buy){if(AwaitingFoundation)return FoundationRequired;
    if(resource<0||resource>=4||quantity<1||quantity>1000)return "Quantité ou ressource invalide.";
    if(!ConvoyDocked)return "Les échanges sont possibles uniquement pendant l'escale au port.";
-   ConvoyState c=Data.Convoy;if(buy){if(c.Stock[resource]<quantity)return "Le convoi n'a plus assez de cette ressource.";if(Data.Money<(double)c.BuyPrice[resource]*quantity)return "Il manque des pièces pour cet achat.";}
+   ConvoyState c=Data.Convoy;if(buy){if(LogisticsEnabled&&DepotSpace(resource)<quantity)return "Dépôt plein.";if(c.Stock[resource]<quantity)return "Le convoi n'a plus assez de cette ressource.";if(Data.Money<(double)c.BuyPrice[resource]*quantity)return "Il manque des pièces pour cet achat.";}
    else{if(c.Demand[resource]<quantity)return "Le marchand n'achète plus autant de cette ressource.";if(Data.Resources[resource]<quantity)return "Le stock de la ville est insuffisant.";}return null;
   }
-  public string Trade(int resource,int quantity,bool buy){string error=CanTrade(resource,quantity,buy);if(error!=null)return error;ConvoyState c=Data.Convoy;if(buy){Data.Money-=(double)c.BuyPrice[resource]*quantity;Data.Resources[resource]+=quantity;c.Stock[resource]-=quantity;}else{Data.Money+=(double)c.SellPrice[resource]*quantity;Data.Resources[resource]-=quantity;c.Demand[resource]-=quantity;}return null;}
+  public string Trade(int resource,int quantity,bool buy){string error=CanTrade(resource,quantity,buy);if(error!=null)return error;ConvoyState c=Data.Convoy;if(buy){Data.Money-=(double)c.BuyPrice[resource]*quantity;ChangeResource(resource,quantity);c.Stock[resource]-=quantity;}else{Data.Money+=(double)c.SellPrice[resource]*quantity;ChangeResource(resource,-quantity);c.Demand[resource]-=quantity;}return null;}
  }
 }

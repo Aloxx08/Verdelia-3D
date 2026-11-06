@@ -28,9 +28,9 @@ namespace Verdelia3D {
     float x=8+i*cell;DrawResourceIcon(g,i,new RectangleF(x+7,13,27,27));
     double amount=i<4?World.Data.Resources[i]:i==4?World.Data.Money:Math.Floor(World.Data.Population);
     string value=N(amount)+(i==5?" / "+economy.Capacity:"");
-    FitText(g,names[i],new RectangleF(x+42,6,cell-47,13),9,Muted,true);
+    FitText(g,names[i]+(i<4&&World.LogisticsEnabled?" · DÉPÔTS":""),new RectangleF(x+42,6,cell-47,13),9,Muted,true);
     FitText(g,value,new RectangleF(x+40,20,cell-45,24),18,i==4?Gold:Ink,true);
-    if(i<5){double rate=i<4?economy.Production[i]*60:economy.Net;FitText(g,Signed(rate)+(i==4?" / s":" / min"),new RectangleF(x+42,43,cell-47,13),9.5f,rate>=0?Green:Gold,false);}
+    if(i<5){double rate=i<4?(World.LogisticsEnabled?World.DepotRates[i]:economy.Production[i])*60:economy.Net;FitText(g,Signed(rate)+(i==4?" / s":" / min"),new RectangleF(x+42,43,cell-47,13),9.5f,rate>=0?Green:Gold,false);}
     else FitText(g,Signed(economy.Growth*60)+" / min",new RectangleF(x+42,43,cell-47,13),9.5f,Green,false);
     Stroke(g,Line,x+cell-1,9,x+cell-1,54);
    }
@@ -44,14 +44,14 @@ namespace Verdelia3D {
   }
 
   void SelectConstruction(int kind) {
-   if(World.AwaitingFoundation)kind=Rules.MainBuilding;Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
+   RoadMode=false;if(World.AwaitingFoundation)kind=Rules.MainBuilding;Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
    overlayKey=null;CloseBuildingDetails();InvalidateHud();Scene.Focus();
   }
 
   void DrawSidebar(Graphics g) {
    DrawPanel(g,sidebar.ClientRectangle);if(World.AwaitingFoundation){DrawFoundationCommands(g);return;}
-   string[] tabs={"Bâtiments","Évolution","Produire","Fleuve"};
-   for(int i=0;i<4;i++){int tab=i;Button(g,sidebar,tabs[i],new RectangleF(16+i*94,10,88,28),delegate{Tab=tab;Selected=-1;Inspected=null;CloseBuildingDetails();overlayKey=null;InvalidateHud();Scene.Focus();},Tab==i);}
+   string[] tabs={"Bâtiments","Évolution","Produire","Fleuve","Chemins"};
+   for(int i=0;i<5;i++){int tab=i;Button(g,sidebar,tabs[i],new RectangleF(16+i*100*0.98f,10,92,28),delegate{Tab=tab;RoadMode=false;Selected=-1;Inspected=null;CloseBuildingDetails();overlayKey=null;InvalidateHud();Scene.Focus();},Tab==i);}
    float actions=sidebar.Width-350;
    Button(g,sidebar,"Mobiliser +"+N(World.ClickValue),new RectangleF(actions,10,144,28),delegate{World.Gather();InvalidateHud();},true);
    Button(g,sidebar,"Sauvegarder",new RectangleF(actions+152,10,96,28),delegate{Save();InvalidateHud();},false);
@@ -63,8 +63,8 @@ namespace Verdelia3D {
    Point oldPointer=sidebar.Pointer;sidebar.Pointer=new Point(oldPointer.X-(int)contextOffset,oldPointer.Y);
    DrawContext(g);sidebar.Pointer=oldPointer;g.Restore(contextState);
    for(int i=firstContextButton;i<sidebar.Buttons.Count;i++){RectangleF hit=sidebar.Buttons[i].Rect;hit.Offset(contextOffset,0);sidebar.Buttons[i].Rect=hit;}
-   if(Inspected!=null&&Selected<0)DrawSelectionCommands(g);
-   else if(Tab==0)DrawConstructionGrid(g,new int[]{0,1,2,3,4,5,6});
+   if(Tab==4)DrawRoadCommands(g);else if(Inspected!=null&&Selected<0)DrawSelectionCommands(g);
+   else if(Tab==0)DrawConstructionGrid(g,World.LogisticsEnabled?new int[]{0,1,2,3,4,5,6,Rules.Warehouse}:new int[]{0,1,2,3,4,5,6});
    else if(Tab==2)DrawProductionCommands(g);
    else if(Tab==3)DrawRiverSidebar(g,0);
    else DrawResearchCommands(g);
@@ -81,7 +81,7 @@ namespace Verdelia3D {
    FitText(g,building!=null&&building.UnderConstruction?"CHANTIER EN COURS":building!=null&&kind==Rules.MainBuilding?"CŒUR DE LA COMMUNAUTÉ":building!=null?"NIVEAU "+building.Level+" / 3":Selected>=0?"PROJET DE CONSTRUCTION":"CONSEIL DU VILLAGE",new RectangleF(106,96,194,16),9.5f,Gold,true);
    FitText(g,building!=null?(building.UnderConstruction?ConstructionLabel(building):Rules.Ages[era].Name):Selected>=0?N(World.Price(kind))+" p. · "+World.CostText(World.BuildCost(kind)):World.Data.Buildings.Count+" bâtiments · "+N(Math.Floor(World.Data.Population))+" habitants",new RectangleF(106,115,192,17),10.5f,Muted,false);
    if(building!=null||Selected>=0) {
-    Wrap(g,BuildingRoles[kind],new RectangleF(16,140,282,Selected>=0?28:37),11,Ink);
+    Wrap(g,building!=null&&World.LogisticsEnabled&&(World.ResourceIndex(kind)>=0||kind==2)?World.LogisticsStatus(building):kind==1?MarketRole:kind==4?KnowledgeRole:kind==3?NatureRole:building!=null&&(kind==0||kind==6)?World.MarketStatus(building)+" · "+World.KnowledgeStatus(building):BuildingRoles[kind],new RectangleF(16,140,282,Selected>=0?28:37),11,Ink);
     if(Selected>=0) {
      string error=HoverX>=0?World.CanBuild(kind,HoverX,HoverY):null;
      string placement=error??(kind>=7&&kind<=9&&HoverX>=0?"Rendement ici : "+N(World.SiteBonus(kind,HoverX,HoverY)*100)+" %":kind==10?"Berge de rivière navigable requise":kind==11?"Berge de rivière ou de lac requise":HoverX>=0?"Emplacement valide · clic pour construire":"Choisis une parcelle sur la carte");
@@ -122,12 +122,12 @@ namespace Verdelia3D {
   void DrawSelectionCommands(Graphics g) {
    RectangleF area=CommandArea;Building building=Inspected;
    if(building.UnderConstruction){DrawConstructionProgress(g,building,area);return;}
-   if(building.Kind==Rules.MainBuilding){DrawMainBuildingCommands(g);return;}
+   if(World.LogisticsEnabled&&(building.Kind==Rules.MainBuilding||building.Kind==Rules.Warehouse)){DrawLogisticsCommands(g,building);return;}if(building.Kind==Rules.MainBuilding){DrawMainBuildingCommands(g);return;}
    bool maximum=building.Level==3&&World.BuildingEra(building)==World.Data.Age;
    string error=World.CanUpgrade(building);BuildingEffects effects=World.Describe(building);
    Title(g,"Gestion du bâtiment",new RectangleF(area.X,area.Y,area.Width,24),17,Gold);
    string stats="Emplois : "+effects.Jobs+"   ·   Énergie : "+N(effects.Demand);
-   if(effects.Capacity>0)stats+="   ·   Capacité : "+effects.Capacity;
+   if(effects.Capacity>0){stats+="   ·   Capacité : "+effects.Capacity;if(World.LocalNature)stats+="   ·   Bien-être local : "+N(World.HomeHappiness(building,World.Calculate()))+" %";}
    FitText(g,stats,new RectangleF(area.X,area.Y+30,area.Width,18),12,Ink,false);
    FitText(g,maximum?"Niveau maximal pour cette époque.":"Coût : "+N(World.UpgradePrice(building))+" pièces · "+World.CostText(World.UpgradeCost(building)),new RectangleF(area.X,area.Y+58,area.Width,19),11,Gold,false);
    FitText(g,error??"Les conditions sont réunies pour cette amélioration.",new RectangleF(area.X,area.Y+83,area.Width,20),11,error==null?Green:Muted,false);

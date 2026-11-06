@@ -34,7 +34,7 @@ namespace Verdelia3D {
   public static void Building(Mesh m,Building b,int age){if(b.UnderConstruction){ConstructionSite(m,b,age);return;}FinishedBuilding(m,b,age);}
   static void FinishedBuilding(Mesh m,Building b,int age){age=b.Era<0?age:b.Era;m.Material=0;m.Ox=b.X;m.Oy=b.Y;m.Oz=Landscape.BuildingBase(b.X,b.Y);m.Angle=0;int kind=b.Kind,variant=(b.X*7+b.Y*11)%3;if(kind==10||kind==11){HarborBuilding(m,b,age);return;}
    float foundation=Landscape.BuildingBase(b.X,b.Y)-Landscape.CellLow(b.X,b.Y);if(foundation>.045f)m.Box(.05f,.05f,-foundation,.9f,.9f,foundation+.025f,Stone);GroundPatch(m,.5f,.5f,b.X*17+b.Y);
-   if(kind==Rules.MainBuilding){MainBuilding(m,age);return;}
+   if(kind==Rules.Warehouse){Warehouse(m,age);return;}if(kind==Rules.MainBuilding){MainBuilding(m,age);return;}
    if(b.Level>1){m.Box(.07f,.07f,.05f,.86f,.06f,.12f,Stone);m.Box(.07f,.07f,.05f,.06f,.86f,.12f,Stone);m.Cylinder(.9f,.87f,.05f,.022f,.65f,Timber,6);for(int i=0;i<b.Level;i++)m.Box(.74f,.87f,.4f+i*.09f,.16f,.015f,.055f,Color.FromArgb(203,177,120));}
    if(kind==7){m.Box(.12f,.1f,.05f,.4f,.42f,.46f,Timber);m.Roof(.08f,.06f,.51f,.48f,.5f,.27f,Straw);for(int i=0;i<3+b.Level;i++){float x=.62f+(i%2)*.15f,z=.09f+(i/2)*.11f;m.Taper(new V3(x,.19f,z),new V3(x,.71f,z),.052f,.047f,Timber,12);m.Taper(new V3(x,.711f,z),new V3(x,.715f,z),.04f,.04f,Color.FromArgb(173,141,97),12);}m.Box(.2f,.53f,.06f,.17f,.17f,.23f,Timber);return;}
    if(kind==8){for(int i=0;i<5;i++)m.LowSphere(.25f+(i%3)*.2f,.3f+(i/3)*.3f,.12f,.16f,.15f,.16f,Stone);m.Box(.74f,.2f,.07f,.04f,.5f,.66f,Timber);m.Beam(new V3(.75f,.2f,.7f),new V3(.3f,.45f,.7f),.04f,Timber);m.Beam(new V3(.3f,.45f,.7f),new V3(.3f,.45f,.3f),.012f,Slate);return;}

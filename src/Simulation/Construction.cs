@@ -20,7 +20,7 @@ namespace Verdelia {
     double step=dt;foreach(Building b in Data.Buildings)if(b.UnderConstruction)step=Math.Min(step,b.ConstructionRemaining);
     bool waiting=AwaitingFoundation;
     if(!waiting)TickEconomy(step);
-    AdvanceConstruction(step);
+    AdvanceConstruction(step);EnsureLogistics();
     if(!waiting)UpdateRiverTraffic();
     dt-=step;
    }

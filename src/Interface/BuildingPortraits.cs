@@ -29,7 +29,7 @@ namespace Verdelia3D {
    Color.FromArgb(81,125,80),Color.FromArgb(105,99,149),Color.FromArgb(162,118,56),
    Color.FromArgb(101,121,150),Color.FromArgb(94,122,76),Color.FromArgb(125,131,140),
    Color.FromArgb(154,139,66),Color.FromArgb(67,120,140),Color.FromArgb(69,140,137),
-   Color.FromArgb(162,133,76)
+   Color.FromArgb(162,133,76),Color.FromArgb(116,142,156)
   };
 
   static Bitmap CreatePortrait(int kind,int era,int level) {

@@ -5,6 +5,14 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.7.0 — Logistique, proximité et chemins
+
+- Stocks locaux, entrepôts et transport individuel des marchandises.
+- Marchés, savoir et nature avec couverture locale.
+- Chemins à 1 pièce par parcelle, porteurs 50 % plus rapides.
+- Compilation et 324 contrôles réussis.
+- [Notes et téléchargement](releases/0.7.0.md).
+
 ## 0.6.1 — Tous les prérequis visibles
 
 - Quantités actuelles / requises et indicateurs atteint / manquant dans Évolution.

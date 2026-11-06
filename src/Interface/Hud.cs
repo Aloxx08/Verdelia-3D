@@ -46,11 +46,12 @@ namespace Verdelia3D {
    "Produit la nourriture consommée par les habitants. Chacun consomme 1,5 nourriture par minute. Rendement augmenté de 50 % près des rives sur les terrains fertiles.",
    "Accueille les convois marchands sur la rivière navigable. Pendant une escale, échange des pièces contre des ressources ou vends les surplus de la ville. Les cargaisons et demandes sont limitées.",
    "Les pêcheurs approvisionnent la ville en nourriture. Construis sur une berge de la rivière ou du lac. Les niveaux et la modernisation augmentent la production.",
-   "Fonde la communauté. Son apparence évolue automatiquement avec les huit âges, sans coût ni effet économique supplémentaire."
+   "Fonde la communauté. Son apparence évolue automatiquement avec les huit âges, sans coût. Dépôt de départ : 200 unités par ressource et deux porteurs.",
+   "Dépôt : 200 unités par ressource, deux porteurs et portée de 12 parcelles. Les marchandises sont utilisables après livraison."
   };
   public void ShowBuildingDetails(int kind,Building building){if(World.AwaitingFoundation)return;if(kind<0||kind>=Rules.Types.Length)return;if(building==null){Selected=-1;Inspected=null;overlayKey=null;}detailKind=kind;detailBuilding=building;detailsOpen=true;detailScroll=0;buildingCard.Visible=true;buildingCard.BringToFront();InvalidateHud();}
   void CloseBuildingDetails(){detailsOpen=false;detailKind=-1;detailBuilding=null;detailScroll=0;if(buildingCard!=null)buildingCard.Visible=false;}
-  string BuildingHint(int kind){BuildingType t=Rules.Types[kind];return Rules.Name(World.Data.Age,kind)+" — "+t.Name+"\n"+BuildingRoles[kind]+"\nEmplois : "+t.Jobs+" · Énergie requise : "+t.Demand+"\nBouton i : chiffres, coûts et améliorations.";}
+  string BuildingHint(int kind){BuildingType t=Rules.Types[kind];return Rules.Name(World.Data.Age,kind)+" — "+t.Name+"\n"+(kind==1?MarketRole:kind==4?KnowledgeRole:kind==3?NatureRole:BuildingRoles[kind])+"\nEmplois : "+t.Jobs+" · Énergie requise : "+t.Demand+"\nBouton i : chiffres, coûts et améliorations.";}
   void CardText(Graphics g,string text,ref float y,float size,Color color,bool bold){float width=buildingCard.Width-48;float height=(float)Math.Ceiling(g.MeasureString(text,F(size,bold),(int)width).Height)+3;using(Brush brush=new SolidBrush(color))g.DrawString(text,F(size,bold),brush,new RectangleF(20,y,width,height));y+=height;}
   void CardSection(Graphics g,string title,ref float y){y+=9;CardText(g,title,ref y,10,Gold,true);}
   static string Signed(double n){return (n>=0?"+":"")+N(n);}
@@ -65,12 +66,12 @@ namespace Verdelia3D {
   }
   void DrawBuildingCard(Graphics g){
    if(!detailsOpen||detailKind<0)return;
-   DrawPanel(g,buildingCard.ClientRectangle);if(detailBuilding!=null&&detailBuilding.UnderConstruction){DrawConstructionCard(g,detailBuilding);return;}if(detailKind==Rules.MainBuilding){DrawMainBuildingCard(g);return;}
+   DrawPanel(g,buildingCard.ClientRectangle);if(detailBuilding!=null&&detailBuilding.UnderConstruction){DrawConstructionCard(g,detailBuilding);return;}if(World.LogisticsEnabled&&(detailKind==Rules.MainBuilding||detailKind==Rules.Warehouse)){DrawLogisticsCard(g);return;}if(detailKind==Rules.MainBuilding){DrawMainBuildingCard(g);return;}
    bool placed=detailBuilding!=null;BuildingType type=Rules.Types[detailKind];bool site=Selected==detailKind&&HoverX>=0&&HoverX<Rules.MapSize&&HoverY>=0&&HoverY<Rules.MapSize&&!World.Water(HoverX,HoverY);
    Building b=detailBuilding??new Building(detailKind,site?HoverX:-1,site?HoverY:-1){Era=World.Data.Age};int era=b.Era<0?World.Data.Age:b.Era;BuildingEffects f=World.Describe(b);
    DrawBuildingIcon(g,detailKind,new RectangleF(17,17,30,30),true,true);DrawText(g,Rules.Name(era,detailKind),56,15,17,Ink,true);DrawText(g,type.Name+" · Niveau "+b.Level+" · "+(placed?"En service":"Avant construction"),56,43,11,Gold,false);
    float bodyBottom=buildingCard.Height-112;RectangleF viewport=new RectangleF(12,73,buildingCard.Width-24,bodyBottom-73);GraphicsState saved=g.Save();g.SetClip(viewport);g.TranslateTransform(0,-detailScroll);float y=76;
-   CardText(g,BuildingRoles[detailKind],ref y,12,Ink,false);
+   CardText(g,detailKind==1?MarketRole:detailKind==4?KnowledgeRole:detailKind==3?NatureRole:BuildingRoles[detailKind],ref y,12,Ink,false);if(placed&&(detailKind==0||detailKind==6)){if(World.LocalNature){CardSection(g,"BIEN-ÊTRE LOCAL",ref y);double happiness=World.HomeHappiness(b,World.Calculate());CardText(g,N(happiness)+" % / 60 % requis · Nature : +"+N(World.NatureBonus(b)),ref y,12,happiness>=60?Green:Gold,true);}CardSection(g,"SERVICE DE MARCHÉ",ref y);CardText(g,World.MarketStatus(b),ref y,12,World.HasMarket(b)?Green:Gold,true);CardSection(g,"SERVICE DE SAVOIR",ref y);CardText(g,World.KnowledgeStatus(b),ref y,12,World.HasKnowledgeService(b)?Green:Gold,true);}if(placed&&World.LogisticsEnabled&&(World.ResourceIndex(b.Kind)>=0||b.Kind==2)){CardSection(g,"LOGISTIQUE",ref y);CardText(g,LogisticsDetails(b),ref y,11,Ink,false);}
    CardSection(g,placed?"EFFETS ACTUELS DE CE BÂTIMENT":"EFFETS ESTIMÉS AVEC LA VILLE ACTUELLE",ref y);
    if(f.Capacity>0)CardText(g,"Capacité : "+f.Capacity+" habitants",ref y,12,Green,true);
    if(World.ResourceIndex(detailKind)>=0||detailKind==2){int r=detailKind==2?3:World.ResourceIndex(detailKind);CardText(g,"Produit : "+N(f.Output[r])+" "+Rules.ResourceNames[r].ToLowerInvariant()+" / min",ref y,12,Green,true);CardText(g,"À plein rendement : "+N(f.Potential)+" / min",ref y,11,Muted,false);}
@@ -80,11 +81,11 @@ namespace Verdelia3D {
    if(f.Power>0)CardText(g,"Énergie fournie : "+N(f.Power),ref y,12,Green,true);
    CardText(g,"Emplois : "+f.Jobs+" · Besoin en énergie : "+f.Demand,ref y,11,Ink,false);
    if(f.Pollution!=0)CardText(g,"Pollution : "+Signed(f.Pollution)+" points",ref y,11,f.Pollution<0?Green:Gold,false);
-   if(f.Comfort!=0)CardText(g,"Bien-être : "+Signed(f.Comfort)+" points (avant plafonnement)",ref y,11,f.Comfort>0?Green:Gold,false);
+   if(f.Comfort!=0)CardText(g,(detailKind==3&&World.LocalNature?"Bonus local maximal : ":"Bien-être : ")+Signed(f.Comfort)+" points (avant plafonnement)",ref y,11,f.Comfort>0?Green:Gold,false);
    if(type.Jobs>0)CardText(g,"Main-d'œuvre pourvue dans la ville : "+N(f.Staffing*100)+" %",ref y,11,Muted,false);
    if(f.Demand>0)CardText(g,"Couverture énergétique de la ville : "+N(f.Energy*100)+" %",ref y,11,Muted,false);
    if(World.ResourceIndex(detailKind)>=0)CardText(g,b.X>=0?"Bonus de cet emplacement : "+Signed((World.SiteBonus(detailKind,b.X,b.Y)-1)*100)+" %":"Rendement ci-dessus sans bonus d'emplacement.",ref y,11,Muted,false);
-   if(detailKind==2&&(World.Data.Resources[0]<=0||World.Data.Resources[1]<=0))CardText(g,"Fabrication arrêtée : il manque du bois ou de la pierre.",ref y,11,Gold,true);
+   if(detailKind==2&&(World.LogisticsEnabled?b.LocalStock[0]<=0||b.LocalStock[1]<=0:World.Data.Resources[0]<=0||World.Data.Resources[1]<=0))CardText(g,"Fabrication arrêtée : il manque du bois ou de la pierre.",ref y,11,Gold,true);
    if(!placed)CardText(g,"Les rendements seront recalculés après construction selon les emplois et l'énergie disponibles.",ref y,11,Muted,false);
    if(detailKind==10){CardSection(g,"ESCALES ET COMMERCE",ref y);CardText(g,World.ConvoyPhase+" · "+N(Math.Ceiling(World.ConvoyTimeLeft))+" s. Offres : onglet Fleuve. Escale : 55 s ; attente après départ : 90 s. Le meilleur port construit accueille les convois suivants.",ref y,11,Ink,false);}
    if(!placed&&(detailKind==10||detailKind==11))CardText(g,detailKind==10?"Emplacement obligatoire : terre adjacente à la rivière navigable.":"Emplacement obligatoire : terre adjacente à la rivière ou au lac.",ref y,11,Gold,true);
@@ -94,8 +95,8 @@ namespace Verdelia3D {
    else{CardText(g,N(placed?World.UpgradePrice(b):World.Price(detailKind))+" pièces · "+World.CostText(placed?World.UpgradeCost(b):World.BuildCost(detailKind)),ref y,12,Gold,true);if(!placed)CardSection(g,"PROCHAINE AMÉLIORATION",ref y);CardText(g,UpgradeBenefit(b),ref y,11,Ink,false);}
    if(placed&&error!=null&&!maximum)CardText(g,error,ref y,11,Gold,false);
    if(!placed&&World.Data.Age<type.Unlock)CardText(g,"Débloqué à l'époque : "+Rules.Ages[type.Unlock].Name,ref y,11,Gold,true);
-   if(detailKind==0||detailKind==6){CardSection(g,"BESOINS POUR AMÉLIORER LE LOGEMENT",ref y);CardText(g,"Niveau 2 : marché construit, nourriture assurée et bien-être d'au moins 60 %.\nNiveau 3 : mêmes besoins + lieu de savoir.\nChaque habitant consomme 1,5 nourriture / min.",ref y,11,Ink,false);}
-   CardSection(g,"À SAVOIR",ref y);CardText(g,"Les stocks et les services sont communs à la ville. Les emplois sont répartis globalement. Les revenus affichés sont bruts ; l'entretien est déduit dans le trésor de la ville.",ref y,11,Muted,false);
+   if(detailKind==0||detailKind==6){CardSection(g,"BESOINS POUR AMÉLIORER LE LOGEMENT",ref y);CardText(g,(World.LocalMarkets?"Marché terminé à 10 parcelles maximum. Savoir terminé à 12 parcelles pour accéder au niveau 3 ou moderniser ce niveau. ":"")+"Niveau 2 : marché construit, nourriture assurée et bien-être d'au moins 60 %.\nNiveau 3 : mêmes besoins + lieu de savoir.\nChaque habitant consomme 1,5 nourriture / min.",ref y,11,Ink,false);}
+   CardSection(g,"À SAVOIR",ref y);CardText(g,(World.LocalNature?"Marché, savoir et nature desservent les logements à proximité. Le seuil de 60 % utilise le bien-être local. Le bonus de nature de la ville est pondéré par la capacité des logements terminés. ":"Les services sont communs à la ville. ")+"Les stocks disponibles des dépôts et les emplois restent globaux. Les revenus sont bruts ; l'entretien est déduit du trésor.",ref y,11,Muted,false);
    detailMaxScroll=Math.Max(0,(int)Math.Ceiling(y-bodyBottom+5));g.Restore(saved);detailScroll=Math.Min(detailScroll,detailMaxScroll);
    if(detailMaxScroll>0){float rail=viewport.Height;Fill(g,Line,new RectangleF(buildingCard.Width-10,viewport.Top,3,rail));float thumb=Math.Max(28,rail*rail/(rail+detailMaxScroll));Fill(g,Gold,new RectangleF(buildingCard.Width-10,viewport.Top+(rail-thumb)*detailScroll/detailMaxScroll,3,thumb));}
    Stroke(g,Line,16,bodyBottom+6,buildingCard.Width-16,bodyBottom+6);DrawText(g,detailMaxScroll>0?"Molette dans la fiche pour tout lire":"Effets calculés pour le niveau et l'époque indiqués",20,bodyBottom+10,10,Muted,false);
@@ -112,6 +113,7 @@ namespace Verdelia3D {
     using(Pen p=new Pen(accent,1.7f))using(Brush b=new SolidBrush(accent))using(Brush leaf=new SolidBrush(unlocked?Green:accent)){
      p.StartCap=p.EndCap=LineCap.Round;p.LineJoin=LineJoin.Round;
      switch(kind){
+      case 13: g.DrawRectangle(p,3,12,26,17);g.DrawLines(p,new PointF[]{new PointF(2,12),new PointF(16,3),new PointF(30,12)});g.DrawRectangle(p,7,19,7,9);g.DrawRectangle(p,18,19,7,9);break;
       case 12:
        g.DrawPolygon(p,new PointF[]{new PointF(3,13),new PointF(16,4),new PointF(29,13)});g.DrawLine(p,3,28,29,28);for(int i=0;i<3;i++)g.DrawRectangle(p,6+i*8,14,4,12);g.DrawLine(p,16,4,16,0);g.DrawLine(p,16,0,24,2);break;
       case 10:

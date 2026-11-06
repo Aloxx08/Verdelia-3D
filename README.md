@@ -2,6 +2,8 @@
 
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
+**[Version 0.7.0 — Logistique, proximité et chemins](docs/releases/0.7.0.md)** : stocks locaux, porteurs, entrepôts, services de proximité et chemins accélérant les livraisons. 324 contrôles réussis.
+
 **[Version 0.6.1 — Tous les prérequis visibles](docs/releases/0.6.1.md)** : quantités actuelles et conditions manquantes dans l'onglet Évolution. 220 contrôles réussis.
 
 **[Version 0.6.0 — Chantiers et villageois](docs/releases/0.6.0.md)** : construction progressive en 20 secondes, 30 pour le bâtiment principal, avec ouvriers visibles et avancement sauvegardé. 220 contrôles réussis.
