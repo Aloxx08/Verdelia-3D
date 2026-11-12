@@ -7,10 +7,10 @@ namespace Verdelia3D {
   // Keep original vertex attributes; only the unfinished upper triangles are omitted.
   internal void AppendConstructionPart(Mesh source,float fraction){
    float low=float.MaxValue,high=float.MinValue;
-   for(int i=2;i<source.vertices.Count;i+=11){low=Math.Min(low,source.vertices[i]);high=Math.Max(high,source.vertices[i]);}
+   for(int i=2;i<source.vertexLength;i+=11){low=Math.Min(low,source.vertices[i]);high=Math.Max(high,source.vertices[i]);}
    float ceiling=low+(high-low)*fraction;
-   for(int i=0;i<source.vertices.Count;i+=33)if(source.vertices[i+2]<=ceiling&&source.vertices[i+13]<=ceiling&&source.vertices[i+24]<=ceiling)
-    for(int j=0;j<33;j++)vertices.Add(source.vertices[i+j]);
+   for(int i=0;i<source.vertexLength;i+=33)if(source.vertices[i+2]<=ceiling&&source.vertices[i+13]<=ceiling&&source.vertices[i+24]<=ceiling)
+    {ReserveVertices(33);Array.Copy(source.vertices,i,vertices,vertexLength,33);vertexLength+=33;}
   }
  }
  public static partial class Models {

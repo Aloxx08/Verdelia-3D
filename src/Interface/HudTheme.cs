@@ -16,7 +16,7 @@ namespace Verdelia3D {
     g.DrawString(text,F(size,bold),brush,rect,format);
   }
 
-  void DrawPanel(Graphics g,RectangleF rect) {
+  void DrawPanelOriginal(Graphics g,RectangleF rect) {
    using(Brush stone=new LinearGradientBrush(rect,Color.FromArgb(57,61,62),Color.FromArgb(25,29,31),90))g.FillRectangle(stone,rect);
    // Deterministic stone grain and staggered joints, kept away from text contrast.
    using(Pen grain=new Pen(Color.FromArgb(10,226,224,207)))

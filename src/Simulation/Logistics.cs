@@ -42,7 +42,7 @@ namespace Verdelia {
   static readonly int[] LogisticsDx={1,0,-1,0},LogisticsDy={0,1,0,-1};
   Point? DepotGate(Building b){for(int i=0;i<4;i++){int x=b.X+LogisticsDx[i],y=b.Y+LogisticsDy[i];if(Walkable(x,y))return new Point(x,y);}return null;}
   // Cardinal routes stop beside buildings, never inside their footprint.
-  public List<Point> LogisticsRoute(int x,int y,Building target){
+  internal List<Point> UncachedLogisticsRoute(int x,int y,Building target){
    if(target==null||!Walkable(x,y))return null;if(Array.IndexOf(Data.Roads,true)>=0)return FastestRoadRoute(x,y,target);
    int size=Rules.MapSize,start=x*size+y;int[] prev=new int[size*size];for(int i=0;i<prev.Length;i++)prev[i]=-2;
    Queue<int> queue=new Queue<int>();queue.Enqueue(start);prev[start]=-1;int end=-1;
