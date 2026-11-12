@@ -1,0 +1,15 @@
+using System;
+using System.Drawing;
+using Verdelia;
+using Verdelia3D;
+public static partial class PrototypeTests {
+ static void NatureChecks(){
+  World w=LogisticsWorld();Building home=w.At(11,11),park=new Building(3,3,11){Era=0};w.Data.Buildings.Add(park);Check(w.NatureBonus(home)==5,"Nature : frontière 8 incluse");park.Y=12;Check(w.NatureBonus(home)==0,"Nature : diagonale hors rayon");park.X=10;park.Y=10;park.ConstructionTotal=20;park.ConstructionRemaining=1;Check(w.NatureBonus(home)==0,"Nature : chantier sans bonus");park.ConstructionRemaining=0;
+  Building second=new Building(3,10,9){Era=0};w.Data.Buildings.Add(second);Check(w.NatureBonus(home)==5,"Nature : pas de cumul local");second.Level=3;second.Era=2;Check(w.NatureBonus(home)==13,"Nature : meilleur bonus selon niveau et époque");
+  Building far=new Building(6,30,30){Level=2,Era=0};w.Data.Buildings.Add(far);Check(Math.Abs(w.AverageNatureBonus()-13.0/7)<1e-8,"Nature : moyenne pondérée par capacités 12 et 72");far.ConstructionTotal=20;far.ConstructionRemaining=1;Check(w.AverageNatureBonus()==13,"Nature : logement en chantier exclu de la moyenne");far.ConstructionRemaining=0;second.X=50;second.Y=50;park.X=49;park.Y=49;Check(w.AverageNatureBonus()==0,"Nature : parcs éloignés sans bonus de confort");
+  Economy e=w.Calculate();Check(Math.Abs(w.HomeHappiness(home,e)-e.Happiness)<1e-8,"Nature : bien-être local sans bonus égale base globale");park.X=10;park.Y=10;e=w.Calculate();Check(Math.Abs(e.Happiness-Math.Max(10,Math.Min(100,e.BaseHappiness+5.0/7)))<1e-8,"Nature : moyenne intégrée au bien-être de ville");
+  // Manufacture a common base below 60 while the weighted city average exceeds it.
+  w=LogisticsWorld();home=w.At(11,11);w.Data.Buildings.Add(new Building(1,10,11){Era=0});w.Data.Buildings.Add(new Building(6,30,30){Level=3,Era=0});w.Data.Buildings.Add(new Building(3,30,29){Level=3,Era=0});for(int i=0;i<5;i++)w.Data.Buildings.Add(new Building(2,3+i,3){Era=0});w.Data.Buildings.Add(new Building(5,9,3){Era=0});w.Data.Money=10000;for(int r=0;r<4;r++)w.At(9,11).LocalStock[r]=200;w.SyncDepotTotals();e=w.Calculate();Check(e.Happiness>=60&&w.HomeHappiness(home,e)<60,"Nature : quartier défavorisé malgré moyenne suffisante");double money=w.Data.Money;Check(w.Upgrade(home)=="Ce logement demande 60 % de bien-être local."&&home.Level==1&&money==w.Data.Money,"Nature : amélioration refusée sans dépense sur seuil local");home.Level=2;Check(home.Level==2,"Nature : niveau acquis conservé");
+  w=LegacyWorld();w.Data.Buildings.Add(new Building(3,30,30){Era=0});w.Data.Buildings.Add(new Building(3,31,30){Era=0});Check(w.Calculate().Happiness==82&&w.HomeHappiness(w.At(11,11),w.Calculate())==82,"Nature : confort global historique conservé");w.Data.Buildings.Clear();w.Data.Population=0;Check(w.AverageNatureBonus()==0,"Nature : aucune capacité sans division par zéro");
+ }
+}
