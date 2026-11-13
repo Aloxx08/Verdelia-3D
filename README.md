@@ -1,5 +1,19 @@
 # Verdélia 3D
 
+## Verdélia Unity · Atlas
+
+Fondez un village, organisez ses livraisons et faites évoluer votre civilisation du Paléolithique à l’époque contemporaine. Le catalogue Atlas illustre 14 familles de bâtiments sur huit époques.
+
+**[Télécharger Atlas pour Windows 64 bits](https://github.com/Aloxx08/Verdelia-3D/releases/download/v0.8.0-alpha.1/Verdelia-Atlas-v0.8.0-alpha.1-Windows-x64.zip)** · [Dernière version GitHub](https://github.com/Aloxx08/Verdelia-3D/releases/latest) · [Vidéo du jeu](https://github.com/Aloxx08/Verdelia-3D/releases/download/v0.8.0-alpha.1/Verdelia-Atlas-apercu.mp4)
+
+Extrayez le ZIP en entier, puis lancez **Verdelia-Unity.exe**. Le jeu fonctionne sans installer Unity. La version disponible est **v0.8.0-alpha.1**.
+
+![Placement d’un abri de peaux dans le village avec le HUD Atlas](docs/apercus/atlas-unity.png)
+
+[Notes de la version Atlas](docs/releases/0.8.0-alpha.1.md) · [Projet Unity](experiments/Verdelia-Unity-URP/)
+
+## Prototype Windows d’origine
+
 Prototype desktop Windows de construction et de gestion à travers huit époques.
 
 **[Version 0.7.0 — Logistique, proximité et chemins](docs/releases/0.7.0.md)** : stocks locaux, porteurs, entrepôts, services de proximité et chemins accélérant les livraisons. 324 contrôles réussis.

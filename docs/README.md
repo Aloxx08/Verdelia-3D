@@ -13,6 +13,10 @@ Aucun détail approuvé ni document de référence ne doit être réécrit sans 
 explicite portant sur le changement concerné. L'autorisation de consolidation
 du 21 octobre 2026 ne constitue pas une autorisation pour les interventions futures.
 
+## Version disponible · Verdélia Unity Atlas
+
+[Télécharger le jeu Windows](https://github.com/Aloxx08/Verdelia-3D/releases/download/v0.8.0-alpha.1/Verdelia-Atlas-v0.8.0-alpha.1-Windows-x64.zip) · [Lire les notes de v0.8.0-alpha.1](releases/0.8.0-alpha.1.md) · [Accéder au projet Unity](../experiments/Verdelia-Unity-URP/)
+
 ## Documents du projet
 
 - [Notes de la version 0.7.0 : logistique, proximité et chemins](releases/0.7.0.md).

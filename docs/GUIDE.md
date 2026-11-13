@@ -1,5 +1,11 @@
 # Verdélia 3D — prototype indépendant
 
+## Jouer à Atlas
+
+[Téléchargez l’archive Windows](https://github.com/Aloxx08/Verdelia-3D/releases/download/v0.8.0-alpha.1/Verdelia-Atlas-v0.8.0-alpha.1-Windows-x64.zip), extrayez-la et lancez **Verdelia-Unity.exe**. Choisissez **Nouvelle partie** puis placez le bâtiment principal. Dans **Bâtiments**, parcourez les portraits avec les flèches, cliquez sur **Construire**, puis sur une parcelle libre. **Échap** annule le placement. Cliquez sur la mini-carte pour déplacer la caméra.
+
+## Guide du prototype d’origine
+
 Les chemins ci-dessous sont relatifs à la racine du projet. Voir le [centre de documentation](README.md) pour le plan des dossiers. Les aperçus cités sont dans apercus, les nouvelles captures de test dans artifacts/test-results à la racine.
 
 Créé le **20 octobre 2026**, à la demande du propriétaire : réaliser une version

@@ -1,5 +1,11 @@
 # Verdélia — prototype Unity URP indépendant
 
+## Version Windows disponible
+
+[Verdélia Unity · Atlas v0.8.0-alpha.1](https://github.com/Aloxx08/Verdelia-3D/releases/latest) inclut le jeu compilé. Pour travailler sur les sources, ouvrez ce dossier dans Unity Hub avec l’éditeur 6000.3.7f1. [Notes et installation](../../docs/releases/0.8.0-alpha.1.md).
+
+## Historique de la migration
+
 **9 novembre 2026 : le jeu converti se lance avec `Jouer-Unity.cmd`.**
 Voir [MIGRATION.md](MIGRATION.md) pour les systèmes transférés, les sauvegardes
 séparées, les vérifications et les limites. Le texte ci-dessous décrit la

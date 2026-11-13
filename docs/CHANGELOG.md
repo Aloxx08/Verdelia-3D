@@ -5,6 +5,10 @@ sont reconstituées à partir des demandes et de la référence figée du projet
 Elles n'ont pas été publiées sur GitHub à leur réalisation. Aucun ancien code
 source n'est recréé et aucun tag ne prétend donner accès à ces anciens états.
 
+## 0.8.0-alpha.1 — Verdélia Unity · Atlas
+
+Première livraison Windows sous Unity, avec le HUD Atlas, les portraits des 14 familles de bâtiments sur huit époques et les porteurs articulés. Le catalogue, la navigation sur la mini-carte et le placement des bâtiments ont été vérifiés en jeu. [Notes et installation](releases/0.8.0-alpha.1.md).
+
 ## 0.7.0 — Logistique, proximité et chemins
 
 - Stocks locaux, entrepôts et transport individuel des marchandises.
