@@ -24,7 +24,7 @@ public static partial class PrototypeTests {
   try {
    SaveStore.Save(w,path);string message;w=SaveStore.Load(path,out message);
    Check(w.AwaitingFoundation&&StateXml(w)==initial,"Fondation : sauvegarde et reprise avant placement");
-   Check(w.Build(Rules.MainBuilding,10,10)==null&&w.AwaitingFoundation&&w.Data.Money==160&&w.Data.Resources[0]==40&&w.Data.Resources[1]==30&&w.Data.Resources[2]==40&&w.Data.Resources[3]==10&&w.At(11,11).Kind==0&&w.At(12,11).Kind==5,"Fondation : placement gratuit conserve habitat, foyer et ressources initiales");
+   Check(w.Build(Rules.MainBuilding,10,10)==null&&w.AwaitingFoundation&&w.Data.Money==600&&w.Data.Resources[0]==100&&w.Data.Resources[1]==80&&w.Data.Resources[2]==100&&w.Data.Resources[3]==20&&w.At(11,11).Kind==0&&w.At(12,11).Kind==5,"Fondation : placement gratuit conserve habitat, foyer et ressources initiales");
    string founded=StateXml(w);Check(w.Build(Rules.MainBuilding,9,10)!=null&&StateXml(w)==founded,"Fondation : second bâtiment principal refusé");
    Advance(w,30);Economy after=w.Calculate();Check(before.Net==after.Net&&before.Science==after.Science&&before.Growth==after.Growth&&before.Happiness==after.Happiness&&before.Power==after.Power&&before.Capacity==after.Capacity&&before.Jobs==after.Jobs,"Fondation : aucun entretien ni bonus économique ajouté");
    SaveStore.Save(w,path);w=SaveStore.Load(path,out message);w.Tick(1);

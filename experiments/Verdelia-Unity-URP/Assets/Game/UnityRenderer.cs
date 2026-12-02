@@ -13,7 +13,7 @@ namespace Verdelia3D {
    internal float[] source;internal Vertex[] vertices;internal int[] indices;internal int count;internal int capacity;
    public int Count {get{int n=count;if(Parts!=null)foreach(var b in Parts)n+=b.Count;return n;}}
   }
-  public readonly Batch Land=new Batch(),Objects=new Batch(),Water=new Batch(),Actors=new Batch(),Overlay=new Batch();
+  public readonly Batch Land=new Batch(),Objects=new Batch(),Water=new Batch(),Actors=new Batch(),Overlay=new Batch(),Roads=new Batch();
   public bool LegacyActorBuffers=true;
   readonly Transform root;readonly UnityEngine.Camera camera;readonly Light sun;
   readonly Material solid,water,overlay;readonly List<Batch> allocated=new List<Batch>();
@@ -103,7 +103,7 @@ namespace Verdelia3D {
    sun.shadows=shadows?LightShadows.Soft:LightShadows.None;overlay.SetFloat("_Opacity",opacity);
    solid.SetFloat("_GameTime",(float)time);water.SetFloat("_GameTime",(float)time);
   }
-  public void Dispose(){ClearRigs();foreach(var b in allocated){UnityEngine.Object.Destroy(b.mesh);UnityEngine.Object.Destroy(b.item);}UnityEngine.Object.Destroy(solid);UnityEngine.Object.Destroy(water);UnityEngine.Object.Destroy(overlay);}
+  public void Dispose(){ClearTents();ClearBuilders();ClearRigs();foreach(var b in allocated){UnityEngine.Object.Destroy(b.mesh);UnityEngine.Object.Destroy(b.item);}UnityEngine.Object.Destroy(solid);UnityEngine.Object.Destroy(water);UnityEngine.Object.Destroy(overlay);}
  }
 }
 

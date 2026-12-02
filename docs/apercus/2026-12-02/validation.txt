@@ -1,0 +1,589 @@
+Validation du lecteur Unity — 1120 x 740
+OK : Accueil animé
+OK : Ambiance : onze sons générés et source active
+OK : Interface : mise à l'échelle uniforme
+OK : Charge identifiable : Bois
+OK : Charge identifiable : Pierre
+OK : Charge identifiable : Nourriture
+OK : Charge identifiable : Outils
+OK : Quatre géométries de ressources distinctes
+OK : Aperçu avant tout clic
+OK : Placement du bâtiment principal
+OK : Progression du chantier sans reconstruction du quartier
+OK : Marteaux dans les paumes animées : pose 0
+OK : Marteaux dans les paumes animées : pose 1
+OK : Marteaux dans les paumes animées : pose 2
+OK : Marteaux dans les paumes animées : pose 3
+OK : Marteaux dans les paumes animées : pose 4
+OK : Nettoyage de la vue de chantier terminé
+OK : Aucun coup de chantier après construction
+OK : Pause : simulation arrêtée et carte non interactive
+OK : Option : volume général nul appliqué
+OK : Reprise de la simulation
+OK : Interpolation visuelle entre les pas de simulation
+OK : Guide : ferme accessible construite
+OK : HUD moderne : fiche à droite, vue dégagée
+OK : HUD moderne : accès aux détails complets
+OK : Guide masquable
+OK : Guide réaffichable
+OK : HUD : cent mouvements internes sans redessin du bandeau
+OK : HUD moderne : amélioration bloquée sans ressources
+OK : Confirmation du tracé et coût exact
+FPS scène : 60,0
+OK : Appui des mains : ressource 0, pose 0
+OK : Appui des mains : ressource 1, pose 0
+OK : Appui des mains : ressource 2, pose 0
+OK : Appui des mains : ressource 3, pose 0
+OK : Appui des mains : ressource 0, pose 1
+OK : Appui des mains : ressource 1, pose 1
+OK : Appui des mains : ressource 2, pose 1
+OK : Appui des mains : ressource 3, pose 1
+OK : Appui des mains : ressource 0, pose 2
+OK : Appui des mains : ressource 1, pose 2
+OK : Appui des mains : ressource 2, pose 2
+OK : Appui des mains : ressource 3, pose 2
+OK : Appui des mains : ressource 0, pose 3
+OK : Appui des mains : ressource 1, pose 3
+OK : Appui des mains : ressource 2, pose 3
+OK : Appui des mains : ressource 3, pose 3
+OK : Appui des mains : ressource 0, pose 4
+OK : Appui des mains : ressource 1, pose 4
+OK : Appui des mains : ressource 2, pose 4
+OK : Appui des mains : ressource 3, pose 4
+OK : Appui des mains : ressource 0, pose 5
+OK : Appui des mains : ressource 1, pose 5
+OK : Appui des mains : ressource 2, pose 5
+OK : Appui des mains : ressource 3, pose 5
+OK : Appui des mains : ressource 0, pose 6
+OK : Appui des mains : ressource 1, pose 6
+OK : Appui des mains : ressource 2, pose 6
+OK : Appui des mains : ressource 3, pose 6
+OK : Appui des mains : ressource 0, pose 7
+OK : Appui des mains : ressource 1, pose 7
+OK : Appui des mains : ressource 2, pose 7
+OK : Appui des mains : ressource 3, pose 7
+OK : Appui des mains : ressource 0, pose 8
+OK : Appui des mains : ressource 1, pose 8
+OK : Appui des mains : ressource 2, pose 8
+OK : Appui des mains : ressource 3, pose 8
+OK : Appui des mains : ressource 0, pose 9
+OK : Appui des mains : ressource 1, pose 9
+OK : Appui des mains : ressource 2, pose 9
+OK : Appui des mains : ressource 3, pose 9
+OK : Appui des mains : ressource 0, pose 10
+OK : Appui des mains : ressource 1, pose 10
+OK : Appui des mains : ressource 2, pose 10
+OK : Appui des mains : ressource 3, pose 10
+OK : Appui des mains : ressource 0, pose 11
+OK : Appui des mains : ressource 1, pose 11
+OK : Appui des mains : ressource 2, pose 11
+OK : Appui des mains : ressource 3, pose 11
+OK : Appui des mains : ressource 0, pose 12
+OK : Appui des mains : ressource 1, pose 12
+OK : Appui des mains : ressource 2, pose 12
+OK : Appui des mains : ressource 3, pose 12
+OK : Appui des mains : ressource 0, pose 13
+OK : Appui des mains : ressource 1, pose 13
+OK : Appui des mains : ressource 2, pose 13
+OK : Appui des mains : ressource 3, pose 13
+OK : Appui des mains : ressource 0, pose 14
+OK : Appui des mains : ressource 1, pose 14
+OK : Appui des mains : ressource 2, pose 14
+OK : Appui des mains : ressource 3, pose 14
+OK : Appui des mains : ressource 0, pose 15
+OK : Appui des mains : ressource 1, pose 15
+OK : Appui des mains : ressource 2, pose 15
+OK : Appui des mains : ressource 3, pose 15
+OK : Manutention sans mutation : 0/0/0
+OK : Prise en main : 0/0/0
+OK : Manutention sans mutation : 0/0/1
+OK : Prise en main : 0/0/1
+OK : Manutention sans mutation : 0/0/2
+OK : Prise en main : 0/0/2
+OK : Manutention sans mutation : 0/0/3
+OK : Prise en main : 0/0/3
+OK : Manutention sans mutation : 0/1/0
+OK : Prise en main : 0/1/0
+OK : Manutention sans mutation : 0/1/1
+OK : Prise en main : 0/1/1
+OK : Manutention sans mutation : 0/1/2
+OK : Prise en main : 0/1/2
+OK : Manutention sans mutation : 0/1/3
+OK : Prise en main : 0/1/3
+OK : Manutention sans mutation : 0/2/0
+OK : Prise en main : 0/2/0
+OK : Manutention sans mutation : 0/2/1
+OK : Prise en main : 0/2/1
+OK : Manutention sans mutation : 0/2/2
+OK : Prise en main : 0/2/2
+OK : Manutention sans mutation : 0/2/3
+OK : Prise en main : 0/2/3
+OK : Manutention sans mutation : 0/3/0
+OK : Prise en main : 0/3/0
+OK : Manutention sans mutation : 0/3/1
+OK : Prise en main : 0/3/1
+OK : Manutention sans mutation : 0/3/2
+OK : Prise en main : 0/3/2
+OK : Manutention sans mutation : 0/3/3
+OK : Prise en main : 0/3/3
+OK : Manutention sans mutation : 0/4/0
+OK : Prise en main : 0/4/0
+OK : Manutention sans mutation : 0/4/1
+OK : Prise en main : 0/4/1
+OK : Manutention sans mutation : 0/4/2
+OK : Prise en main : 0/4/2
+OK : Manutention sans mutation : 0/4/3
+OK : Prise en main : 0/4/3
+OK : Manutention sans mutation : 0/5/0
+OK : Prise en main : 0/5/0
+OK : Manutention sans mutation : 0/5/1
+OK : Prise en main : 0/5/1
+OK : Manutention sans mutation : 0/5/2
+OK : Prise en main : 0/5/2
+OK : Manutention sans mutation : 0/5/3
+OK : Prise en main : 0/5/3
+OK : Manutention sans mutation : 0/6/0
+OK : Prise en main : 0/6/0
+OK : Manutention sans mutation : 0/6/1
+OK : Prise en main : 0/6/1
+OK : Manutention sans mutation : 0/6/2
+OK : Prise en main : 0/6/2
+OK : Manutention sans mutation : 0/6/3
+OK : Prise en main : 0/6/3
+OK : Manutention sans mutation : 0/7/0
+OK : Prise en main : 0/7/0
+OK : Manutention sans mutation : 0/7/1
+OK : Prise en main : 0/7/1
+OK : Manutention sans mutation : 0/7/2
+OK : Prise en main : 0/7/2
+OK : Manutention sans mutation : 0/7/3
+OK : Prise en main : 0/7/3
+OK : Manutention sans mutation : 0/8/0
+OK : Prise en main : 0/8/0
+OK : Manutention sans mutation : 0/8/1
+OK : Prise en main : 0/8/1
+OK : Manutention sans mutation : 0/8/2
+OK : Prise en main : 0/8/2
+OK : Manutention sans mutation : 0/8/3
+OK : Prise en main : 0/8/3
+OK : Manutention sans mutation : 0/9/0
+OK : Manutention sans mutation : 0/9/1
+OK : Manutention sans mutation : 0/9/2
+OK : Manutention sans mutation : 0/9/3
+OK : Manutention sans mutation : 0/10/0
+OK : Manutention sans mutation : 0/10/1
+OK : Manutention sans mutation : 0/10/2
+OK : Manutention sans mutation : 0/10/3
+OK : Manutention sans mutation : 0/11/0
+OK : Manutention sans mutation : 0/11/1
+OK : Manutention sans mutation : 0/11/2
+OK : Manutention sans mutation : 0/11/3
+OK : Manutention sans mutation : 0/12/0
+OK : Manutention sans mutation : 0/12/1
+OK : Manutention sans mutation : 0/12/2
+OK : Manutention sans mutation : 0/12/3
+OK : Manutention sans mutation : 0/13/0
+OK : Manutention sans mutation : 0/13/1
+OK : Manutention sans mutation : 0/13/2
+OK : Manutention sans mutation : 0/13/3
+OK : Manutention sans mutation : 0/14/0
+OK : Manutention sans mutation : 0/14/1
+OK : Manutention sans mutation : 0/14/2
+OK : Manutention sans mutation : 0/14/3
+OK : Manutention sans mutation : 0/15/0
+OK : Charge apres transition : 0/0
+OK : Manutention sans mutation : 0/15/1
+OK : Charge apres transition : 0/1
+OK : Manutention sans mutation : 0/15/2
+OK : Charge apres transition : 0/2
+OK : Manutention sans mutation : 0/15/3
+OK : Charge apres transition : 0/3
+OK : Manutention sans mutation : 1/0/0
+OK : Manutention sans mutation : 1/0/1
+OK : Manutention sans mutation : 1/0/2
+OK : Manutention sans mutation : 1/0/3
+OK : Manutention sans mutation : 1/1/0
+OK : Manutention sans mutation : 1/1/1
+OK : Manutention sans mutation : 1/1/2
+OK : Manutention sans mutation : 1/1/3
+OK : Manutention sans mutation : 1/2/0
+OK : Manutention sans mutation : 1/2/1
+OK : Manutention sans mutation : 1/2/2
+OK : Manutention sans mutation : 1/2/3
+OK : Manutention sans mutation : 1/3/0
+OK : Manutention sans mutation : 1/3/1
+OK : Manutention sans mutation : 1/3/2
+OK : Manutention sans mutation : 1/3/3
+OK : Manutention sans mutation : 1/4/0
+OK : Manutention sans mutation : 1/4/1
+OK : Manutention sans mutation : 1/4/2
+OK : Manutention sans mutation : 1/4/3
+OK : Manutention sans mutation : 1/5/0
+OK : Prise en main : 1/5/0
+OK : Manutention sans mutation : 1/5/1
+OK : Prise en main : 1/5/1
+OK : Manutention sans mutation : 1/5/2
+OK : Prise en main : 1/5/2
+OK : Manutention sans mutation : 1/5/3
+OK : Prise en main : 1/5/3
+OK : Manutention sans mutation : 1/6/0
+OK : Prise en main : 1/6/0
+OK : Manutention sans mutation : 1/6/1
+OK : Prise en main : 1/6/1
+OK : Manutention sans mutation : 1/6/2
+OK : Prise en main : 1/6/2
+OK : Manutention sans mutation : 1/6/3
+OK : Prise en main : 1/6/3
+OK : Manutention sans mutation : 1/7/0
+OK : Prise en main : 1/7/0
+OK : Manutention sans mutation : 1/7/1
+OK : Prise en main : 1/7/1
+OK : Manutention sans mutation : 1/7/2
+OK : Prise en main : 1/7/2
+OK : Manutention sans mutation : 1/7/3
+OK : Prise en main : 1/7/3
+OK : Manutention sans mutation : 1/8/0
+OK : Prise en main : 1/8/0
+OK : Manutention sans mutation : 1/8/1
+OK : Prise en main : 1/8/1
+OK : Manutention sans mutation : 1/8/2
+OK : Prise en main : 1/8/2
+OK : Manutention sans mutation : 1/8/3
+OK : Prise en main : 1/8/3
+OK : Manutention sans mutation : 1/9/0
+OK : Prise en main : 1/9/0
+OK : Manutention sans mutation : 1/9/1
+OK : Prise en main : 1/9/1
+OK : Manutention sans mutation : 1/9/2
+OK : Prise en main : 1/9/2
+OK : Manutention sans mutation : 1/9/3
+OK : Prise en main : 1/9/3
+OK : Manutention sans mutation : 1/10/0
+OK : Prise en main : 1/10/0
+OK : Manutention sans mutation : 1/10/1
+OK : Prise en main : 1/10/1
+OK : Manutention sans mutation : 1/10/2
+OK : Prise en main : 1/10/2
+OK : Manutention sans mutation : 1/10/3
+OK : Prise en main : 1/10/3
+OK : Manutention sans mutation : 1/11/0
+OK : Prise en main : 1/11/0
+OK : Manutention sans mutation : 1/11/1
+OK : Prise en main : 1/11/1
+OK : Manutention sans mutation : 1/11/2
+OK : Prise en main : 1/11/2
+OK : Manutention sans mutation : 1/11/3
+OK : Prise en main : 1/11/3
+OK : Manutention sans mutation : 1/12/0
+OK : Prise en main : 1/12/0
+OK : Manutention sans mutation : 1/12/1
+OK : Prise en main : 1/12/1
+OK : Manutention sans mutation : 1/12/2
+OK : Prise en main : 1/12/2
+OK : Manutention sans mutation : 1/12/3
+OK : Prise en main : 1/12/3
+OK : Manutention sans mutation : 1/13/0
+OK : Prise en main : 1/13/0
+OK : Manutention sans mutation : 1/13/1
+OK : Prise en main : 1/13/1
+OK : Manutention sans mutation : 1/13/2
+OK : Prise en main : 1/13/2
+OK : Manutention sans mutation : 1/13/3
+OK : Prise en main : 1/13/3
+OK : Manutention sans mutation : 1/14/0
+OK : Prise en main : 1/14/0
+OK : Manutention sans mutation : 1/14/1
+OK : Prise en main : 1/14/1
+OK : Manutention sans mutation : 1/14/2
+OK : Prise en main : 1/14/2
+OK : Manutention sans mutation : 1/14/3
+OK : Prise en main : 1/14/3
+OK : Manutention sans mutation : 1/15/0
+OK : Prise en main : 1/15/0
+OK : Charge apres transition : 1/0
+OK : Manutention sans mutation : 1/15/1
+OK : Prise en main : 1/15/1
+OK : Charge apres transition : 1/1
+OK : Manutention sans mutation : 1/15/2
+OK : Prise en main : 1/15/2
+OK : Charge apres transition : 1/2
+OK : Manutention sans mutation : 1/15/3
+OK : Prise en main : 1/15/3
+OK : Charge apres transition : 1/3
+OK : Manutention sans mutation : 2/0/0
+OK : Prise en main : 2/0/0
+OK : Manutention sans mutation : 2/0/1
+OK : Prise en main : 2/0/1
+OK : Manutention sans mutation : 2/0/2
+OK : Prise en main : 2/0/2
+OK : Manutention sans mutation : 2/0/3
+OK : Prise en main : 2/0/3
+OK : Manutention sans mutation : 2/1/0
+OK : Prise en main : 2/1/0
+OK : Manutention sans mutation : 2/1/1
+OK : Prise en main : 2/1/1
+OK : Manutention sans mutation : 2/1/2
+OK : Prise en main : 2/1/2
+OK : Manutention sans mutation : 2/1/3
+OK : Prise en main : 2/1/3
+OK : Manutention sans mutation : 2/2/0
+OK : Prise en main : 2/2/0
+OK : Manutention sans mutation : 2/2/1
+OK : Prise en main : 2/2/1
+OK : Manutention sans mutation : 2/2/2
+OK : Prise en main : 2/2/2
+OK : Manutention sans mutation : 2/2/3
+OK : Prise en main : 2/2/3
+OK : Manutention sans mutation : 2/3/0
+OK : Prise en main : 2/3/0
+OK : Manutention sans mutation : 2/3/1
+OK : Prise en main : 2/3/1
+OK : Manutention sans mutation : 2/3/2
+OK : Prise en main : 2/3/2
+OK : Manutention sans mutation : 2/3/3
+OK : Prise en main : 2/3/3
+OK : Manutention sans mutation : 2/4/0
+OK : Prise en main : 2/4/0
+OK : Manutention sans mutation : 2/4/1
+OK : Prise en main : 2/4/1
+OK : Manutention sans mutation : 2/4/2
+OK : Prise en main : 2/4/2
+OK : Manutention sans mutation : 2/4/3
+OK : Prise en main : 2/4/3
+OK : Manutention sans mutation : 2/5/0
+OK : Prise en main : 2/5/0
+OK : Manutention sans mutation : 2/5/1
+OK : Prise en main : 2/5/1
+OK : Manutention sans mutation : 2/5/2
+OK : Prise en main : 2/5/2
+OK : Manutention sans mutation : 2/5/3
+OK : Prise en main : 2/5/3
+OK : Manutention sans mutation : 2/6/0
+OK : Prise en main : 2/6/0
+OK : Manutention sans mutation : 2/6/1
+OK : Prise en main : 2/6/1
+OK : Manutention sans mutation : 2/6/2
+OK : Prise en main : 2/6/2
+OK : Manutention sans mutation : 2/6/3
+OK : Prise en main : 2/6/3
+OK : Manutention sans mutation : 2/7/0
+OK : Prise en main : 2/7/0
+OK : Manutention sans mutation : 2/7/1
+OK : Prise en main : 2/7/1
+OK : Manutention sans mutation : 2/7/2
+OK : Prise en main : 2/7/2
+OK : Manutention sans mutation : 2/7/3
+OK : Prise en main : 2/7/3
+OK : Manutention sans mutation : 2/8/0
+OK : Prise en main : 2/8/0
+OK : Manutention sans mutation : 2/8/1
+OK : Prise en main : 2/8/1
+OK : Manutention sans mutation : 2/8/2
+OK : Prise en main : 2/8/2
+OK : Manutention sans mutation : 2/8/3
+OK : Prise en main : 2/8/3
+OK : Manutention sans mutation : 2/9/0
+OK : Manutention sans mutation : 2/9/1
+OK : Manutention sans mutation : 2/9/2
+OK : Manutention sans mutation : 2/9/3
+OK : Manutention sans mutation : 2/10/0
+OK : Manutention sans mutation : 2/10/1
+OK : Manutention sans mutation : 2/10/2
+OK : Manutention sans mutation : 2/10/3
+OK : Manutention sans mutation : 2/11/0
+OK : Manutention sans mutation : 2/11/1
+OK : Manutention sans mutation : 2/11/2
+OK : Manutention sans mutation : 2/11/3
+OK : Manutention sans mutation : 2/12/0
+OK : Manutention sans mutation : 2/12/1
+OK : Manutention sans mutation : 2/12/2
+OK : Manutention sans mutation : 2/12/3
+OK : Manutention sans mutation : 2/13/0
+OK : Manutention sans mutation : 2/13/1
+OK : Manutention sans mutation : 2/13/2
+OK : Manutention sans mutation : 2/13/3
+OK : Manutention sans mutation : 2/14/0
+OK : Manutention sans mutation : 2/14/1
+OK : Manutention sans mutation : 2/14/2
+OK : Manutention sans mutation : 2/14/3
+OK : Manutention sans mutation : 2/15/0
+OK : Charge apres transition : 2/0
+OK : Manutention sans mutation : 2/15/1
+OK : Charge apres transition : 2/1
+OK : Manutention sans mutation : 2/15/2
+OK : Charge apres transition : 2/2
+OK : Manutention sans mutation : 2/15/3
+OK : Charge apres transition : 2/3
+OK : Croisement et virage : cout inchange
+OK : Suppression au croisement
+OK : Bucheron : nouvel abri present
+OK : Bucheron : retrait apres amelioration
+OK : Carriere : nouvel abri present
+OK : Carriere : retrait apres amelioration
+OK : Cueillette : nouvel abri present
+OK : Cueillette : retrait apres amelioration
+OK : Bucheron : travail pendant production
+OK : Bucheron : animation avance
+OK : Bucheron : arret stock plein
+OK : Bucheron : arret sans main-d'oeuvre
+OK : Bucheron : reprise production
+OK : Bucheron : animation suspendue en pause
+OK : Carrier : travail pendant production
+OK : Carrier : frappe et eclats actifs
+OK : Carrier : arret et nettoyage des eclats stock plein
+OK : Carrier : arret sans main-d'oeuvre
+OK : Carrier : reprise production
+OK : Carrier : animation suspendue en pause
+OK : Carrier : retrait apres amelioration
+OK : Cueillette : travail pendant production
+OK : Cueillette : tri et fruit en main
+OK : Cueillette : arret stock plein
+OK : Cueillette : arret sans main-d'oeuvre
+OK : Cueillette : reprise production
+OK : Cueillette : animation suspendue en pause
+OK : Cueillette : retrait apres amelioration
+OK : Stocks visibles : etat 0
+OK : Stocks visibles : etat 0
+OK : Stocks visibles : etat 0
+OK : Affichage sans mutation du stock 0
+OK : Affichage sans mutation du stock 1
+OK : Affichage sans mutation du stock 2
+OK : Stocks visibles : etat 1
+OK : Stocks visibles : etat 1
+OK : Stocks visibles : etat 1
+OK : Affichage sans mutation du stock 0
+OK : Affichage sans mutation du stock 1
+OK : Affichage sans mutation du stock 2
+OK : Stocks visibles : etat 2
+OK : Stocks visibles : etat 2
+OK : Stocks visibles : etat 2
+OK : Affichage sans mutation du stock 0
+OK : Affichage sans mutation du stock 1
+OK : Affichage sans mutation du stock 2
+OK : Collecte reelle du porteur : 0
+OK : Collecte reelle du porteur : 1
+OK : Collecte reelle du porteur : 2
+OK : Reserve visuelle reduite apres collecte
+OK : Reserve visuelle reduite apres collecte
+OK : Reserve visuelle reduite apres collecte
+OK : Maison : presentation de chantier unique
+OK : Maison : materiaux diminues etape 0
+OK : Maison : delai non modifie par affichage
+OK : Maison : presentation de chantier unique
+OK : Maison : materiaux diminues etape 1
+OK : Maison : delai non modifie par affichage
+OK : Maison : presentation de chantier unique
+OK : Maison : materiaux diminues etape 2
+OK : Maison : delai non modifie par affichage
+OK : Maison : presentation de chantier unique
+OK : Maison : materiaux diminues etape 3
+OK : Maison : delai non modifie par affichage
+OK : Maison : aucun materiau restant apres finition
+OK : Maison : nettoyage apres amelioration
+OK : Maison : nettoyage apres suppression
+OK : Production : chantier unique 7
+OK : Production : materiaux diminues 7/0
+OK : Production : delai et stock preserves 7
+OK : Production : chantier unique 7
+OK : Production : materiaux diminues 7/1
+OK : Production : delai et stock preserves 7
+OK : Production : chantier unique 7
+OK : Production : materiaux diminues 7/2
+OK : Production : delai et stock preserves 7
+OK : Production : chantier unique 7
+OK : Production : materiaux diminues 7/3
+OK : Production : delai et stock preserves 7
+OK : Production : chantier range 7
+OK : Production : nettoyage amelioration 7
+OK : Production : nettoyage suppression 7
+OK : Production : chantier unique 8
+OK : Production : materiaux diminues 8/0
+OK : Production : delai et stock preserves 8
+OK : Production : chantier unique 8
+OK : Production : materiaux diminues 8/1
+OK : Production : delai et stock preserves 8
+OK : Production : chantier unique 8
+OK : Production : materiaux diminues 8/2
+OK : Production : delai et stock preserves 8
+OK : Production : chantier unique 8
+OK : Production : materiaux diminues 8/3
+OK : Production : delai et stock preserves 8
+OK : Production : chantier range 8
+OK : Production : nettoyage amelioration 8
+OK : Production : nettoyage suppression 8
+OK : Production : chantier unique 9
+OK : Production : materiaux diminues 9/0
+OK : Production : delai et stock preserves 9
+OK : Production : chantier unique 9
+OK : Production : materiaux diminues 9/1
+OK : Production : delai et stock preserves 9
+OK : Production : chantier unique 9
+OK : Production : materiaux diminues 9/2
+OK : Production : delai et stock preserves 9
+OK : Production : chantier unique 9
+OK : Production : materiaux diminues 9/3
+OK : Production : delai et stock preserves 9
+OK : Production : chantier range 9
+OK : Production : nettoyage amelioration 9
+OK : Production : nettoyage suppression 9
+OK : Architecture : prefab 4/0/1
+OK : Architecture : prefab 4/0/2
+OK : Architecture : prefab 4/0/3
+OK : Architecture : prefab 4/6/1
+OK : Architecture : prefab 4/6/2
+OK : Architecture : prefab 4/6/3
+OK : Architecture : prefab 4/1/1
+OK : Architecture : prefab 4/1/2
+OK : Architecture : prefab 4/1/3
+OK : Architecture : prefab 4/2/1
+OK : Architecture : prefab 4/2/2
+OK : Architecture : prefab 4/2/3
+OK : Architecture : prefab 4/5/1
+OK : Architecture : prefab 4/5/2
+OK : Architecture : prefab 4/5/3
+OK : Architecture : prefab 4/13/1
+OK : Architecture : prefab 4/13/2
+OK : Architecture : prefab 4/13/3
+OK : Architecture : variantes visibles 4
+OK : Architecture : construction sans mutation 4
+OK : Architecture : retrait des modeles 4
+OK : Architecture : prefab 5/0/1
+OK : Architecture : prefab 5/0/2
+OK : Architecture : prefab 5/0/3
+OK : Architecture : prefab 5/6/1
+OK : Architecture : prefab 5/6/2
+OK : Architecture : prefab 5/6/3
+OK : Architecture : prefab 5/1/1
+OK : Architecture : prefab 5/1/2
+OK : Architecture : prefab 5/1/3
+OK : Architecture : prefab 5/2/1
+OK : Architecture : prefab 5/2/2
+OK : Architecture : prefab 5/2/3
+OK : Architecture : prefab 5/5/1
+OK : Architecture : prefab 5/5/2
+OK : Architecture : prefab 5/5/3
+OK : Architecture : prefab 5/13/1
+OK : Architecture : prefab 5/13/2
+OK : Architecture : prefab 5/13/3
+OK : Architecture : variantes visibles 5
+OK : Architecture : construction sans mutation 5
+OK : Architecture : retrait des modeles 5
+OK : Architecture : prefab 6/2/1
+OK : Architecture : prefab 6/2/2
+OK : Architecture : prefab 6/2/3
+OK : Architecture : prefab 6/13/1
+OK : Architecture : prefab 6/13/2
+OK : Architecture : prefab 6/13/3
+OK : Architecture : variantes visibles 6
+OK : Architecture : construction sans mutation 6
+OK : Architecture : retrait des modeles 6
+OK : Architecture : prefab 7/2/1
+OK : Architecture : prefab 7/2/2
+OK : Architecture : prefab 7/2/3
+OK : Architecture : prefab 7/13/1
+OK : Architecture : prefab 7/13/2
+OK : Architecture : prefab 7/13/3
+OK : Architecture : variantes visibles 7
+OK : Architecture : construction sans mutation 7
+OK : Architecture : retrait des modeles 7
+TOTAL : SUCCES

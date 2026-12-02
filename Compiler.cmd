@@ -7,7 +7,8 @@ if not exist "%VERDELIA3D_CSC%" (
  exit /b 1
 )
 if not exist "artifacts\logs" mkdir "artifacts\logs"
-"%VERDELIA3D_CSC%" /target:winexe /main:Verdelia3D.Program /win32manifest:assets\app.manifest /win32icon:assets\Verdelia.ico /out:Verdelia3D.exe @build\Common.rsp > artifacts\logs\compilation-3d.log 2>&1
+if not exist "artifacts\ancien-prototype" mkdir "artifacts\ancien-prototype"
+"%VERDELIA3D_CSC%" /target:winexe /main:Verdelia3D.Program /win32manifest:assets\app.manifest /win32icon:assets\Verdelia.ico /out:artifacts\ancien-prototype\Verdelia3D.exe @build\Common.rsp > artifacts\logs\compilation-3d.log 2>&1
 if errorlevel 1 (
  type artifacts\logs\compilation-3d.log
  exit /b 1

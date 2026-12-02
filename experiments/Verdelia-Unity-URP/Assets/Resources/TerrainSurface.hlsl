@@ -3,6 +3,8 @@ TEXTURE2D(_SoilColor); TEXTURE2D(_RockColor); TEXTURE2D(_ShoreColor);
 TEXTURE2D(_GrassNormal); TEXTURE2D(_SoilNormal); TEXTURE2D(_RockNormal); TEXTURE2D(_ShoreNormal);
 TEXTURE2D(_GrassRough); TEXTURE2D(_SoilRough); TEXTURE2D(_RockRough); TEXTURE2D(_ShoreRough);
 float _TerrainTextures;
+TEXTURE2D(_PilotGrass); TEXTURE2D(_PilotSoil); TEXTURE2D(_PilotRock);
+float _NaturePilot;
 void GroundTextures(float3 p,float3 geometricNormal,float3 vertexColor,float material,out float3 color,out float3 normal,out float roughness) {
  float2 uv=p.xy*.65;
  float grassRed=p.z>6?126.0/255:103.0/255;
@@ -16,6 +18,10 @@ void GroundTextures(float3 p,float3 geometricNormal,float3 vertexColor,float mat
  float3 dirt=SAMPLE_TEXTURE2D(_SoilColor,sampler_GrassColor,uv*.8).rgb;
  float3 stone=SAMPLE_TEXTURE2D(_RockColor,sampler_GrassColor,uv*.55).rgb;
  float3 bank=SAMPLE_TEXTURE2D(_ShoreColor,sampler_GrassColor,uv*.8).rgb;
+ float pilot=_NaturePilot*saturate(min(min(p.x-4,18-p.x),min(p.y-4,20-p.y)));
+ grass=lerp(grass,SAMPLE_TEXTURE2D(_PilotGrass,sampler_GrassColor,uv).rgb,pilot);
+ dirt=lerp(dirt,SAMPLE_TEXTURE2D(_PilotSoil,sampler_GrassColor,uv*.8).rgb,pilot);
+ stone=lerp(stone,SAMPLE_TEXTURE2D(_PilotRock,sampler_GrassColor,uv*.55).rgb,pilot);
  color=grass*weights.x+dirt*weights.y+stone*weights.z+bank*weights.w;
  color*=.9+.18*noise(p.xy*.17);
  float3 tangentNormal=(SAMPLE_TEXTURE2D(_GrassNormal,sampler_GrassColor,uv).xyz*weights.x

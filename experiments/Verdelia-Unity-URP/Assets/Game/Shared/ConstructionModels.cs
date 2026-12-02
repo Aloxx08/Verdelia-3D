@@ -15,10 +15,10 @@ namespace Verdelia3D {
  }
  public static partial class Models {
   static void ConstructionSite(Mesh mesh,Building site,int age){
-   Mesh finished=new Mesh();FinishedBuilding(finished,site,age);
-   mesh.AppendConstructionPart(finished,site.ConstructionStage*.23f);
+
+
    mesh.Ox=site.X;mesh.Oy=site.Y;mesh.Oz=Landscape.BuildingBase(site.X,site.Y);mesh.Angle=0;mesh.Material=3;
-   float h=.65f+site.ConstructionStage*.22f;
+   float h=1.31f;
    for(int x=0;x<2;x++)for(int y=0;y<2;y++)mesh.Box(.08f+x*.8f,.08f+y*.8f,0,.025f,.025f,h,Timber);
    for(int y=0;y<2;y++){
     mesh.Beam(new V3(.08f,.08f+y*.8f,.15f),new V3(.9f,.08f+y*.8f,h),.012f,Timber);

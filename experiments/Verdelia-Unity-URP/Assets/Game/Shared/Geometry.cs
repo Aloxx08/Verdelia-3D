@@ -71,4 +71,3 @@ namespace Verdelia3D {
  }
 }
 
-

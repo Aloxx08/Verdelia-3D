@@ -7,7 +7,7 @@ namespace Verdelia3D {
   static void MainBuilding(Mesh m,int age) {
    m.Material=2;m.Box(.09f,.09f,.015f,.82f,.82f,.07f,Stone);
    if(age==0) {
-    m.Material=7;m.Sphere(.5f,.42f,.11f,.35f,.3f,.64f,Color.FromArgb(163,139,106));
+    m.Material=SoftRealism.Enabled?13:7;m.Sphere(.5f,.42f,.11f,.35f,.3f,.64f,Color.FromArgb(163,139,106));
     m.Material=3;
     for(int i=0;i<9;i++) {
      float a=i*(float)Math.PI*2/9;

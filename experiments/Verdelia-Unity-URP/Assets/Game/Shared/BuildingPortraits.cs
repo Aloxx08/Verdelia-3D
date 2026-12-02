@@ -22,7 +22,8 @@ namespace Verdelia3D {
     }
     portraits.Add(key,portrait);
    }
-   g.DrawImage(portrait,rect);
+   float scale=Math.Min(rect.Width/portrait.Width,rect.Height/portrait.Height);
+   g.DrawImage(portrait,new RectangleF(rect.X+(rect.Width-portrait.Width*scale)/2,rect.Y+(rect.Height-portrait.Height*scale)/2,portrait.Width*scale,portrait.Height*scale));
   }
 
   static readonly Color[] PortraitColors={

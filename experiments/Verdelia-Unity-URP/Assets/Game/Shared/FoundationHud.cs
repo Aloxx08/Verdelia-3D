@@ -6,6 +6,7 @@ namespace Verdelia3D {
   void DrawFoundationCommands(Graphics g) {
    Title(g,"FONDER VOTRE COMMUNAUTÉ",new RectangleF(18,12,sidebar.Width-175,27),19,Gold);
    Button(g,sidebar,"Sauvegarder",new RectangleF(sidebar.Width-130,12,112,28),delegate{Save();InvalidateHud();},false);
+   using(var paper=new SolidBrush(Paper))g.FillRectangle(paper,18,58,112,112);
    DrawPortrait(g,Rules.MainBuilding,0,1,new RectangleF(18,58,112,112));
    float x=150,width=sidebar.Width-170;
    if(World.FoundationSite!=null){DrawConstructionProgress(g,World.FoundationSite,new RectangleF(x,55,width,140));return;}

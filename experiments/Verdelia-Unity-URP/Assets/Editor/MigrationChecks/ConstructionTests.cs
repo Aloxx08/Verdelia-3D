@@ -11,7 +11,7 @@ public static partial class PrototypeTests {
   World main=new World();Check(main.Build(Rules.MainBuilding,10,10)==null,"Chantier principal : lancement");
   Building site=main.At(10,10);Check(site.ConstructionRemaining==30&&main.AwaitingFoundation&&!main.NeedsFoundationPlacement,"Chantier principal : duree 30 s et placement unique");
   main.Tick(double.NaN);main.Tick(-1);Check(site.ConstructionRemaining==30,"Chantier : deltas invalides ignores");
-  Advance(main,29);Check(site.UnderConstruction&&main.Data.Seconds==0&&main.Data.Money==160&&main.Data.Knowledge==0&&main.Data.Resources[2]==40,"Chantier principal : economie figee pendant les travaux");
+  Advance(main,29);Check(site.UnderConstruction&&main.Data.Seconds==0&&main.Data.Money==600&&main.Data.Knowledge==0&&main.Data.Resources[2]==100,"Chantier principal : economie figee pendant les travaux");
   Check(main.Build(0,8,8)!=null&&main.Build(Rules.MainBuilding,9,9)!=null,"Chantier principal : autres constructions bloquees");
   string path=Path.Combine(TestRoot,"chantier-"+Guid.NewGuid().ToString("N")+".xml");
   try{

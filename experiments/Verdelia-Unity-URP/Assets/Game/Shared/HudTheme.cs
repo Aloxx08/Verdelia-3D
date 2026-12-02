@@ -6,7 +6,7 @@ namespace Verdelia3D {
  public partial class PrototypeWindow {
   void Title(Graphics g,string text,RectangleF rect,float size,Color color) {
    string key="title/"+size;Font font;
-   if(!fonts.TryGetValue(key,out font)){font=new Font("Georgia",size,FontStyle.Bold,GraphicsUnit.Pixel);fonts.Add(key,font);}
+   if(!fonts.TryGetValue(key,out font)){font=new Font("Segoe UI",size,FontStyle.Bold,GraphicsUnit.Pixel);fonts.Add(key,font);}
    using(Brush brush=new SolidBrush(color))using(StringFormat format=new StringFormat(){Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap})
     g.DrawString(text,font,brush,rect,format);
   }
@@ -16,7 +16,7 @@ namespace Verdelia3D {
     g.DrawString(text,F(size,bold),brush,rect,format);
   }
 
-  void DrawPanelOriginal(Graphics g,RectangleF rect) {
+  void LegacyDrawPanelOriginal(Graphics g,RectangleF rect) {
    using(Brush stone=new LinearGradientBrush(rect,Color.FromArgb(57,61,62),Color.FromArgb(25,29,31),90))g.FillRectangle(stone,rect);
    // Deterministic stone grain and staggered joints, kept away from text contrast.
    using(Pen grain=new Pen(Color.FromArgb(10,226,224,207)))
@@ -33,7 +33,7 @@ namespace Verdelia3D {
     using(Brush stud=new SolidBrush(Gold))g.FillPolygon(stud,new PointF[]{new PointF(corner.X,corner.Y-3),new PointF(corner.X+3,corner.Y),new PointF(corner.X,corner.Y+3),new PointF(corner.X-3,corner.Y)});
    }
   }
-  void Button(Graphics g,HudPane pane,string text,RectangleF rect,Action action,bool primary) {
+  void LegacyButton(Graphics g,HudPane pane,string text,RectangleF rect,Action action,bool primary) {
    bool hover=rect.Contains(pane.Pointer)&&action!=null;
    Color top=hover?Color.FromArgb(137,108,62):primary?Color.FromArgb(106,81,45):Color.FromArgb(77,63,47);
    using(Brush fill=new LinearGradientBrush(rect,top,Color.FromArgb(29,25,22),90))g.FillRectangle(fill,rect);

@@ -17,9 +17,10 @@ foreach($file in $files) {
     }
     if($file.Name -eq 'SceneRendering.cs'){
         $text=$text.Replace('overlay.Box(x+.015f,y+.015f,.023f,.97f,.97f,.012f,color);','if(atlasBrand!=null&&!RoadMode)AtlasCorners(overlay,x,y,error!=null);else overlay.Box(x+.015f,y+.015f,.023f,.97f,.97f,.012f,color);')
-        $text=$text.Replace('Life.Sync();int signature','bool articulated=gpu.SyncPorters(World);Life.Sync();int signature').Replace('Models.LogisticsPorters(actors,World);','if(!articulated)Models.LogisticsPorters(actors,World);')
+        $text=$text.Replace('Life.Sync();int signature','gpu.SyncBuilders(World);bool articulated=gpu.SyncPorters(World);Life.Sync();int signature').Replace('Models.LogisticsPorters(actors,World);','if(!articulated)Models.LogisticsPorters(actors,World);')
     }
     if($file.Name -eq 'BuildingPortraits.cs'){$text=$text.Replace('   int key=era*1000','   if(atlasArt!=null&&level==1){DrawAtlasBuilding(g,kind,era,rect);return;}'+[Environment]::NewLine+'   int key=era*1000')}
+    if($file.Name -eq 'SceneRendering.cs'){$text=$text.Replace('if(site.UnderConstruction)Models.ConstructionWorkers','if(site.UnderConstruction&&!gpu.ArticulatedBuilders)Models.ConstructionWorkers')}
     if($file.Name -eq 'Geometry.cs') {$text=$text.Replace('public void Body(float[] heights','internal void BodyUncached(float[] heights')}
     if($file.Name -eq 'ResidentModels.cs') {$text=$text.Replace('public static void Resident(Mesh m,','internal static void ResidentUncached(Mesh m,')}
     if($file.Name -eq 'Models.cs') {
@@ -41,6 +42,7 @@ foreach($file in $files) {
         $text=$text.Remove($start,$end-$start)
     }
     $text=& (Join-Path $PSScriptRoot "PorterImport.ps1") $file.Name $text
+    $text=& (Join-Path $PSScriptRoot "PlayerExperienceImport.ps1") $file.Name $text
     [IO.File]::WriteAllText((Join-Path $destination $file.Name),$text,[Text.UTF8Encoding]::new($false))
     $manifest+=($file.FullName.Substring($repo.Length+1)+' '+(Get-FileHash $file.FullName).Hash)
 }

@@ -6,3 +6,28 @@
 /Builds/
 /*.csproj
 /*.sln
+
+# Asset Store sources acquired separately by each licensed developer
+/Assets/LowPolyBuildings/
+/Assets/LowPolyBuildings.meta
+/Assets/MyDreamGameStudio/
+/Assets/MyDreamGameStudio.meta
+/Assets/Procedural Tree/
+/Assets/Procedural Tree.meta
+/Assets/TentPack/
+/Assets/TentPack.meta
+/Assets/TerrainSampleAssets/
+/Assets/TerrainSampleAssets.meta
+# Generated collections and previews referencing or embedding those assets
+/Assets/Resources/Architecture/
+/Assets/Resources/Architecture.meta
+/Assets/Resources/NaturePilot/
+/Assets/Resources/NaturePilot.meta
+/Assets/Resources/TentPilot/
+/Assets/Resources/TentPilot.meta
+/Assets/Resources/TreePilot/
+/Assets/Resources/TreePilot.meta
+/Assets/Generated/ArchitectureReview/
+/Assets/Generated/ArchitectureReview.meta
+/Assets/Generated/TentReview.*
+/Validation/

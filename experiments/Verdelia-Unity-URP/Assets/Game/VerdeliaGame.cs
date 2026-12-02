@@ -6,26 +6,32 @@ using UnityEngine;
 using Verdelia;
 using Verdelia3D;
 
-public sealed class VerdeliaGame : MonoBehaviour {
+public sealed partial class VerdeliaGame : MonoBehaviour {
  public PrototypeWindow Game {get;private set;}
  UnityEngine.Camera view;Light sun;string error;bool confirmNew,quitFailed,halted;
- string SavePath=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"VerdeliaUnity","civilisation-3d.xml");
+ string SavePath=>Reviewing?Path.GetFullPath(Path.Combine(Application.dataPath,"..","Review","civilisation-3d.xml")):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"VerdeliaUnity","civilisation-3d.xml");
  bool Testing=>Array.IndexOf(Environment.GetCommandLineArgs(),"-verdeliaGameTest")>=0;
  double tickMs,renderMs,hudMs;int updateCount,hudCount;
  static long Clock()=>System.Diagnostics.Stopwatch.GetTimestamp();
  static double Milliseconds(long start)=>(Clock()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
- void Start(){CitySurfaces.Enabled=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-originalCity")>=0);TerrainTextures.Enabled=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-originalGround")>=0);Models.UseResidentCache=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-uncachedResidents")>=0);QualitySettings.vSyncCount=0;Application.targetFrameRate=Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-uncapped")>=0?-1:60;Application.runInBackground=true;Application.wantsToQuit+=OnQuit;if(Testing)StartCoroutine(Array.IndexOf(Environment.GetCommandLineArgs(),"-atlasFilm")>=0?AtlasFilm():Array.IndexOf(Environment.GetCommandLineArgs(),"-rigFilm")>=0?RigFilm():Array.IndexOf(Environment.GetCommandLineArgs(),"-walkProfile")>=0?WalkProfile():Array.IndexOf(Environment.GetCommandLineArgs(),"-porterPerf")>=0?PorterPerf():Array.IndexOf(Environment.GetCommandLineArgs(),"-porterTest")>=0?PorterViews():Array.IndexOf(Environment.GetCommandLineArgs(),"-treeTest")>=0?TreeViews():Array.IndexOf(Environment.GetCommandLineArgs(),"-shelterTest")>=0?ShelterViews():Smoke());}
- void Open(World world) {
+ void Start(){LoadOptions();CitySurfaces.Enabled=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-originalCity")>=0);TerrainTextures.Enabled=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-originalGround")>=0);Models.UseResidentCache=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-uncachedResidents")>=0);QualitySettings.vSyncCount=0;Application.targetFrameRate=Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-uncapped")>=0?-1:60;Application.runInBackground=true;Application.wantsToQuit+=OnQuit;if(Testing)StartCoroutine(Array.IndexOf(Environment.GetCommandLineArgs(),"-experienceTest")>=0?ExperienceValidation():Array.IndexOf(Environment.GetCommandLineArgs(),"-builderTest")>=0?BuilderTest():Array.IndexOf(Environment.GetCommandLineArgs(),"-atlasFilm")>=0?AtlasFilm():Array.IndexOf(Environment.GetCommandLineArgs(),"-rigFilm")>=0?RigFilm():Array.IndexOf(Environment.GetCommandLineArgs(),"-walkProfile")>=0?WalkProfile():Array.IndexOf(Environment.GetCommandLineArgs(),"-porterPerf")>=0?PorterPerf():Array.IndexOf(Environment.GetCommandLineArgs(),"-porterTest")>=0?PorterViews():Array.IndexOf(Environment.GetCommandLineArgs(),"-treeTest")>=0?TreeViews():Array.IndexOf(Environment.GetCommandLineArgs(),"-shelterTest")>=0?ShelterViews():Smoke());else BeginMenu();}
+ void Open(World world,bool preview=false) {
+  foreach(var pilot in GetComponentsInChildren<NaturePilot>())Destroy(pilot.gameObject);
   if(Game!=null){Game.Dispose();Game=null;}if(view!=null)Destroy(view.gameObject);if(sun!=null)Destroy(sun.gameObject);halted=false;
   view=new GameObject("Caméra du jeu").AddComponent<UnityEngine.Camera>();view.tag="MainCamera";view.fieldOfView=45;view.nearClipPlane=.25f;view.farClipPlane=320;
   view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=new UnityEngine.Color(.63f,.73f,.77f);
   sun=new GameObject("Soleil").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.LookRotation(new Vector3(26,-43,32));sun.intensity=1;sun.shadowBias=.03f;sun.shadowNormalBias=.08f;sun.shadows=LightShadows.Soft;
-  Game=new PrototypeWindow(world,SavePath,Testing);Game.EnableAtlas();Game.AllowInput=!Testing;Game.Scene.Renderer=new Verdelia3D.Renderer(transform,view,sun);Game.Scene.Renderer.LegacyActorBuffers=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-pooledActorBuffers")>=0);Game.Scene.Renderer.ArticulatedPorters=!Testing;Game.SetActorOrder(!Testing);Resize();
+  SoftRealism.Configure(view,sun);
+  var nature=new GameObject("Zone temoin - vegetation Unity");nature.transform.SetParent(transform,false);nature.AddComponent<NaturePilot>().Populate(world);
+  SetPause(false);mainMenu=false;Game=new PrototypeWindow(world,SavePath,Testing||Reviewing||preview);Game.EnableAtlas();Game.AllowInput=!Testing;Game.Scene.Renderer=new Verdelia3D.Renderer(transform,view,sun);Game.Scene.Renderer.LegacyActorBuffers=!(Testing&&Array.IndexOf(Environment.GetCommandLineArgs(),"-pooledActorBuffers")>=0);Game.Scene.Renderer.ArticulatedPorters=!Testing;Game.SetActorOrder(!Testing);Resize();ApplyOptions(false);
  }
- void Resize(){Game.ClientSize=new System.Drawing.Size(Math.Max(1120,Screen.width),Math.Max(740,Screen.height));var r=Game.Scene.Bounds;float sx=Screen.width/(float)Game.ClientSize.Width,sy=Screen.height/(float)Game.ClientSize.Height;view.pixelRect=new Rect(r.X*sx,Screen.height-r.Bottom*sy,r.Width*sx,r.Height*sy);}
- void Update(){if(Game==null||halted)return;try{if(Game.ClientSize.Width!=Math.Max(1120,Screen.width)||Game.ClientSize.Height!=Math.Max(740,Screen.height))Resize();long stamp=Clock();Game.Tick(Time.unscaledDeltaTime);if(Testing)tickMs+=Milliseconds(stamp);stamp=Clock();Game.RenderScene();if(Testing){renderMs+=Milliseconds(stamp);updateCount++;}}catch(Exception ex){error=ex.ToString();Debug.LogException(ex);halted=true;if(Testing)Application.Quit(1);}}
+ System.Drawing.Size HudSize(){float scale=Mathf.Min(1,Mathf.Min(Screen.width/1120f,Screen.height/740f));return new System.Drawing.Size(Mathf.CeilToInt(Screen.width/scale),Mathf.CeilToInt(Screen.height/scale));}
+ void Resize(){Game.ClientSize=HudSize();var r=Game.Scene.Bounds;float sx=Screen.width/(float)Game.ClientSize.Width,sy=Screen.height/(float)Game.ClientSize.Height;view.pixelRect=new Rect(r.X*sx,Screen.height-r.Bottom*sy,r.Width*sx,r.Height*sy);}
+ void Update(){if(Game==null||halted)return;try{AnimateMenu();if(Game.ClientSize!=HudSize())Resize();long stamp=Clock();if(!paused)Game.Tick(Time.unscaledDeltaTime);UpdateVillageAudio();if(Testing)tickMs+=Milliseconds(stamp);stamp=Clock();Game.RenderScene();if(Testing){renderMs+=Milliseconds(stamp);updateCount++;}}catch(Exception ex){error=ex.ToString();Debug.LogException(ex);halted=true;if(Testing)Application.Quit(1);}}
  void OnGUI() {
-  if(Game!=null){GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/(float)Game.ClientSize.Width,Screen.height/(float)Game.ClientSize.Height,1));long stamp=Clock();Game.DrawUnityHud();AtlasMouse();if(Testing&&Event.current.type==EventType.Repaint){hudMs+=Milliseconds(stamp);hudCount++;}GUI.matrix=Matrix4x4.identity;}
+  PauseInput();
+  if(mainMenu){DrawMainMenu();}
+  else if(Game!=null){GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/(float)Game.ClientSize.Width,Screen.height/(float)Game.ClientSize.Height,1));long stamp=Clock();Game.DrawUnityHud();AtlasMouse();if(Testing&&Event.current.type==EventType.Repaint){hudMs+=Milliseconds(stamp);hudCount++;}GUI.matrix=Matrix4x4.identity;}
   else {
    var box=new Rect(Screen.width/2-240,Screen.height/2-190,480,380);GUI.Box(box,"VERDÉLIA — UNITY");GUILayout.BeginArea(new Rect(box.x+25,box.y+42,430,320));
    GUILayout.Label("Retrouve ta civilisation dans Unity. Les parties Unity sont enregistrées séparément de la version précédente.");GUILayout.Space(18);
@@ -35,6 +41,7 @@ public sealed class VerdeliaGame : MonoBehaviour {
    if(GUILayout.Button("Importer une copie de ma partie 3D",GUILayout.Height(38)))Try(()=>Open(UnitySaveImport.Copy(SaveStore.DefaultPath,SavePath)));GUI.enabled=true;
    GUILayout.Label("L’import conserve l’original. Il est proposé lorsqu’aucune partie Unity n’existe encore.");GUILayout.EndArea();
   }
+  if(paused)DrawPauseMenu();
   if(error!=null){GUI.Box(new Rect(30,100,Screen.width-60,200),error);if(GUI.Button(new Rect(40,255,160,32),"Fermer le message"))error=null;}
   if(quitFailed){GUI.Box(new Rect(30,100,600,130),"La sauvegarde a échoué. Réessayer avant de quitter ?");if(GUI.Button(new Rect(45,160,180,35),"Réessayer")){quitFailed=false;Application.Quit();}if(GUI.Button(new Rect(240,160,210,35),"Quitter sans sauvegarder")){Application.wantsToQuit-=OnQuit;Application.Quit();}}
  }
@@ -140,7 +147,7 @@ public sealed class VerdeliaGame : MonoBehaviour {
   if(atlasMouseStep==0||original.type!=EventType.Repaint)return;
   int step=atlasMouseStep;atlasMouseStep=0;Game.AllowInput=true;
   try{
-   Event.current=new Event{type=EventType.MouseMove,mousePosition=atlasMouse};Game.DrawUnityHud();
+   Game.TrackPointer((int)atlasMouse.x,(int)atlasMouse.y);
    if(step==2){Event.current=new Event{type=EventType.MouseDown,button=0,mousePosition=atlasMouse};Game.DrawUnityHud();
     Event.current=new Event{type=EventType.MouseUp,button=0,mousePosition=atlasMouse};Game.DrawUnityHud();}
   }finally{Event.current=original;Game.AllowInput=false;}
@@ -185,6 +192,35 @@ public sealed class VerdeliaGame : MonoBehaviour {
   hudMs=0;hudCount=0;int first=Time.frameCount;float start=Time.realtimeSinceStartup;
   yield return new WaitForSecondsRealtime(10);
   File.WriteAllText(Path.Combine(path,"resultat.txt"),"Placement OK\nFPS="+((Time.frameCount-first)/(Time.realtimeSinceStartup-start))+"\nHUD CPU ms="+hudMs/hudCount);
+  Application.Quit();
+ }
+ IEnumerator BuilderTest(){
+  string dir=Path.Combine(Application.dataPath,"..","BuilderValidation");Directory.CreateDirectory(dir);
+  foreach(bool rig in new[]{false,true}){
+   string name=rig?"apres":"avant";
+   var world=VisualWorld(0,12);
+   var site=world.At(7,7);site.ConstructionTotal=20;site.ConstructionRemaining=20;
+   Open(world);Game.Scene.Renderer.ArticulatedBuilders=rig;
+   Game.Camera.X=7.04f;Game.Camera.Y=7.5f;Game.Camera.Distance=1.6f;Game.Camera.Pitch=.5f;Game.Camera.Yaw=2.6f;
+   float start=Time.unscaledTime;int frame=0;
+   while(Time.unscaledTime-start<23){
+    if(Time.unscaledTime-start>=frame*.12f){
+     ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+frame.ToString("D3")+".png"));frame++;
+    }
+    yield return null;
+   }
+   if(site.UnderConstruction||Game.Scene.Renderer.BuilderCount!=0)throw new Exception("Fin du chantier incorrecte");
+  }
+  foreach(bool rig in new[]{false,true,true,false}){
+   var world=VisualWorld(2,80);
+   for(int i=0;i<8;i++){world.Data.Buildings[i].ConstructionTotal=20;world.Data.Buildings[i].ConstructionRemaining=20;}
+   Open(world);Game.Scene.Renderer.ArticulatedBuilders=rig;Game.Camera.Distance=15;Game.Camera.X=7;Game.Camera.Y=4;
+   yield return new WaitForSecondsRealtime(4);
+   int first=Time.frameCount;float start=Time.unscaledTime;
+   yield return new WaitForSecondsRealtime(10);
+   File.AppendAllText(Path.Combine(dir,"mesures.txt"),(rig?"Articulés":"Anciens")+" FPS="+((Time.frameCount-first)/(Time.unscaledTime-start))+"\n");
+   if(rig&&Game.Scene.Renderer.BuilderCount!=16)throw new Exception("Effectif incorrect");
+  }
   Application.Quit();
  }
  IEnumerator RigFilm(){

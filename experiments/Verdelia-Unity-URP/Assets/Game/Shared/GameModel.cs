@@ -88,7 +88,7 @@ namespace Verdelia {
   public SaveData Data;
   public bool AwaitingFoundation {get{return Data.FoundingState==1||Data.FoundingState==3;}}
   public const string FoundationRequired="Place le bâtiment principal pour commencer la partie.";
-  public World() { Data=new SaveData(){FoundingState=1};Data.Buildings.Add(new Building(0,11,11){Era=0});Data.Buildings.Add(new Building(5,12,11){Era=0}); }
+  public World() { Data=new SaveData(){FoundingState=1};StartVillage();Data.Buildings.Add(new Building(0,11,11){Era=0});Data.Buildings.Add(new Building(5,12,11){Era=0}); }
   public World(SaveData data) { Validate(data); Data=data;foreach(Building b in data.Buildings)if(b.Era<0)b.Era=data.Age;EnsureLogistics(); }
   public static void Validate(SaveData d) {
    if(d==null||d.Version!=1||d.Age<0||d.Age>=Rules.Ages.Length||!Finite(d.Money)||d.Money<0||!Finite(d.Knowledge)||d.Knowledge<0||!Finite(d.Population)||d.Population<0||!Finite(d.Seconds)||d.Seconds<0||d.Research==null||d.Research.Length!=16||d.Buildings==null||d.Buildings.Count>Rules.MapSize*Rules.MapSize)throw new InvalidDataException("Sauvegarde invalide.");
@@ -128,7 +128,7 @@ namespace Verdelia {
   public static int ResourceIndex(int kind){return kind==7?0:kind==8?1:kind==9||kind==11?2:-1;}
   public static double ResourceYield(int kind){return kind==9?1.2:kind==11?.95:.65;}
   public string CostText(int[] cost){List<string> parts=new List<string>();for(int i=0;i<4;i++)if(cost[i]>0)parts.Add(cost[i]+" "+Rules.ResourceNames[i].ToLowerInvariant());return string.Join(" · ",parts.ToArray());}
-  string Missing(int[] cost){for(int i=0;i<4;i++)if(Data.Resources[i]<cost[i])return "Il manque "+Math.Ceiling(cost[i]-Data.Resources[i])+" "+Rules.ResourceNames[i].ToLowerInvariant()+".";return null;}
+  string Missing(int[] cost){var missing=BudgetShortages(0,cost);return missing.Length==0?null:"Il manque : "+string.Join(" · ",missing);}
   void Spend(int[] cost){for(int i=0;i<4;i++)ChangeResource(i,-cost[i]);}
   public bool IsForest(int x,int y){return Landscape.Forest(x,y);}
   public bool IsDeposit(int x,int y){return !Water(x,y)&&(x<24&&y<24?(x*13+y*7)%19==0:Landscape.Seed(x+137,y+83)<.045f);}
@@ -143,12 +143,12 @@ namespace Verdelia {
    if(b==null||!Data.Buildings.Contains(b))return "Sélectionne un bâtiment.";
    if(b.Level==3&&BuildingEra(b)==Data.Age)return "Niveau maximal pour cette époque.";
    if(b.Kind==0||b.Kind==6){Economy e=Calculate();if(e.FoodSupply<.99)return "Assure l'approvisionnement en nourriture.";if(!HasMarket(b))return LocalMarkets?"Aucun marché à proximité":"Construis un marché pour les habitants.";if(HomeHappiness(b,e)<60)return LocalNature?"Ce logement demande 60 % de bien-être local.":"Les habitants demandent 60 % de bien-être.";if(NeedsKnowledgeService(b)&&!HasKnowledgeService(b))return LocalKnowledge?"Aucun lieu de savoir à proximité":"Construis un lieu de savoir pour le niveau 3.";}
-   if(Data.Money<UpgradePrice(b))return "Il manque de l'argent pour améliorer.";
-   return Missing(UpgradeCost(b));
+
+   return BudgetError(UpgradePrice(b),UpgradeCost(b));
   }
   public double UpgradePrice(Building b){return Math.Ceiling(Rules.Types[b.Kind].Price*.6*(b.Level+1)*(1+Data.Age*.2));}
   public string Upgrade(Building b){string error=CanUpgrade(b);if(error!=null)return error;Data.Money-=UpgradePrice(b);Spend(UpgradeCost(b));if(BuildingEra(b)<Data.Age)b.Era=Data.Age;else b.Level++;return null;}
-  public void Harvest(int resource){if(AwaitingFoundation||resource<0||resource>2)return;ChangeResource(resource,resource==2?4:3);}
+  public void Harvest(int resource) { /* Manual resource clicks are disabled in Unity. */ }
   public string CanBuild(int kind,int x,int y) {
    if(AwaitingFoundation&&kind!=Rules.MainBuilding)return FoundationRequired;
    if(kind==Rules.MainBuilding&&!NeedsFoundationPlacement)return "Le bâtiment principal se place uniquement à la fondation.";
@@ -160,8 +160,8 @@ namespace Verdelia {
    if(kind==11&&!RiverRules.Shore(x,y))return "La pêche doit toucher une berge de rivière ou de lac.";
    if(Landscape.Slope(x,y)>.5f)return "Terrain trop pentu : choisis une pente douce ou la vallée.";
    if(LogisticsEnabled&&Data.Porters.Exists(delegate(Porter p){return (int)p.X==x&&(int)p.Y==y;}))return "Un porteur occupe cette parcelle.";if(kind==Rules.Warehouse&&!LogisticsEnabled)return "Entrepôt disponible dans les communautés fondées.";if(HasRoad(x,y))return "Retire le chemin avant de construire ici.";if(At(x,y)!=null)return "Cette parcelle est déjà occupée.";
-   if(Data.Money<Price(kind))return "Il manque de l'argent pour cette construction.";
-   return Missing(BuildCost(kind));
+
+   return BuildBudgetError(kind);
   }
   public string Build(int kind,int x,int y) { string error=CanBuild(kind,x,y); if(error!=null)return error;Data.Money-=Price(kind);Spend(BuildCost(kind));Data.Buildings.Add(new Building(kind,x,y){Era=Data.Age,ConstructionTotal=ConstructionDuration(kind),ConstructionRemaining=ConstructionDuration(kind)});if(kind==Rules.MainBuilding)Data.FoundingState=3;return null; }
   public Economy Calculate() {
@@ -186,14 +186,14 @@ namespace Verdelia {
    if(AwaitingFoundation){Array.Clear(e.Production,0,e.Production.Length);e.Net=e.Revenue=e.Upkeep=e.Science=e.Growth=0;}return e;
   }
   void TickEconomy(double dt) { EnsureLogistics();Economy e=Calculate();if(LogisticsEnabled)TickLogistics(dt,e);else {double toolAmount=Math.Min(e.Production[3]*dt,Math.Min(Data.Resources[0],Data.Resources[1]));for(int i=0;i<4;i++){double change=e.Production[i]*dt;if(i<2)change+=e.Production[3]*dt-toolAmount;if(i==3)change=toolAmount;Data.Resources[i]=Math.Max(0,Data.Resources[i]+change);}}Data.Money=Math.Max(0,Data.Money+e.Net*dt);Data.Knowledge+=e.Science*dt;Data.Population=Math.Min(e.Capacity,Data.Population+e.Growth*dt);Data.Seconds+=dt; }
-  public double ClickValue { get { return (3+Math.Floor(Data.Population/25))*(1+Data.Age*.65); } }
-  public void Gather() { if(!AwaitingFoundation)Data.Money+=ClickValue; }
+  public double ClickValue { get { return 0; } }
+  public void Gather() { /* Income comes from the village economy. */ }
   public double ResearchScience(int slot) { return Rules.Ages[Data.Age].Science*(slot==0?.65:.85)+5; }
   public double ResearchMoney(int slot) { return Math.Ceiling(Rules.Ages[Data.Age].Money*(slot==0?.25:.35)+60); }
   public string CanResearch(int slot) { if(AwaitingFoundation)return FoundationRequired;
    if(slot<0||slot>1)return "Recherche inconnue.";
    if(Data.Research[Data.Age*2+slot])return "Cette technologie est déjà acquise.";
-   if(Data.Knowledge<ResearchScience(slot)||Data.Money<ResearchMoney(slot))return "Il manque de l'argent ou des points de savoir.";
+   string budget=BudgetError(ResearchMoney(slot),null,ResearchScience(slot));if(budget!=null)return budget;
    return null;
   }
   public string Research(int slot) { string error=CanResearch(slot);if(error!=null)return error;Data.Knowledge-=ResearchScience(slot);Data.Money-=ResearchMoney(slot);Data.Research[Data.Age*2+slot]=true;return null; }

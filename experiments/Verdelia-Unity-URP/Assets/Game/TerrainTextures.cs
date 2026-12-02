@@ -12,6 +12,10 @@ namespace Verdelia3D {
     material.SetTexture("_"+names[i]+"Rough",Resources.Load<Texture2D>(path+"Roughness"));
    }
    material.SetFloat("_TerrainTextures",Enabled?1:0);
+   var pilot=SoftRealism.Enabled?Resources.Load<NaturePilotAssets>("NaturePilot/Collection"):null;
+   if(pilot!=null&&pilot.groundColors!=null&&pilot.groundColors.Length==3){
+    material.SetTexture("_PilotGrass",pilot.groundColors[0]);material.SetTexture("_PilotSoil",pilot.groundColors[1]);material.SetTexture("_PilotRock",pilot.groundColors[2]);material.SetFloat("_NaturePilot",1);
+   }
   }
  }
 }

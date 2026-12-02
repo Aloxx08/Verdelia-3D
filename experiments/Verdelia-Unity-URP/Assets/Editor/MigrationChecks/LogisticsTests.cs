@@ -4,7 +4,7 @@ using System.Drawing;
 using Verdelia;
 using Verdelia3D;
 public static partial class PrototypeTests {
- static World LogisticsWorld(){World w=new World();w.Data.Buildings.Add(new Building(Rules.MainBuilding,9,11){Era=0});w.Data.FoundingState=2;w.EnsureLogistics();return w;}
+ static World LogisticsWorld(){World w=new World();w.Data.Money=160;w.Data.Resources=new double[]{40,30,40,10};w.Data.Buildings.Add(new Building(Rules.MainBuilding,9,11){Era=0});w.Data.FoundingState=2;w.EnsureLogistics();return w;}
  static double LogisticsTotal(World w,int r){double n=0;foreach(Building b in w.Data.Buildings)n+=b.LocalStock[r];foreach(Porter p in w.Data.Porters)if(p.Resource==r&&(p.Phase==2||p.Phase==3))n+=p.Amount;return n;}
  static void LogisticsChecks(){
   World w=LogisticsWorld();Building depot=w.At(9,11);Check(w.Data.Porters.Count==2&&depot.LocalStock[0]==40&&w.Data.Resources[0]==40,"Migration des ressources initiales vers le dépôt");

@@ -13,7 +13,7 @@ public static partial class PrototypeTests {
  static void EconomyChecks(){
   World w=LegacyWorld();w.Data.Money=10000;double wood=w.Data.Resources[0],money=w.Data.Money;
   Check(w.Build(7,10,10)==null&&w.Data.Resources[0]==wood-5&&w.Data.Money<money,"Construction debite pieces et materiaux");
-  w.Data.Resources[0]=0;money=w.Data.Money;int count=w.Data.Buildings.Count;Check(w.Build(8,9,10)!=null&&w.Data.Money==money&&w.Data.Buildings.Count==count,"Penurie refuse la construction sans debit partiel");w.Harvest(0);Check(w.Data.Resources[0]==3,"Recolte manuelle de secours");
+  w.Data.Resources[0]=0;money=w.Data.Money;int count=w.Data.Buildings.Count;Check(w.Build(8,9,10)!=null&&w.Data.Money==money&&w.Data.Buildings.Count==count,"Penurie refuse la construction sans debit partiel");w.Harvest(0);Check(w.Data.Resources[0]==0,"Les clics ne créent plus de ressources");
   w.Data.Resources=new double[]{1000,1000,1000,1000};w.Build(8,9,10);w.Build(9,8,10);w.Build(2,7,10);w.Build(1,6,10);
   FinishSites(w);Economy before=w.Calculate();double tools=w.Data.Resources[3];w.Tick(1);Check(w.Data.Resources[3]>tools&&w.Calculate().Production[2]>0,"Filieres automatiques et fabrication d'outils");
   w.Data.Resources[0]=w.Data.Resources[1]=0;Check(w.Calculate().Production[3]==0,"Atelier arrete sans bois et pierre");

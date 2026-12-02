@@ -25,11 +25,11 @@ namespace Verdelia3D {
   }
   public void Tick(double dt) {
    dt=Math.Max(0,Math.Min(2,dt));debt+=dt;bool founding=World.AwaitingFoundation;
-   while(debt>=.1){World.Tick(.1);debt-=.1;}
+   while(debt>=.1){Scene.Renderer?.CaptureMotion(World);World.Tick(.1);debt-=.1;}
    if(founding&&!World.AwaitingFoundation)Status="Bâtiment principal terminé. La partie commence.";
    if(!World.NeedsFoundationPlacement)Life.Tick(dt);
    saveSeconds+=dt;if(saveSeconds>=15){Save();saveSeconds=0;}
-   hudSeconds+=dt;if(hudSeconds>=.2){InvalidateHud();hudSeconds=0;if(atlasBrand!=null){atlasBrand.Invalidate();atlasCard.Invalidate();atlasFacts.Invalidate();atlasDock.Invalidate();}}
+   hudSeconds+=dt;if(hudSeconds>=.2){InvalidateHud();hudSeconds=0;if(atlasBrand!=null){atlasBrand.Invalidate();atlasCard.Invalidate();atlasFacts.Invalidate();atlasDock.Invalidate();atlasPlacement.Invalidate();}}
   }
   public bool Save(){if(preview)return true;try{SaveStore.Save(World,savePath);SaveStatus="Unity sauvegardée à "+DateTime.Now.ToString("HH:mm");return true;}catch(Exception ex){SaveStatus="Échec de sauvegarde Unity";Status=ex.Message;return false;}}
   public void HoverAt(int x,int y){V3 p;if(Camera.Ground(x,y,Scene.Width,Scene.Height,out p)){HoverX=(int)Math.Floor(p.X);HoverY=(int)Math.Floor(p.Y);}else HoverX=HoverY=-1;}
@@ -44,33 +44,51 @@ namespace Verdelia3D {
   }
   public void ClickScene(int x,int y) {
    HoverAt(x,y);
-   if(RoadMode){Status=World.SetRoad(HoverX,HoverY,RemoveRoad)??(RemoveRoad?"Chemin retiré.":"Chemin posé : 1 pièce.");overlayKey=null;Save();InvalidateHud();return;}
+   if(RoadMode){BeginRoadStroke(HoverX,HoverY);EndRoadStroke();return;}
    if(World.NeedsFoundationPlacement)Selected=Rules.MainBuilding;
    if(Selected>=0){string error=World.Build(Selected,HoverX,HoverY);Status=error??Rules.Name(World.Data.Age,Selected)+" : chantier lancé.";if(error==null){if(Selected==Rules.MainBuilding){Inspected=World.At(HoverX,HoverY);Selected=-1;Status="Construction du bâtiment principal en cours.";}Save();}}
    else {if(PickConvoy(x,y))return;Inspected=PickAt(x,y);CloseBuildingDetails();}overlayKey=null;InvalidateHud();
   }
   public void Key(KeyCode key,bool control) {
-   if(key==KeyCode.Escape){atlasCatalog=atlasDrawer=atlasStats=false;atlasDock?.Invalidate();RoadMode=false;Selected=World.NeedsFoundationPlacement?Rules.MainBuilding:-1;Inspected=null;CloseBuildingDetails();overlayKey=null;}
-   if(key==KeyCode.Space)World.Gather();if(control&&key==KeyCode.S)Save();
+   if(key==KeyCode.G){guideHidden=!guideHidden;UpdateVillageGuidance();}
+   if(key==KeyCode.Escape){atlasCatalog=atlasDrawer=atlasStats=false;atlasDock?.Invalidate();CancelRoadStroke();RoadMode=false;Selected=World.NeedsFoundationPlacement?Rules.MainBuilding:-1;Inspected=null;CloseBuildingDetails();overlayKey=null;}
+   if(key==KeyCode.Return&&RoadMode&&RoadStroke.Count>0)ConfirmRoadStroke();if(control&&key==KeyCode.S)Save();
    if(key==KeyCode.Home){Camera.X=Camera.Y=11.5f;Camera.Yaw=.79f;Camera.Pitch=.85f;Camera.Distance=22;}
    if(key==KeyCode.M){Camera.X=Camera.Y=Rules.MapSize*.5f;Camera.Distance=100;Camera.Pitch=.85f;}
    if(key==KeyCode.Q)Camera.Yaw-=.12f;if(key==KeyCode.E)Camera.Yaw+=.12f;
    if(key==KeyCode.LeftArrow)Camera.Pan(35,0);if(key==KeyCode.RightArrow)Camera.Pan(-35,0);if(key==KeyCode.UpArrow)Camera.Pan(0,35);if(key==KeyCode.DownArrow)Camera.Pan(0,-35);InvalidateHud();
   }
   int drag=-1;string tooltip;float tooltipSince;
+  HudPane PointerPane(int x,int y){for(int i=Controls.Count-1;i>=0;i--)if(Controls[i].Visible&&Controls[i].Bounds.Contains(x,y))return Controls[i];return null;}
+  public void TrackPointer(int x,int y){
+   var hit=PointerPane(x,y);string hint=null;
+   foreach(var pane in Controls){
+    Point p=pane==hit?new Point(x-pane.Left,y-pane.Top):new Point(-1,-1);
+    if(p!=pane.Pointer){
+     bool changed=pane==sidebar;
+     foreach(var button in pane.Buttons)changed|=button.Rect.Contains(p)!=button.Rect.Contains(pane.Pointer);
+     pane.Pointer=p;
+     if(changed)pane.Invalidate();
+    }
+    if(pane==hit)foreach(var button in pane.Buttons)if(button.Rect.Contains(p))hint=button.Hint;
+   }
+   if(hint!=tooltip){tooltip=hint;tooltipSince=Time.realtimeSinceStartup;}
+   int oldX=HoverX,oldY=HoverY;
+   if(hit==null&&Scene.Bounds.Contains(x,y))HoverAt(x-Scene.Left,y-Scene.Top);else HoverX=HoverY=-1;
+   if(oldX!=HoverX||oldY!=HoverY){overlayKey=null;atlasCard?.Invalidate();atlasPlacement?.Invalidate();sidebar.Invalidate();}
+  }
   public void DrawUnityHud() {
    SyncAtlas();var e=Event.current;var mouse=e.mousePosition;
+   // Runtime OnGUI sends Layout/Repaint but never MouseMove. Sample the pointer
+   // on every event, including frames where no mouse button is held.
+   if(AllowInput)TrackPointer((int)mouse.x,(int)mouse.y);
    if(e.type==EventType.Repaint)foreach(var pane in Controls)pane.Paint();
    if(!AllowInput)return;
-   HudPane hit=null;for(int i=Controls.Count-1;i>=0;i--)if(Controls[i].Visible&&Controls[i].Bounds.Contains((int)mouse.x,(int)mouse.y)){hit=Controls[i];break;}
-   if(e.type==EventType.MouseMove) {
-    string hint=null;
-    foreach(var pane in Controls){Point p=pane==hit?new Point((int)mouse.x-pane.Left,(int)mouse.y-pane.Top):new Point(-1,-1);if(p!=pane.Pointer){pane.Pointer=p;pane.Invalidate();}if(pane==hit)foreach(var button in pane.Buttons)if(button.Rect.Contains(p))hint=button.Hint;}
-    if(hint!=tooltip){tooltip=hint;tooltipSince=Time.realtimeSinceStartup;}
-   }
+   HudPane hit=PointerPane((int)mouse.x,(int)mouse.y);
    if(tooltip!=null&&Time.realtimeSinceStartup-tooltipSince>.4f){var style=new GUIStyle(GUI.skin.box){wordWrap=true,alignment=TextAnchor.UpperLeft,fontSize=12};GUI.Box(new Rect(Math.Min(mouse.x+15,ClientSize.Width-370),Math.Max(90,Math.Min(mouse.y+18,ClientSize.Height-160)),355,140),tooltip,style);}
    if(e.type==EventType.KeyDown){Key(e.keyCode,e.control);e.Use();return;}
-   if(e.type==EventType.MouseUp){drag=-1;return;}
+   if(DrawingRoad&&e.type==EventType.MouseDrag){if(hit==null)ExtendRoadStroke(HoverX,HoverY);e.Use();return;}
+   if(e.type==EventType.MouseUp){if(DrawingRoad){if(hit==null)ExtendRoadStroke(HoverX,HoverY);EndRoadStroke();e.Use();}drag=-1;return;}
    if(drag>=0&&e.type==EventType.MouseDrag){if(drag==1)Camera.Pan(e.delta.x,e.delta.y);else {Camera.Yaw-=e.delta.x*.009f;Camera.Pitch=Math.Max(.35f,Math.Min(1.32f,Camera.Pitch+e.delta.y*.006f));}e.Use();return;}
    if(hit!=null) {
     hit.Pointer=new Point((int)mouse.x-hit.Left,(int)mouse.y-hit.Top);
@@ -78,8 +96,8 @@ namespace Verdelia3D {
     else if(e.type==EventType.ScrollWheel){hit.Scroll?.Invoke((int)(-e.delta.y*40));e.Use();}return;
    }
    if(Scene.Bounds.Contains((int)mouse.x,(int)mouse.y)) {
-    if(e.type==EventType.MouseMove){HoverAt((int)mouse.x-Scene.Left,(int)mouse.y-Scene.Top);if(World.NeedsFoundationPlacement)Selected=Rules.MainBuilding;}
-    if(e.type==EventType.MouseDown){if(e.button==0)ClickScene((int)mouse.x-Scene.Left,(int)mouse.y-Scene.Top);else drag=e.button;e.Use();}
+    if(World.NeedsFoundationPlacement)Selected=Rules.MainBuilding;
+    if(e.type==EventType.MouseDown){if(e.button==0){if(RoadMode)BeginRoadStroke(HoverX,HoverY);else ClickScene((int)mouse.x-Scene.Left,(int)mouse.y-Scene.Top);}else drag=e.button;e.Use();}
     if(e.type==EventType.ScrollWheel){Camera.Distance=Math.Max(5.5f,Math.Min(120,Camera.Distance*(e.delta.y<0?.89f:1.12f)));e.Use();}
    }
   }

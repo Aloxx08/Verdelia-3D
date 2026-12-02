@@ -9,7 +9,8 @@ using Graphics=System.Drawing.Graphics;
 namespace Verdelia3D {
  // Original drawing functions, hosted as Unity textures; no WinForms window.
  public class HudPane : IDisposable {
-  public string Name; public bool Visible=true,Dirty=true;
+  public string Name; public bool Dirty=true; bool visible=true; float openedAt;
+  public bool Visible {get{return visible;}set{if(value&&!visible){openedAt=Time.unscaledTime;Dirty=true;}visible=value;}}
   public Action<Graphics> Draw; public Action<int> Scroll;
   public readonly List<HudButton> Buttons=new List<HudButton>();
   public Point Pointer=new Point(-1,-1);
@@ -38,7 +39,8 @@ namespace Verdelia3D {
     try {Marshal.Copy(bits.Scan0,pixels,0,pixels.Length);}finally{bitmap.UnlockBits(bits);}
     texture.LoadRawTextureData(pixels);texture.Apply(false,false);Dirty=false;
    }
-   GUI.DrawTextureWithTexCoords(new Rect(Left,Top,Width,Height),texture,new Rect(0,1,1,-1));
+   var tint=GUI.color;float fade=Mathf.Clamp01((Time.unscaledTime-openedAt)/.16f);GUI.color=new UnityEngine.Color(tint.r,tint.g,tint.b,tint.a*fade);
+   GUI.DrawTextureWithTexCoords(new Rect(Left,Top,Width,Height),texture,new Rect(0,1,1,-1));GUI.color=tint;
   }
   public void Dispose(){if(bitmap!=null){bitmap.Dispose();bitmap=null;}if(texture!=null){UnityEngine.Object.Destroy(texture);texture=null;}}
  }

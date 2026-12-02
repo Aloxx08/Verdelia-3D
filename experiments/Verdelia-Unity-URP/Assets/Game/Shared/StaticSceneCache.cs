@@ -25,7 +25,7 @@ namespace Verdelia3D {
     TerrainBuilds++;
    }
    Building[,] buildings=new Building[Rules.MapSize,Rules.MapSize];
-   bool[,] paths=new bool[Rules.MapSize,Rules.MapSize];
+   bool[,] paths=RoadVisuals.Network(world);
    foreach(Building b in world.Data.Buildings)buildings[b.X,b.Y]=b;
    foreach(Building b in world.Data.Buildings)for(int d=-1;d<=1;d++){
     int x=b.X+d,y=b.Y+1;
@@ -34,29 +34,31 @@ namespace Verdelia3D {
    bool[,] dirty=new bool[regions,regions];
    for(int x=0;x<Rules.MapSize;x++)for(int y=0;y<Rules.MapSize;y++){
     Building b=buildings[x,y];
-    int mask=paths[x,y]?1:0;
+    int mask=(paths[x,y]?1:0)|(world.HasRoad(x,y)?32:0);
     if(paths[x,y]){if(x>0&&paths[x-1,y])mask|=2;if(x+1<Rules.MapSize&&paths[x+1,y])mask|=4;if(y>0&&paths[x,y-1])mask|=8;if(y+1<Rules.MapSize&&paths[x,y+1])mask|=16;}
-    string state=mask+"/"+(b==null?"":b.Kind+"/"+b.Level+"/"+b.ConstructionStage+"/"+(b.Era<0?world.Data.Age:b.Era));
+    string state=mask+"/"+(b==null?"":b.Kind+"/"+b.Level+"/"+(b.UnderConstruction?1:0)+"/"+(b.Era<0?world.Data.Age:b.Era));
     if(states[x,y]!=state){dirty[x/Size,y/Size]=true;states[x,y]=state;}
    }
    RegionsUpdated=0;
    for(int rx=0;rx<regions;rx++)for(int ry=0;ry<regions;ry++)if(dirty[rx,ry]){
     scratch.Clear();
     for(int x=rx*Size;x<Math.Min((rx+1)*Size,Rules.MapSize);x++)for(int y=ry*Size;y<Math.Min((ry+1)*Size,Rules.MapSize);y++)Cell(world,scratch,x,y,buildings[x,y]!=null,paths,gpu);
-    foreach(Building b in world.Data.Buildings)if(b.X/Size==rx&&b.Y/Size==ry)Models.Building(scratch,b,world.Data.Age);
+    foreach(Building b in world.Data.Buildings)if(b.X/Size==rx&&b.Y/Size==ry&&(b.UnderConstruction||(!TentPilotAssets.Matches(b,world.Data.Age)&&!ArchitectureAssets.Matches(b,world.Data.Age))))Models.Building(scratch,b,world.Data.Age);
     gpu.Upload(gpu.Objects.Parts[rx*regions+ry],scratch,false);RegionsUpdated++;
    }
    initialized=true;
   }
   static void Cell(World world,Mesh m,int x,int y,bool occupied,bool[,] paths,Renderer gpu){
    if(x==BroadleafTrial.X && y==BroadleafTrial.Y)gpu.HideTrialTree();
+   if(!occupied&&!paths[x,y]&&!world.HasRoad(x,y))SoftRealism.Meadow(m,x,y);
+   if(world.HasRoad(x,y))return;
    if(!occupied)Models.GroundDetails(m,x,y);
-   if(paths[x,y]){m.Ox=m.Oy=m.Oz=m.Angle=0;Models.Path(m,x,y,paths);}
+   if(occupied&&SoftRealism.Study(x,y)){if(paths[x,y])RoadVisuals.Entrance(m,x,y);}
+   else if(paths[x,y]){m.Ox=m.Oy=m.Oz=m.Angle=0;RoadVisuals.Surface(m,x,y,paths);}
    else if(!occupied&&!World.Water(x,y)&&world.IsDeposit(x,y)){
     m.Ox=x;m.Oy=y;m.Oz=Landscape.Height(x+.5f,y+.5f);m.Angle=0;
     m.LowSphere(.45f,.5f,.12f,.29f,.22f,.25f,Color.FromArgb(145,144,132));m.LowSphere(.7f,.36f,.07f,.14f,.17f,.15f,Color.FromArgb(174,171,150));
-   }else if(!occupied&&!World.Water(x,y)&&world.IsForest(x,y)){if(x==BroadleafTrial.X && y==BroadleafTrial.Y && BroadleafTrial.Enabled){gpu.ShowTrialTree();return;} Models.Tree(m,x+.22f+Landscape.Seed(x+21,y)*.56f,y+.22f+Landscape.Seed(x,y+17)*.56f,1.25f+(x+y)%3*.3f,false);}
+   }else if(!occupied&&!World.Water(x,y)&&world.IsForest(x,y)){if(TreePilotAssets.Replaces(x,y))return;if(x==BroadleafTrial.X && y==BroadleafTrial.Y && BroadleafTrial.Enabled){gpu.ShowTrialTree();return;} Models.Tree(m,x+.22f+Landscape.Seed(x+21,y)*.56f,y+.22f+Landscape.Seed(x,y+17)*.56f,1.25f+(x+y)%3*.3f,false);}
   }
  }
 }
-

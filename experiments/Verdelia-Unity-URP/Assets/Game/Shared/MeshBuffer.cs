@@ -22,4 +22,3 @@ namespace Verdelia3D {
   }
  }
 }
-

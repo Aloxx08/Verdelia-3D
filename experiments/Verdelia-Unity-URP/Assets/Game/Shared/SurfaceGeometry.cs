@@ -4,7 +4,7 @@ using System.Drawing;
 namespace Verdelia3D {
  public sealed partial class Mesh {
   // A small, irregular closed crown: smooth normals, broken silhouette and no alpha overdraw.
-  public void LeafCluster(V3 center,float rx,float ry,float rz,Color color,float seed) {
+  internal void OriginalLeafCluster(V3 center,float rx,float ry,float rz,Color color,float seed) {
    const int rings=6,sides=12;
    for(int ring=0;ring<rings;ring++)for(int side=0;side<sides;side++) {
     float a=ring*(float)Math.PI/rings-(float)Math.PI/2;

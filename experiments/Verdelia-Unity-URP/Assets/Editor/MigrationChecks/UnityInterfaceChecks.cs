@@ -31,10 +31,10 @@ public static partial class PrototypeTests {
    var point=game.Camera.Project(new V3(7.5f,9.5f,Landscape.Surface(7.5f,9.5f)),game.Scene.Width,game.Scene.Height);
    game.ClickScene((int)point.X,(int)point.Y);Check(world.At(7,9)!=null&&world.At(7,9).UnderConstruction,"Unity clic terrain lance le chantier");
    game.Key(UnityEngine.KeyCode.Escape,false);Check(game.Selected<0&&!game.RoadMode,"Unity Échap annule le placement");
-   double money=world.Data.Money;game.Key(UnityEngine.KeyCode.Space,false);Check(world.Data.Money==money+world.ClickValue,"Unity mobilisation au clavier");
-   game.Tab=4;Paint(commands);commands.Buttons.Find(b=>b.Label=="Tracer : 1 pièce").Action();
+   double money=world.Data.Money;game.Key(UnityEngine.KeyCode.Space,false);Check(world.Data.Money==money,"Unity : Espace ne donne plus d’or");
+   game.Tab=4;Paint(commands);commands.Buttons.Find(b=>b.Label=="Tracer : 1 or / parcelle").Action();
    point=game.Camera.Project(new V3(8.5f,9.5f,Landscape.Surface(8.5f,9.5f)),game.Scene.Width,game.Scene.Height);money=world.Data.Money;
-   game.ClickScene((int)point.X,(int)point.Y);Check(world.HasRoad(8,9)&&world.Data.Money==money-1,"Unity chemin : clic et débit unique");
+   game.ClickScene((int)point.X,(int)point.Y);Check(!world.HasRoad(8,9)&&world.Data.Money==money,"Unity chemin : aperçu sans débit");game.ConfirmRoadStroke();Check(world.HasRoad(8,9)&&world.Data.Money==money-1,"Unity chemin : confirmation et débit unique");
   }
  }
 }

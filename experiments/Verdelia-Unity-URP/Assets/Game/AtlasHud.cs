@@ -7,9 +7,9 @@ using U=UnityEngine;
 
 namespace Verdelia3D {
  public partial class PrototypeWindow {
-  static readonly Color AtlasInk=Color.FromArgb(45,41,33),Paper=Color.FromArgb(245,237,219),Copper=Color.FromArgb(186,113,71);
-  static readonly string[] AtlasTabs={"Bâtiments","Évolution","Produire","Fleuve","Chemins"};
-  HudPane atlasBrand,atlasDock,atlasCard,atlasFacts;
+  static readonly Color AtlasInk=Color.FromArgb(238,30,35,33),Paper=Color.FromArgb(245,237,219),Copper=Color.FromArgb(220,179,91);
+  static readonly string[] AtlasTabs={"Bâtiments","Évolution","Production","Fleuve","Chemins"};
+  HudPane atlasBrand,atlasDock,atlasCard,atlasFacts,atlasPlacement;
   Bitmap atlasArt,atlasTerrain,atlasPortraits;
   bool atlasDrawer,atlasCatalog,atlasStats;
   int atlasKind;
@@ -20,6 +20,7 @@ namespace Verdelia3D {
    using(var stream=new MemoryStream(portraits.bytes))using(var source=new Bitmap(stream))atlasPortraits=new Bitmap(source);
    atlasBrand=AtlasPane("AtlasMarque",Brand);atlasDock=AtlasPane("AtlasCommandes",Dock);
    atlasCard=AtlasPane("AtlasConstruction",Construction);atlasFacts=AtlasPane("AtlasIndicateurs",Facts);
+   atlasPlacement=AtlasPane("AtlasPlacement",PlacementNotice);
    header.Draw=Ledger;miniMap.Draw=Chart;
    LayoutAtlas();SyncAtlas();
   }
@@ -31,24 +32,30 @@ namespace Verdelia3D {
    int w=ClientSize.Width,h=ClientSize.Height;
    Scene.Bounds=new Rectangle(0,0,w,h);
    atlasBrand.Bounds=new Rectangle(18,15,262,64);
-   header.Bounds=new Rectangle(w-648,16,632,49);
+   header.Bounds=new Rectangle(296,15,w-312,77);
    atlasDock.Bounds=new Rectangle((w-586)/2,h-59,586,45);
-   atlasCard.Bounds=new Rectangle(14,h-366,257,350);
-   miniMap.Bounds=new Rectangle(w-187,h-172,173,158);
+   atlasCard.Bounds=new Rectangle(w-271,108,257,350);
+   miniMap.Bounds=new Rectangle(18,h-178,173,158);
    sidebar.Bounds=new Rectangle(12,h-291,w-24,222);
-   atlasFacts.Bounds=new Rectangle(12,81,w-24,86);
-   footer.Bounds=new Rectangle(14,h-88,Math.Min(560,w-280),24);
+   atlasFacts.Bounds=new Rectangle(12,101,w-24,86);
+   atlasPlacement.Bounds=new Rectangle(Math.Max(285,(w-560)/2),108,Math.Min(560,w-304),184);
+   footer.Bounds=new Rectangle(207,h-88,Math.Min(560,w-410),24);
    buildingCard.Bounds=new Rectangle(w-400,86,386,Math.Min(610,h-172));
-   riverNotice.Bounds=new Rectangle(w-362,77,346,54);
+   riverNotice.Bounds=new Rectangle(w-362,atlasPlacement.Visible?304:101,346,54);
    buildingCard.BringToFront();
   }
   void SyncAtlas(){
    if(atlasBrand==null)return;
-   bool commands=atlasDrawer||Inspected!=null||World.AwaitingFoundation;
-   sidebar.Visible=commands;
-   atlasCard.Visible=!commands&&(atlasCatalog||Selected>=0);
-   miniMap.Visible=!commands;atlasFacts.Visible=atlasStats;
-   footer.Visible=!commands&&!atlasCard.Visible&&Status!="Une tribu, une vallée. Une nouvelle dimension.";
+   UpdateVillageGuidance();
+   bool inspecting=Inspected!=null;bool commands=atlasDrawer||World.AwaitingFoundation;
+   sidebar.Visible=commands&&!inspecting;
+   atlasCard.Visible=!commands&&!inspecting&&(atlasCatalog||Selected>=0);
+   miniMap.Visible=!commands||inspecting;atlasFacts.Visible=atlasStats;
+   atlasPlacement.Visible=Selected>=0||RoadMode;
+   if(atlasPlacement.Visible)atlasFacts.Visible=false;
+   riverNotice.Bounds=new Rectangle(ClientSize.Width-362,atlasPlacement.Visible?304:101,346,54);
+   SyncModernInspection();
+   footer.Visible=!commands&&!inspecting&&!atlasCard.Visible&&Status!="Une tribu, une vallée. Une nouvelle dimension.";
   }
   void AtlasTab(int i){
    bool wasOpen=Tab==i&&(atlasDrawer||atlasCatalog);
@@ -65,7 +72,7 @@ namespace Verdelia3D {
    }
   }
   static void Serif(Graphics g,string s,int x,int y,int size,Color color){
-   using(var font=new Font("Georgia",size,FontStyle.Regular,GraphicsUnit.Pixel))using(var br=new SolidBrush(color))g.DrawString(s,font,br,x,y);
+   using(var font=new Font("Segoe UI",size,FontStyle.Regular,GraphicsUnit.Pixel))using(var br=new SolidBrush(color))g.DrawString(s,font,br,x,y);
   }
   void Facts(Graphics g){
    Round(g,atlasFacts,AtlasInk,Muted);var e=World.Calculate();
@@ -79,35 +86,54 @@ namespace Verdelia3D {
    FitText(g,SaveStatus+"    ·    "+Status,new RectangleF(12,57,atlasFacts.Width-24,22),12,Paper,false);
   }
   void Brand(Graphics g){
-   Round(g,atlasBrand,Color.FromArgb(198,36,38,30),Color.FromArgb(105,151,139,111));
+   Round(g,atlasBrand,AtlasInk,Line);
    DrawAsset(g,new Rectangle(250,220,99,72),new Rectangle(9,13,52,38));
    Serif(g,"Verdélia",70,2,31,Paper);DrawText(g,Rules.Ages[World.Data.Age].Name.ToUpperInvariant(),74,41,12,Paper,true);
    atlasBrand.Buttons.Add(new HudButton(atlasBrand.ClientRectangle,()=>{atlasStats=!atlasStats;SyncAtlas();atlasFacts.Invalidate();},"Afficher ou masquer les indicateurs de la ville"));
   }
   void Ledger(Graphics g){
-   Round(g,header,AtlasInk,Muted);var economy=World.Calculate();
+   Round(g,header,AtlasInk,Line);var economy=World.Calculate();
+   int[] order={4,0,1,2,3,5};string[] labels={"BOIS","PIERRE","NOURRITURE","OUTILS","OR","POPULATION"};
+   float cell=(header.Width-12)/6f;
    for(int i=0;i<6;i++){
-    int x=8+i*103;
-    DrawAsset(g,new Rectangle(i*40,220,36,32),new Rectangle(x,10,29,26));
-    string val=i<4?N(World.Data.Resources[i]):i==4?N(World.Data.Money):N(Math.Floor(World.Data.Population))+"/"+economy.Capacity;
-    FitText(g,val,new RectangleF(x+33,6,67,37),15,Paper,true);
-    if(i>0)Stroke(g,Line,x-4,10,x-4,38);
-    header.Buttons.Add(new HudButton(new Rectangle(x,2,98,44),()=>{atlasStats=!atlasStats;SyncAtlas();atlasFacts.Invalidate();},i<4?Rules.ResourceNames[i]:i==4?"Trésor":"Population"));
+    int r=order[i],x=7+(int)(i*cell);
+    DrawResourceIcon(g,r,new RectangleF(x+5,26,25,25));
+    FitText(g,labels[r],new RectangleF(x+7,7,cell-12,15),11,r==4?Color.FromArgb(237,199,116):Paper,true);
+    string val=r<4?N(Math.Floor(World.Data.Resources[r])):r==4?N(Math.Floor(World.Data.Money)):N(Math.Floor(World.Data.Population))+" / "+economy.Capacity;
+    FitText(g,val,new RectangleF(x+35,24,cell-40,27),19,Paper,true);
+    double rate=r<4?(World.LogisticsEnabled?World.DepotRates[r]:economy.Production[r])*60:r==4?economy.Net*60:economy.Growth*60;
+    FitText(g,Signed(rate)+" / min",new RectangleF(x+7,54,cell-13,16),11,rate<0?Color.FromArgb(243,168,134):Color.FromArgb(169,207,169),false);
+    if(i>0)Stroke(g,Line,x-2,12,x-2,64);
+    header.Buttons.Add(new HudButton(new RectangleF(x,2,cell-3,72),()=>{atlasStats=!atlasStats;SyncAtlas();atlasFacts.Invalidate();},labels[r]+(r<4?" disponible dans les dépôts":"")+" · cliquer pour les indicateurs"));
    }
   }
   void Dock(Graphics g){
-   Round(g,atlasDock,AtlasInk,Muted);
-   int[] widths={127,122,113,99,119};int x=3;
+   Round(g,atlasDock,AtlasInk,Line);
+   int[] order={0,2,4,1,3};int[] widths={127,122,113,99,119};int x=3;
    for(int i=0;i<5;i++){
-    int index=i,w=widths[i];
-    DrawAsset(g,new Rectangle(i*40,265,36,34),new Rectangle(x+9,9,26,25));
-    DrawText(g,AtlasTabs[i],x+39,12,14,Paper,false);
-    if(i==Tab&&(atlasCatalog||atlasDrawer||Selected>=0))Fill(g,Copper,new Rectangle(x+10,39,w-18,3));
+    int index=order[i],w=widths[i];
+    DrawAsset(g,new Rectangle(index*40,265,36,34),new Rectangle(x+9,9,26,25));
+    DrawText(g,AtlasTabs[index],x+39,12,14,Paper,false);
+    if(index==Tab&&(atlasCatalog||atlasDrawer||Selected>=0))Fill(g,Copper,new Rectangle(x+10,39,w-18,3));
     if(i>0)Stroke(g,Line,x,10,x,34);
-    atlasDock.Buttons.Add(new HudButton(new Rectangle(x,1,w,43),()=>AtlasTab(index),AtlasTabs[i]){Label=AtlasTabs[i]});x+=w;
+    atlasDock.Buttons.Add(new HudButton(new Rectangle(x,1,w,43),()=>AtlasTab(index),AtlasTabs[index]){Label=AtlasTabs[index]});x+=w;
    }
   }
   readonly Bitmap[] buildingSheets=new Bitmap[Rules.Ages.Length];
+  readonly System.Collections.Generic.Dictionary<int,Rectangle> portraitCrops=new System.Collections.Generic.Dictionary<int,Rectangle>();
+  Rectangle PortraitCrop(Bitmap source,Rectangle cell,int key){
+   Rectangle crop;if(portraitCrops.TryGetValue(key,out crop))return crop;
+   int left=cell.Right,top=cell.Bottom,right=cell.Left,bottom=cell.Top;
+   // Measure the illustrated subject against the light paper, once per portrait.
+   // Scaling uses one common factor, even in square production thumbnails.
+   for(int y=cell.Top+2;y<cell.Bottom-2;y+=2)for(int x=cell.Left+2;x<cell.Right-2;x+=2){
+    Color c=source.GetPixel(x,y);if(c.A<32||c.R+c.G+c.B>620)continue;
+    left=Math.Min(left,x);right=Math.Max(right,x);top=Math.Min(top,y);bottom=Math.Max(bottom,y);
+   }
+   if(right<=left||bottom<=top)crop=cell;
+   else{int pad=Math.Max(6,(int)(Math.Max(right-left,bottom-top)*.045f));crop=Rectangle.Intersect(cell,Rectangle.FromLTRB(left-pad,top-pad,right+pad+1,bottom+pad+1));}
+   portraitCrops[key]=crop;return crop;
+  }
   void DrawAtlasBuilding(Graphics g,int kind,int era,RectangleF bounds){
    Bitmap source;
    Rectangle crop;
@@ -127,9 +153,12 @@ namespace Verdelia3D {
     int w=source.Width/4,h=source.Height/4;
     crop=new Rectangle(kind%4*w,kind/4*h,w,h);
    }
-   float scale=Math.Min(bounds.Width/crop.Width,bounds.Height/crop.Height);
+   crop=PortraitCrop(source,crop,era*100+kind);
+   float scale=Math.Min((bounds.Width-6)/crop.Width,(bounds.Height-6)/crop.Height);
    float width=crop.Width*scale,height=crop.Height*scale;
+   var interpolation=g.InterpolationMode;g.InterpolationMode=InterpolationMode.HighQualityBicubic;
    g.DrawImage(source,new RectangleF(bounds.X+(bounds.Width-width)/2,bounds.Y+(bounds.Height-height)/2,width,height),crop,GraphicsUnit.Pixel);
+   g.InterpolationMode=interpolation;
   }
   internal void ExportAtlasProofs(string directory){
    for(int age=0;age<Rules.Ages.Length;age++){
@@ -146,28 +175,53 @@ namespace Verdelia3D {
   }
   void Construction(Graphics g){
    int kind=Selected>=0?Selected:atlasKind,age=World.Data.Age;
-   Round(g,atlasCard,Paper,Muted);
-   Serif(g,Rules.Name(age,kind),14,12,22,AtlasInk);Fill(g,Copper,new Rectangle(17,45,46,3));
+   Round(g,atlasCard,AtlasInk,Line);
+   Serif(g,Rules.Name(age,kind),14,12,22,Paper);Fill(g,Copper,new Rectangle(17,45,46,3));
    DrawAtlasBuilding(g,kind,age,new RectangleF(8,55,241,154));
    int count=World.LogisticsEnabled?8:7;
    for(int s=-1;s<=1;s+=2){
     int step=s;var r=new Rectangle(s<0?9:222,209,27,26);
-    DrawText(g,s<0?"‹":"›",r.X+5,r.Y-3,22,AtlasInk,true);
+    DrawText(g,s<0?"‹":"›",r.X+5,r.Y-3,22,Paper,true);
     atlasCard.Buttons.Add(new HudButton(r,()=>{int k=kind==Rules.Warehouse?7:kind;k=(k+step+count)%count;atlasKind=k==7?Rules.Warehouse:k;Selected=-1;atlasCatalog=true;overlayKey=null;atlasCard.Invalidate();},"Parcourir les bâtiments"));
    }
-   FitText(g,"CATALOGUE   /   "+(kind==Rules.Warehouse?8:kind+1)+" · "+count,new RectangleF(63,208,145,27),10,AtlasInk,true);
+   FitText(g,"CATALOGUE   /   "+(kind==Rules.Warehouse?8:kind+1)+" · "+count,new RectangleF(63,208,145,27),10,Paper,true);
    Stroke(g,Muted,17,239,240,239);
-   FitText(g,N(World.Price(kind))+" pièces",new RectangleF(17,243,220,20),14,AtlasInk,true);
-   FitText(g,World.CostText(World.BuildCost(kind)),new RectangleF(17,265,226,20),13,AtlasInk,false);
+   FitText(g,N(World.Price(kind))+" pièces",new RectangleF(17,243,220,20),14,Paper,true);
+   FitText(g,World.CostText(World.BuildCost(kind)),new RectangleF(17,265,226,20),13,Paper,false);
    var action=new Rectangle(15,302,227,34);Fill(g,AtlasInk,action);
    bool unlocked=age>=Rules.Types[kind].Unlock;
    string label=!unlocked?"Époque requise":Selected==kind?"Choisir une parcelle":"Construire";
    FitText(g,label,new RectangleF(33,305,210,25),15,Paper,true);
    atlasCard.Buttons.Add(new HudButton(action,unlocked?(Action)(()=>{SelectConstruction(kind);atlasCard.Invalidate();}):null,label){Label=label});
-   if(Selected>=0&&HoverX>=0){string error=World.CanBuild(kind,HoverX,HoverY);if(error!=null)FitText(g,error,new RectangleF(16,282,225,19),10,Copper,true);}
+   if(Selected>=0)FitText(g,"Aperçu sur la carte · Échap : annuler",new RectangleF(16,282,225,19),11,Copper,true);
+  }
+  void PlacementNotice(Graphics g){
+   Round(g,atlasPlacement,Color.FromArgb(246,36,38,31),Color.FromArgb(174,158,123));
+   if(RoadMode){
+    int count;string error=World.ValidateRoadPlan(RoadStroke,RemoveRoad,out count);
+    Serif(g,RemoveRoad?"Retirer un chemin":"Tracer un chemin",17,10,23,Paper);
+    Wrap(g,RoadStroke.Count==0?"Clique et glisse sur la carte pour préparer le tracé.":error??(count+" parcelles · "+(RemoveRoad?"aucun remboursement":count+" or au total")),new RectangleF(18,49,atlasPlacement.Width-36,55),17,error==null?Color.FromArgb(163,216,164):Paper);
+    FitText(g,"Porteurs +50 % sur les chemins · Échap : annuler",new RectangleF(18,104,atlasPlacement.Width-36,23),13,Paper,false);
+    Button(g,atlasPlacement,"Confirmer le tracé",new RectangleF(17,139,205,32),RoadStroke.Count>0&&error==null&&!DrawingRoad?(Action)(()=>ConfirmRoadStroke()):null,true);
+    Button(g,atlasPlacement,"Effacer le tracé",new RectangleF(233,139,190,32),()=>CancelRoadStroke(),false);return;
+   }
+   if(Selected<0)return;
+   string[] missing=World.BudgetShortages(World.Price(Selected),World.BuildCost(Selected));
+   bool valid=HoverX>=0&&World.CanBuild(Selected,HoverX,HoverY)==null;
+   string title=missing.Length>0?"Ressources manquantes":valid?"Emplacement disponible":"Choisir un emplacement";
+   Serif(g,title,17,11,23,missing.Length>0?Color.FromArgb(255,176,143):Paper);
+   if(missing.Length>0){
+    for(int i=0;i<missing.Length;i++)DrawText(g,"− "+missing[i],20+(i%2)*(atlasPlacement.Width-38)/2,51+(i/2)*28,18,Color.FromArgb(255,194,163),true);
+   }else{
+    string price=Selected==Rules.MainBuilding?"Fondation gratuite":N(World.Price(Selected))+" or · "+World.CostText(World.BuildCost(Selected));
+    Wrap(g,price,new RectangleF(18,50,atlasPlacement.Width-36,54),16,Paper);
+   }
+   string reason=HoverX<0?"Déplace la souris sur le terrain.":World.CanBuild(Selected,HoverX,HoverY);
+   if(reason!=null&&reason.StartsWith("Il manque"))reason="Rassemble les ressources indiquées ci-dessus.";
+   Wrap(g,reason??(Selected==Rules.MainBuilding?"Clic gauche : fonder la communauté ici":"Clic gauche : construire ici · Échap : annuler"),new RectangleF(18,139,atlasPlacement.Width-36,36),14,valid?Color.FromArgb(163,216,164):Paper);
   }
   static void AtlasCorners(Mesh m,int x,int y,bool blocked){
-   Color c=blocked?Color.FromArgb(218,110,79):Color.White;
+   Color c=blocked?Color.FromArgb(239,97,70):Color.FromArgb(124,235,149);
    for(int i=0;i<2;i++)for(int j=0;j<2;j++){
     float xx=x+(i==0?.014f:.963f),yy=y+(j==0?.014f:.963f);
     m.Box(i==0?xx:xx-.20f,yy,.048f,.224f,.024f,.012f,c);
@@ -175,7 +229,7 @@ namespace Verdelia3D {
    }
   }
   void Chart(Graphics g){
-   Round(g,miniMap,Paper,Muted);
+   Round(g,miniMap,AtlasInk,Line);
    if(atlasTerrain==null){
     atlasTerrain=new Bitmap(192,192);
     for(int y=0;y<192;y++)for(int x=0;x<192;x++){

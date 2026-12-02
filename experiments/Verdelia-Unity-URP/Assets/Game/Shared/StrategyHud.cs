@@ -44,16 +44,16 @@ namespace Verdelia3D {
   }
 
   void SelectConstruction(int kind) {
-   RoadMode=false;if(World.AwaitingFoundation)kind=Rules.MainBuilding;Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
+   RoadMode=false;CancelRoadStroke();if(World.AwaitingFoundation)kind=Rules.MainBuilding;Selected=kind;Inspected=null;Status="Choisis une parcelle pour : "+Rules.Name(World.Data.Age,kind)+".";
    overlayKey=null;CloseBuildingDetails();InvalidateHud();Scene.Focus();
   }
 
   void DrawSidebar(Graphics g) {
    DrawPanel(g,sidebar.ClientRectangle);if(World.AwaitingFoundation){DrawFoundationCommands(g);return;}
    string[] tabs={"Bâtiments","Évolution","Produire","Fleuve","Chemins"};
-   for(int i=0;i<5;i++){int tab=i;Button(g,sidebar,tabs[i],new RectangleF(16+i*100*0.98f,10,92,28),delegate{Tab=tab;RoadMode=false;Selected=-1;Inspected=null;CloseBuildingDetails();overlayKey=null;InvalidateHud();Scene.Focus();},Tab==i);}
+   for(int i=0;i<5;i++){int tab=i;Button(g,sidebar,tabs[i],new RectangleF(16+i*100*0.98f,10,92,28),delegate{Tab=tab;RoadMode=false;CancelRoadStroke();Selected=-1;Inspected=null;CloseBuildingDetails();overlayKey=null;InvalidateHud();Scene.Focus();},Tab==i);}
    float actions=sidebar.Width-350;
-   Button(g,sidebar,"Mobiliser +"+N(World.ClickValue),new RectangleF(actions,10,144,28),delegate{World.Gather();InvalidateHud();},true);
+
    Button(g,sidebar,"Sauvegarder",new RectangleF(actions+152,10,96,28),delegate{Save();InvalidateHud();},false);
    Button(g,sidebar,Shadows?"Ombres : oui":"Ombres : non",new RectangleF(actions+256,10,78,28),delegate{Shadows=!Shadows;InvalidateHud();},false);
    Stroke(g,Line,16,44,sidebar.Width-16,44);Stroke(g,Line,sidebar.Width-314,52,sidebar.Width-314,sidebar.Height-16);
@@ -130,7 +130,7 @@ namespace Verdelia3D {
    if(effects.Capacity>0){stats+="   ·   Capacité : "+effects.Capacity;if(World.LocalNature)stats+="   ·   Bien-être local : "+N(World.HomeHappiness(building,World.Calculate()))+" %";}
    FitText(g,stats,new RectangleF(area.X,area.Y+30,area.Width,18),12,Ink,false);
    FitText(g,maximum?"Niveau maximal pour cette époque.":"Coût : "+N(World.UpgradePrice(building))+" pièces · "+World.CostText(World.UpgradeCost(building)),new RectangleF(area.X,area.Y+58,area.Width,19),11,Gold,false);
-   FitText(g,error??"Les conditions sont réunies pour cette amélioration.",new RectangleF(area.X,area.Y+83,area.Width,20),11,error==null?Green:Muted,false);
+   Wrap(g,error??"Les conditions sont réunies pour cette amélioration.",new RectangleF(area.X,area.Y+79,area.Width,38),15,error==null?Green:Gold);
    float buttonWidth=Math.Min(264,area.Width-150);
    Button(g,sidebar,maximum?"Niveau maximal":World.BuildingEra(building)<World.Data.Age?"Moderniser le bâtiment":"Améliorer au niveau "+(building.Level+1),new RectangleF(area.X,area.Bottom-36,buttonWidth,32),error==null?(Action)delegate{Status=World.Upgrade(building)??"Bâtiment amélioré.";Save();InvalidateHud();}:null,true);
    if(building.Kind==10)Button(g,sidebar,"Commerce fluvial",new RectangleF(area.X+buttonWidth+8,area.Bottom-36,140,32),OpenRiverCommerce,false);
@@ -145,7 +145,7 @@ namespace Verdelia3D {
     FitText(g,N(World.Price(kind))+" pièces",new RectangleF(x+55,area.Y+25,width-55,17),11,Gold,false);
     Button(g,sidebar,"Construire",new RectangleF(x,area.Y+58,width-32,29),delegate{SelectConstruction(kind);},false);
     Button(g,sidebar,"i",new RectangleF(x+width-26,area.Y+58,26,29),delegate{ShowBuildingDetails(kind,null);},false);
-    Button(g,sidebar,i==2?"Cueillir +4":"Récolter +3",new RectangleF(x,area.Y+95,width,28),delegate{World.Harvest(resource);InvalidateHud();},false);
+    Wrap(g,"Production automatique · relier au dépôt par un accès libre.",new RectangleF(x,area.Y+96,width,42),12,Muted);
    }
    FitText(g,"Atelier : 1 bois + 1 pierre → 1 outil. Les sites influencent les récoltes.",new RectangleF(area.X,area.Bottom-19,area.Width,18),10.5f,Muted,false);
   }
@@ -155,7 +155,7 @@ namespace Verdelia3D {
    for(int i=0;i<2;i++) {
     int slot=i;float x=area.X+i*(width+14);bool done=World.Data.Research[World.Data.Age*2+i];
     FitText(g,(done?"✓ ":"")+(i==0?age.Discovery:age.Engineering),new RectangleF(x,area.Y,width,20),13,done?Green:Ink,true);
-    FitText(g,N(World.ResearchMoney(i))+" pièces · "+N(World.ResearchScience(i))+" savoir",new RectangleF(x,area.Y+24,width,18),11,Muted,false);
+    FitText(g,(!done?World.BudgetError(World.ResearchMoney(i),null,World.ResearchScience(i)):null)??(N(World.ResearchMoney(i))+" or · "+N(World.ResearchScience(i))+" savoir"),new RectangleF(x,area.Y+24,width,21),14,Gold,true);
     Button(g,sidebar,done?"Technologie acquise":"Développer",new RectangleF(x,area.Y+48,width,28),World.CanResearch(i)==null?(Action)delegate{Status=World.Research(slot)??"Découverte acquise.";Save();InvalidateHud();}:null,!done);
    }
    Stroke(g,Line,area.X,area.Y+87,area.Right,area.Y+87);

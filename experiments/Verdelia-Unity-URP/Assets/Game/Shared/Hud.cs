@@ -11,7 +11,7 @@ namespace Verdelia3D {
  public partial class PrototypeWindow {
   HudPane header,sidebar,footer,buildingCard,miniMap;Bitmap mapImage;readonly Dictionary<string,Font> fonts=new Dictionary<string,Font>();
   bool detailsOpen;int detailKind=-1,detailScroll,detailMaxScroll;Building detailBuilding;
-  static readonly Color Back=Color.FromArgb(29,28,24),Panel=Color.FromArgb(43,40,33),Line=Color.FromArgb(88,77,56),Ink=Color.FromArgb(237,228,208),Muted=Color.FromArgb(176,168,148),Gold=Color.FromArgb(210,178,112),Green=Color.FromArgb(158,188,132);
+  static readonly Color Back=Color.FromArgb(29,28,24),Panel=Color.FromArgb(43,40,33),Line=Color.FromArgb(83,91,87),Ink=Color.FromArgb(238,242,235),Muted=Color.FromArgb(172,183,177),Gold=Color.FromArgb(210,178,112),Green=Color.FromArgb(158,188,132);
   Font F(float size,bool bold){string key=size+"/"+bold;Font font;if(!fonts.TryGetValue(key,out font)){font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel);fonts.Add(key,font);}return font;}
   void DrawText(Graphics g,string text,float x,float y,float size,Color color,bool bold){using(Brush b=new SolidBrush(color))g.DrawString(text,F(size,bold),b,x,y);}
   void Wrap(Graphics g,string text,RectangleF r,float size,Color color){using(Brush b=new SolidBrush(color))using(StringFormat format=new StringFormat(){FormatFlags=StringFormatFlags.LineLimit,Trimming=StringTrimming.EllipsisWord})g.DrawString(text,F(size,false),b,r,format);}

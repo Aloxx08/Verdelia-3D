@@ -29,7 +29,7 @@ namespace Verdelia3D {
    m.Angle=(float)Math.Atan2(actor.DirectionY,actor.DirectionX)-1.57f;
    Color skin=SkinTones[actor.Id%SkinTones.Length];
    Color hair=actor.Id%3==0?Color.FromArgb(63,46,33):actor.Id%3==1?Color.FromArgb(88,69,49):Color.FromArgb(44,40,36);
-   Color cloth=age<2?Color.FromArgb(151,132,104):age==3?Cream:Garments[actor.Id%Garments.Length];
+   Color cloth=CharacterWardrobe.DrawingCloth(age,actor.Id%6);
    Color pants=age<2?Color.FromArgb(121,105,85):age==6?Color.FromArgb(71,76,78):Color.FromArgb(90,88,77);
    int sides=detailed?12:8;
    m.Material=7;m.Body(TorsoZ,TorsoW,TorsoD,cloth,detailed?16:10);
@@ -145,4 +145,3 @@ namespace Verdelia3D {
   }
  }
 }
-

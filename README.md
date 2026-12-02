@@ -1,5 +1,7 @@
 # Verdélia 3D
 
+Évolutions Unity du 2 décembre 2026 : [notes et captures](docs/releases/2026-12-02.md) · [reconstruire le projet](docs/RECONSTRUIRE_UNITY.md).
+
 ## Verdélia Unity · Atlas
 
 Fondez un village, organisez ses livraisons et faites évoluer votre civilisation du Paléolithique à l’époque contemporaine. Le catalogue Atlas illustre 14 familles de bâtiments sur huit époques.
