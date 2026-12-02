@@ -27,3 +27,12 @@ obj/
 *.pem
 *.key
 civilisation*.xml
+
+# Documents internes conserves uniquement sur le poste de travail
+/AGENTS.md
+/REFERENCE_VERROUILLEE_2026-10-21.txt
+/EVOLUTIONS_APPROUVEES.md
+/docs/references/
+/docs/RESSOURCES_GRAPHIQUES_UNITY.md
+/build/Publier-GitHub.*
+/build/Nettoyer-GitHub.*

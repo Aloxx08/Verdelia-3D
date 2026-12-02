@@ -9,8 +9,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'artifacts\ancien-prototype\Ve
 # Preserve the source tree and documentation; exclude local results and saves.
 $folders = @('src', 'tests', 'assets', 'build', 'docs')
 $files = @('artifacts\ancien-prototype\Verdelia3D.exe', 'Compiler.cmd', 'Verifier-3D.cmd',
-    'README.md', 'VERSION', 'AGENTS.md', 'REFERENCE_VERROUILLEE_2026-10-21.txt',
-    'EVOLUTIONS_APPROUVEES.md', '.gitattributes', '.gitignore')
+    'README.md', 'VERSION',
+    '.gitattributes', '.gitignore')
 $inputs = @($folders + $files | ForEach-Object { Join-Path $root $_ })
 $destination = Join-Path $root 'dist'
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
@@ -26,6 +26,7 @@ try {
         $entries = if (Test-Path -LiteralPath $inputPath -PathType Container) { Get-ChildItem -LiteralPath $inputPath -Recurse -File } else { Get-Item -LiteralPath $inputPath }
         foreach ($entry in $entries) {
             $name = $entry.FullName.Substring($root.Length + 1).Replace('\', '/')
+            if ($name -match '^docs/references/|^docs/RESSOURCES_GRAPHIQUES_UNITY\.md$|^build/(Publier|Nettoyer)-GitHub\.') { continue }
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $entry.FullName, $name, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
         }
     }
